@@ -1,0 +1,70 @@
+[     683ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/:179
+[    6981ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://portal.localhost:8001/:266
+[  386819ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/:179
+[  389892ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://portal.localhost:8001/:266
+[  409355ms] ReferenceError: ppdb is not defined
+    at SiteFooter (http://localhost:5173/resources/js/components/portal/site-footer.tsx?t=1796926039066:76:3)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:21708:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:11966:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:13341:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:13957:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:8510:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:16714:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:16610:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:16594:6)
+    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:16281:27)
+[  409351ms] [WARNING] %s
+
+%s
+ An error occurred in the <SiteFooter> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://portal.localhost:8001/:266
+[  469076ms] ReferenceError: ppdb is not defined
+    at SiteHeader (http://localhost:5173/resources/js/components/portal/site-header.tsx?t=1796926099160:538:11)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:21708:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:11966:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:13341:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:13957:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:8510:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:16714:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:16610:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:16594:6)
+    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:16281:27)
+[  469075ms] [WARNING] %s
+
+%s
+ An error occurred in the <SiteHeader> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://portal.localhost:8001/:266
+[  515826ms] ReferenceError: ppdb is not defined
+    at UnitSwitcher (http://localhost:5173/resources/js/components/portal/unit-switcher.tsx?t=1796926146376:284:10)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:21708:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:11966:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:13341:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:13957:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:8510:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:16714:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:16610:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:16594:6)
+    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:16281:27)
+[  515826ms] [WARNING] %s
+
+%s
+ An error occurred in the <UnitSwitcher> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://portal.localhost:8001/:266
+[  736232ms] ReferenceError: ppdbRoute is not defined
+    at PublicHome (http://localhost:5173/var/www/html/resources/js/pages/public/home.tsx?t=1796926359470:220:16)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:21708:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:11966:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:13341:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:13957:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:8510:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:16714:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:16610:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:16594:6)
+    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/@inertiajs_react.js?v=d6b1034b:16281:27)
+[  736231ms] [WARNING] %s
+
+%s
+ An error occurred in the <PublicHome> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://portal.localhost:8001/:266
+[  979342ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/:179
+[  985550ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://portal.localhost:8001/:266

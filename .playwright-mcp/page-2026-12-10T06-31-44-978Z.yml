@@ -1,0 +1,235 @@
+- generic [ref=f17e2]:
+      - generic [ref=f17e3]:
+            - generic [ref=f17e4]:
+                  - heading "Sidebar" [level=2]
+                  - paragraph: Displays the mobile sidebar.
+            - main [ref=f17e5]:
+                  - generic [ref=f17e7]:
+                        - button "Toggle sidebar" [ref=f17e8]
+                        - navigation "breadcrumb" [ref=f17e10]:
+                              - list [ref=f17e11]:
+                                    - listitem [ref=f17e12]:
+                                          - link "Konten" [disabled] [ref=f17e13]
+                  - generic [ref=f17e14]:
+                        - generic [ref=f17e15]:
+                              - generic [ref=f17e16]:
+                                    - heading "Kelola Konten" [level=1] [ref=f17e17]
+                                    - paragraph [ref=f17e18]: 23 konten · berita, pengumuman, agenda, profil, dan program.
+                              - link "Tulis Konten" [ref=f17e19] [cursor=pointer]:
+                                    - /url: /admin/contents/create
+                        - generic [ref=f17e20]:
+                              - textbox "Cari judul, slug, atau unit…" [ref=f17e22]
+                              - combobox [ref=f17e23]:
+                                    - option "Semua kategori" [selected]
+                                    - option "Profil"
+                                    - option "Program"
+                                    - option "Berita"
+                                    - option "Pengumuman"
+                                    - option "Agenda"
+                              - combobox [ref=f17e24]:
+                                    - option "Semua status" [selected]
+                                    - option "Terbit"
+                                    - option "Draf"
+                        - list [ref=f17e26]:
+                              - listitem [ref=f17e27]:
+                                    - generic [ref=f17e36]:
+                                          - generic [ref=f17e37]: Berita
+                                          - link "Workshop Literasi Numerasi dan Refleksi Guru" [ref=f17e39] [cursor=pointer]:
+                                                - /url: /admin/contents/24/edit
+                                          - paragraph [ref=f17e40]: /workshop-literasi-numerasi-guru · SMP Boarding School
+                                    - generic [ref=f17e41]:
+                                          - generic [ref=f17e42]: Menunggu indeks
+                                          - generic [ref=f17e43]: Diperbarui 10 Des 2026
+                                    - generic [ref=f17e44]:
+                                          - link "Edit" [ref=f17e45] [cursor=pointer]:
+                                                - /url: /admin/contents/24/edit
+                                          - button "Hapus" [ref=f17e46]
+                              - listitem [ref=f17e48]:
+                                    - generic [ref=f17e57]:
+                                          - generic [ref=f17e58]: Agenda
+                                          - link "Awal Kegiatan Belajar Semester Genap" [ref=f17e60] [cursor=pointer]:
+                                                - /url: /admin/contents/35/edit
+                                          - paragraph [ref=f17e61]: /agenda-6-awal-kegiatan-belajar-semester-genap · Yayasan · 8 Jan 2027
+                                    - generic [ref=f17e62]:
+                                          - generic [ref=f17e63]: Menunggu indeks
+                                          - generic [ref=f17e64]: Diperbarui 10 Des 2026
+                                    - generic [ref=f17e65]:
+                                          - link "Edit" [ref=f17e66] [cursor=pointer]:
+                                                - /url: /admin/contents/35/edit
+                                          - button "Hapus" [ref=f17e67]
+                              - listitem [ref=f17e69]:
+                                    - generic [ref=f17e78]:
+                                          - generic [ref=f17e79]: Agenda
+                                          - link "Awwalussanah dan Doa Bersama" [ref=f17e81] [cursor=pointer]:
+                                                - /url: /admin/contents/34/edit
+                                          - paragraph [ref=f17e82]: /agenda-5-awwalussanah-dan-doa-bersama · Yayasan · 13 Des 2026
+                                    - generic [ref=f17e83]:
+                                          - generic [ref=f17e84]: Menunggu indeks
+                                          - generic [ref=f17e85]: Diperbarui 10 Des 2026
+                                    - generic [ref=f17e86]:
+                                          - link "Edit" [ref=f17e87] [cursor=pointer]:
+                                                - /url: /admin/contents/34/edit
+                                          - button "Hapus" [ref=f17e88]
+                              - listitem [ref=f17e90]:
+                                    - generic [ref=f17e99]:
+                                          - generic [ref=f17e100]: Agenda
+                                          - link "Mabit dan Muhasabah Akhir Semester" [ref=f17e102] [cursor=pointer]:
+                                                - /url: /admin/contents/33/edit
+                                          - paragraph [ref=f17e103]: /agenda-4-mabit-dan-muhasabah-akhir-semester · SMP & SMA · 6 Des 2026
+                                    - generic [ref=f17e104]:
+                                          - generic [ref=f17e105]: Menunggu indeks
+                                          - generic [ref=f17e106]: Diperbarui 10 Des 2026
+                                    - generic [ref=f17e107]:
+                                          - link "Edit" [ref=f17e108] [cursor=pointer]:
+                                                - /url: /admin/contents/33/edit
+                                          - button "Hapus" [ref=f17e109]
+                              - listitem [ref=f17e111]:
+                                    - generic [ref=f17e120]:
+                                          - generic [ref=f17e121]: Agenda
+                                          - link "Campus Visit dan Konsultasi Studi Lanjut" [ref=f17e123] [cursor=pointer]:
+                                                - /url: /admin/contents/32/edit
+                                          - paragraph [ref=f17e124]: /agenda-3-campus-visit-dan-konsultasi-studi-lanjut · SMA · 29 Nov 2026
+                                    - generic [ref=f17e125]:
+                                          - generic [ref=f17e126]: Menunggu indeks
+                                          - generic [ref=f17e127]: Diperbarui 10 Des 2026
+                                    - generic [ref=f17e128]:
+                                          - link "Edit" [ref=f17e129] [cursor=pointer]:
+                                                - /url: /admin/contents/32/edit
+                                          - button "Hapus" [ref=f17e130]
+                              - listitem [ref=f17e132]:
+                                    - generic [ref=f17e141]:
+                                          - generic [ref=f17e142]: Agenda
+                                          - link "Trial Class SMP Boarding School" [ref=f17e144] [cursor=pointer]:
+                                                - /url: /admin/contents/31/edit
+                                          - paragraph [ref=f17e145]: /agenda-2-trial-class-smp-boarding-school · SMP · 22 Nov 2026
+                                    - generic [ref=f17e146]:
+                                          - generic [ref=f17e147]: Menunggu indeks
+                                          - generic [ref=f17e148]: Diperbarui 10 Des 2026
+                                    - generic [ref=f17e149]:
+                                          - link "Edit" [ref=f17e150] [cursor=pointer]:
+                                                - /url: /admin/contents/31/edit
+                                          - button "Hapus" [ref=f17e151]
+                              - listitem [ref=f17e153]:
+                                    - generic [ref=f17e162]:
+                                          - generic [ref=f17e163]: Agenda
+                                          - link "Open House PAUD dan SD" [ref=f17e165] [cursor=pointer]:
+                                                - /url: /admin/contents/30/edit
+                                          - paragraph [ref=f17e166]: /agenda-1-open-house-paud-dan-sd · PAUD & SD · 17 Nov 2026
+                                    - generic [ref=f17e167]:
+                                          - generic [ref=f17e168]: Menunggu indeks
+                                          - generic [ref=f17e169]: Diperbarui 10 Des 2026
+                                    - generic [ref=f17e170]:
+                                          - link "Edit" [ref=f17e171] [cursor=pointer]:
+                                                - /url: /admin/contents/30/edit
+                                          - button "Hapus" [ref=f17e172]
+                              - listitem [ref=f17e174]:
+                                    - generic [ref=f17e183]:
+                                          - generic [ref=f17e184]: Pengumuman
+                                          - link "Pembayaran Administrasi Tahap II Tahun 2026" [ref=f17e186] [cursor=pointer]:
+                                                - /url: /admin/contents/29/edit
+                                          - paragraph [ref=f17e187]: /administrasi-tahap-ii · Yayasan
+                                    - generic [ref=f17e188]:
+                                          - generic [ref=f17e189]: Menunggu indeks
+                                          - generic [ref=f17e190]: Diperbarui 10 Des 2026
+                                    - generic [ref=f17e191]:
+                                          - link "Edit" [ref=f17e192] [cursor=pointer]:
+                                                - /url: /admin/contents/29/edit
+                                          - button "Hapus" [ref=f17e193]
+                              - listitem [ref=f17e195]:
+                                    - generic [ref=f17e204]:
+                                          - generic [ref=f17e205]: Pengumuman
+                                          - link "Upacara dan Shalat Istisqa Hari Santri Nasional" [ref=f17e207] [cursor=pointer]:
+                                                - /url: /admin/contents/28/edit
+                                          - paragraph [ref=f17e208]: /upacara-hari-santri · Yayasan
+                                    - generic [ref=f17e209]:
+                                          - generic [ref=f17e210]: Menunggu indeks
+                                          - generic [ref=f17e211]: Diperbarui 10 Des 2026
+                                    - generic [ref=f17e212]:
+                                          - link "Edit" [ref=f17e213] [cursor=pointer]:
+                                                - /url: /admin/contents/28/edit
+                                          - button "Hapus" [ref=f17e214]
+                              - listitem [ref=f17e216]:
+                                    - generic [ref=f17e225]:
+                                          - generic [ref=f17e226]: Pengumuman
+                                          - link "Libur Semester Ganjil dan Awal Kegiatan Semester Genap" [ref=f17e228] [cursor=pointer]:
+                                                - /url: /admin/contents/27/edit
+                                          - paragraph [ref=f17e229]: /libur-semester-ganjil · Yayasan
+                                    - generic [ref=f17e230]:
+                                          - generic [ref=f17e231]: Menunggu indeks
+                                          - generic [ref=f17e232]: Diperbarui 10 Des 2026
+                                    - generic [ref=f17e233]:
+                                          - link "Edit" [ref=f17e234] [cursor=pointer]:
+                                                - /url: /admin/contents/27/edit
+                                          - button "Hapus" [ref=f17e235]
+                              - listitem [ref=f17e237]:
+                                    - generic [ref=f17e246]:
+                                          - generic [ref=f17e247]: Pengumuman
+                                          - link "Jadwal Penilaian Akhir Semester Ganjil 2026/2027" [ref=f17e249] [cursor=pointer]:
+                                                - /url: /admin/contents/26/edit
+                                          - paragraph [ref=f17e250]: /jadwal-pas-ganjil-2026-2027 · Yayasan
+                                    - generic [ref=f17e251]:
+                                          - generic [ref=f17e252]: Menunggu indeks
+                                          - generic [ref=f17e253]: Diperbarui 10 Des 2026
+                                    - generic [ref=f17e254]:
+                                          - link "Edit" [ref=f17e255] [cursor=pointer]:
+                                                - /url: /admin/contents/26/edit
+                                          - button "Hapus" [ref=f17e256]
+                              - listitem [ref=f17e258]:
+                                    - generic [ref=f17e267]:
+                                          - generic [ref=f17e268]:
+                                                - generic [ref=f17e269]: Pengumuman
+                                                - generic [ref=f17e270]: Disematkan
+                                          - link "Pembukaan Penerimaan Murid Baru 2027/2028" [ref=f17e273] [cursor=pointer]:
+                                                - /url: /admin/contents/25/edit
+                                          - paragraph [ref=f17e274]: /penerimaan-murid-baru-2027-2028 · Yayasan
+                                    - generic [ref=f17e275]:
+                                          - generic [ref=f17e276]: Menunggu indeks
+                                          - generic [ref=f17e277]: Diperbarui 10 Des 2026
+                                    - generic [ref=f17e278]:
+                                          - link "Edit" [ref=f17e279] [cursor=pointer]:
+                                                - /url: /admin/contents/25/edit
+                                          - button "Hapus" [ref=f17e280]
+                              - listitem [ref=f17e282]:
+                                    - generic [ref=f17e291]:
+                                          - generic [ref=f17e292]: Berita
+                                          - 'link "Semangat Juara: Siswa SD Putra Harapan Raih Prestasi" [ref=f17e294] [cursor=pointer]':
+                                                - /url: /admin/contents/23/edit
+                                          - paragraph [ref=f17e295]: /prestasi-siswa-sd · SD Putra Harapan
+                                    - generic [ref=f17e296]:
+                                          - generic [ref=f17e297]: Menunggu indeks
+                                          - generic [ref=f17e298]: Diperbarui 10 Des 2026
+                                    - generic [ref=f17e299]:
+                                          - link "Edit" [ref=f17e300] [cursor=pointer]:
+                                                - /url: /admin/contents/23/edit
+                                          - button "Hapus" [ref=f17e301]
+                              - listitem [ref=f17e303]:
+                                    - generic [ref=f17e312]:
+                                          - generic [ref=f17e313]: Berita
+                                          - link "Peringatan Hari Santri Nasional 2026 di Lingkungan Putra Harapan" [ref=f17e315] [cursor=pointer]:
+                                                - /url: /admin/contents/22/edit
+                                          - paragraph [ref=f17e316]: /hari-santri-nasional-2026 · Yayasan
+                                    - generic [ref=f17e317]:
+                                          - generic [ref=f17e318]: Menunggu indeks
+                                          - generic [ref=f17e319]: Diperbarui 10 Des 2026
+                                    - generic [ref=f17e320]:
+                                          - link "Edit" [ref=f17e321] [cursor=pointer]:
+                                                - /url: /admin/contents/22/edit
+                                          - button "Hapus" [ref=f17e322]
+                              - listitem [ref=f17e324]:
+                                    - generic [ref=f17e333]:
+                                          - generic [ref=f17e334]: Berita
+                                          - 'link "Khotmil Qur’an Angkatan XI: Generasi Rabbani Berjiwa Qur’ani" [ref=f17e336] [cursor=pointer]':
+                                                - /url: /admin/contents/21/edit
+                                          - paragraph [ref=f17e337]: /khotmil-quran-angkatan-xi · SMA Boarding School
+                                    - generic [ref=f17e338]:
+                                          - generic [ref=f17e339]: Menunggu indeks
+                                          - generic [ref=f17e340]: Diperbarui 10 Des 2026
+                                    - generic [ref=f17e341]:
+                                          - link "Edit" [ref=f17e342] [cursor=pointer]:
+                                                - /url: /admin/contents/21/edit
+                                          - button "Hapus" [ref=f17e343]
+                        - generic [ref=f17e345]:
+                              - generic [ref=f17e346]: 1–15 dari 23
+                              - link "Berikutnya" [ref=f17e348] [cursor=pointer]:
+                                    - /url: http://portal.localhost:8001/__dev_login?page=2
+      - region "Notifications alt+T"

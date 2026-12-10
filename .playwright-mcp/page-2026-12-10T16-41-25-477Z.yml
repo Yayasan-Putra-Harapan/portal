@@ -1,0 +1,113 @@
+- generic [ref=f18e2]:
+      - generic [ref=f18e3]:
+            - link "Lompat ke konten" [ref=f18e4] [cursor=pointer]:
+                  - /url: '#konten-utama'
+            - banner [ref=f18e5]:
+                  - generic [ref=f18e6]:
+                        - link "PH Putra Harapan Yayasan Pendidikan Islam · Purwokerto" [ref=f18e7] [cursor=pointer]:
+                              - /url: /
+                              - generic [ref=f18e8]: PH
+                              - generic [ref=f18e9]:
+                                    - generic [ref=f18e10]: Putra Harapan
+                                    - generic [ref=f18e11]: Yayasan Pendidikan Islam · Purwokerto
+                        - navigation "Navigasi utama" [ref=f18e12]:
+                              - link "Profil" [ref=f18e13] [cursor=pointer]:
+                                    - /url: /profil
+                              - link "Jenjang" [ref=f18e14] [cursor=pointer]:
+                                    - /url: /unit-pendidikan
+                              - link "Program" [ref=f18e15] [cursor=pointer]:
+                                    - /url: /program
+                              - link "Berita" [ref=f18e16] [cursor=pointer]:
+                                    - /url: /berita
+                              - link "Pengumuman" [ref=f18e17] [cursor=pointer]:
+                                    - /url: /pengumuman
+                              - link "Agenda" [ref=f18e18] [cursor=pointer]:
+                                    - /url: /agenda
+                              - link "Galeri" [ref=f18e19] [cursor=pointer]:
+                                    - /url: /galeri
+                              - link "Kontak" [ref=f18e20] [cursor=pointer]:
+                                    - /url: /kontak
+                        - generic [ref=f18e21]:
+                              - link "0877-1870-7000" [ref=f18e22] [cursor=pointer]:
+                                    - /url: tel:087718707000
+                              - link "Daftar PPDB" [ref=f18e25] [cursor=pointer]:
+                                    - /url: /ppdb
+            - main [ref=f18e26]:
+                  - generic [ref=f18e27]:
+                        - generic [ref=f18e29]:
+                              - heading "Galeri Putra Harapan." [level=1] [ref=f18e30]
+                              - paragraph [ref=f18e31]: Kumpulan foto dan video kegiatan belajar, prestasi, dan kebersamaan di lingkungan Putra Harapan.
+                        - generic [ref=f18e33]:
+                              - 'button "Perbesar gambar: svd" [ref=f18e34]':
+                                    - img "svd" [ref=f18e35]
+                              - 'button "Putar video: Profil singkat Yayasan Putra Harapan" [ref=f18e36]':
+                                    - img "Profil singkat Yayasan Putra Harapan" [ref=f18e37]
+                              - 'button "Perbesar gambar: Kegiatan belajar siswa SD Terpadu Putra Harapan" [ref=f18e42]':
+                                    - img "Kegiatan belajar siswa SD Terpadu Putra Harapan" [ref=f18e43]
+                              - 'button "Perbesar gambar: Siswa SMP Boarding School belajar di FMIPA UNSOED" [ref=f18e44]':
+                                    - img "Siswa SMP Boarding School belajar di FMIPA UNSOED" [ref=f18e45]
+                              - 'button "Perbesar gambar: Khotmil Qur’an angkatan XI SMA Boarding School" [ref=f18e46]':
+                                    - img "Khotmil Qur’an angkatan XI SMA Boarding School" [ref=f18e47]
+                              - 'button "Perbesar gambar: Siswa SD Putra Harapan memegang piala dan trofi" [ref=f18e48]':
+                                    - img "Siswa SD Putra Harapan memegang piala dan trofi" [ref=f18e49]
+            - contentinfo [ref=f18e50]:
+                  - generic [ref=f18e51]:
+                        - generic [ref=f18e52]:
+                              - generic [ref=f18e53]:
+                                    - paragraph [ref=f18e54]: Putra Harapan
+                                    - paragraph [ref=f18e55]: 'Satu yayasan yang menaungi PAUD, SD, SMP, dan SMA Boarding School. Anak bertumbuh dalam satu lingkaran pendidikan yang utuh: iman, ilmu, amal, dan akhlak.'
+                                    - link "Penerimaan Murid Baru 2027/2028" [ref=f18e56] [cursor=pointer]:
+                                          - /url: /ppdb
+                              - generic [ref=f18e60]:
+                                    - generic [ref=f18e61]:
+                                          - paragraph [ref=f18e62]: Jenjang
+                                          - list [ref=f18e63]:
+                                                - listitem [ref=f18e64]:
+                                                      - link "PAUD" [ref=f18e65] [cursor=pointer]:
+                                                            - /url: https://paud.putra-harapan.sch.id
+                                                - listitem [ref=f18e69]:
+                                                      - link "SD" [ref=f18e70] [cursor=pointer]:
+                                                            - /url: https://sd.putra-harapan.sch.id
+                                                - listitem [ref=f18e74]:
+                                                      - link "SMP" [ref=f18e75] [cursor=pointer]:
+                                                            - /url: https://smp.putra-harapan.sch.id
+                                                - listitem [ref=f18e79]:
+                                                      - link "SMA" [ref=f18e80] [cursor=pointer]:
+                                                            - /url: https://sma.putra-harapan.sch.id
+                                    - generic [ref=f18e84]:
+                                          - paragraph [ref=f18e85]: Jelajahi
+                                          - list [ref=f18e86]:
+                                                - listitem [ref=f18e87]:
+                                                      - link "Profil yayasan" [ref=f18e88] [cursor=pointer]:
+                                                            - /url: /profil
+                                                - listitem [ref=f18e89]:
+                                                      - link "Unit pendidikan" [ref=f18e90] [cursor=pointer]:
+                                                            - /url: /unit-pendidikan
+                                                - listitem [ref=f18e91]:
+                                                      - link "Program" [ref=f18e92] [cursor=pointer]:
+                                                            - /url: /program
+                                                - listitem [ref=f18e93]:
+                                                      - link "Berita" [ref=f18e94] [cursor=pointer]:
+                                                            - /url: /berita
+                                                - listitem [ref=f18e95]:
+                                                      - link "Agenda" [ref=f18e96] [cursor=pointer]:
+                                                            - /url: /agenda
+                                                - listitem [ref=f18e97]:
+                                                      - link "Kontak" [ref=f18e98] [cursor=pointer]:
+                                                            - /url: /kontak
+                                    - generic [ref=f18e99]:
+                                          - paragraph [ref=f18e100]: Kantor yayasan
+                                          - generic [ref=f18e101]:
+                                                - paragraph [ref=f18e102]: Jl. Ks. Tubun No. 77, Rejasari, Purwokerto Barat, Banyumas, Jawa Tengah
+                                                - paragraph [ref=f18e103]:
+                                                      - link "0877-1870-7000" [ref=f18e104] [cursor=pointer]:
+                                                            - /url: tel:087718707000
+                                                      - generic [ref=f18e105]: Panitia PPDB
+                                                - paragraph [ref=f18e106]:
+                                                      - link "lpaputraharapanpurwokerto@gmail.com" [ref=f18e107] [cursor=pointer]:
+                                                            - /url: mailto:lpaputraharapanpurwokerto@gmail.com
+                        - generic [ref=f18e108]:
+                              - paragraph [ref=f18e109]: © 2026 Yayasan Pendidikan Islam Putra Harapan
+                              - paragraph [ref=f18e110]: Purwokerto Barat, Banyumas, Jawa Tengah
+            - button "Buka asisten virtual" [ref=f18e111]
+      - region "Notifications alt+T"

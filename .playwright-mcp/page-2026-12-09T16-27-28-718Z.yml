@@ -1,0 +1,278 @@
+- generic [active] [ref=f21e1]:
+      - generic [ref=f21e3]:
+            - complementary [ref=f21e4]:
+                  - generic [ref=f21e5]:
+                        - img "Logo Yayasan Putra Harapan" [ref=f21e7]
+                        - generic [ref=f21e8]:
+                              - heading "Yayasan MDM" [level=1] [ref=f21e9]
+                              - paragraph [ref=f21e10]: Putra Harapan
+                  - navigation [ref=f21e11]:
+                        - generic [ref=f21e12]:
+                              - generic [ref=f21e13]: Entitas Inti (Core)
+                              - link "Dashboard" [ref=f21e14] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/dashboard
+                              - link "Unit Pendidikan" [ref=f21e21] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/units
+                              - link "Data Siswa" [ref=f21e28] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/siswa
+                              - link "Data Guru" [ref=f21e33] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/guru
+                              - link "Data Karyawan" [ref=f21e39] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/karyawan
+                              - link "Orang Tua / Wali" [ref=f21e46] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/orang-tua
+                        - generic [ref=f21e51]:
+                              - generic [ref=f21e52]: Akademik & Logistik
+                              - link "Tahun Ajaran" [ref=f21e53] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/tahun-ajaran
+                              - link "Rombel / Kelas" [ref=f21e57] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/kelas
+                              - link "Bangunan Gedung" [ref=f21e63] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/bangunan
+                              - link "Ruangan Fasilitas" [ref=f21e68] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/ruang
+                              - link "Mata Pelajaran" [ref=f21e73] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/mata-pelajaran
+                              - link "Ekstrakurikuler" [ref=f21e77] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/ekstrakurikuler
+                              - link "Rekanan & Vendor" [ref=f21e85] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/vendor
+                        - generic [ref=f21e92]:
+                              - generic [ref=f21e93]: Business Intelligence
+                              - link "Ringkasan Eksekutif" [ref=f21e94] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/bi
+                              - link "Akademik & Rombel" [ref=f21e98] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/bi/akademik
+                              - link "SDM & Rasio Guru" [ref=f21e103] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/bi/sdm
+                              - link "Sarpras & Vendor" [ref=f21e108] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/bi/sarpras
+                              - link "Kualitas Data MDM" [ref=f21e114] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/data-quality
+                        - generic [ref=f21e119]:
+                              - generic [ref=f21e120]: Pengembang & API
+                              - link "Akses API Token" [ref=f21e121] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/api-tokens
+                              - link "Kelola Pengguna" [ref=f21e126] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/users
+                              - link "Log Aktivitas Data" [ref=f21e140] [cursor=pointer]:
+                                    - /url: https://mdm.putraharapan.my.id/activity-logs
+                  - generic [ref=f21e146]:
+                        - link "REST API Docs" [ref=f21e147] [cursor=pointer]:
+                              - /url: /docs/api
+                        - generic [ref=f21e158]:
+                              - generic [ref=f21e159]:
+                                    - generic [ref=f21e160]: Superadmin Yayasan
+                                    - generic [ref=f21e161]: Global
+                              - paragraph [ref=f21e162]: Otoritas Seluruh Unit
+            - generic [ref=f21e163]:
+                  - banner [ref=f21e164]:
+                        - heading "Business Intelligence — Ringkasan Eksekutif" [level=2] [ref=f21e168]
+                        - generic [ref=f21e169]:
+                              - button "Toggle theme" [ref=f21e170]
+                              - button "Administrator Yayasan Admin" [ref=f21e172]:
+                                    - generic [ref=f21e173]: Administrator Yayasan
+                                    - generic [ref=f21e174]: Admin
+                  - main [ref=f21e175]:
+                        - generic [ref=f21e176]:
+                              - generic [ref=f21e177]:
+                                    - generic [ref=f21e178]:
+                                          - heading "Ringkasan Eksekutif Lintas Satuan Pendidikan" [level=3] [ref=f21e179]
+                                          - paragraph [ref=f21e180]: Pemantauan indikator kinerja utama (KPI) seluruh jenjang dari sumber data acuan tunggal MDM.
+                                    - link [ref=f21e181] [cursor=pointer]:
+                                          - /url: https://mdm.putraharapan.my.id/bi/export
+                                          - button "Ekspor Ringkasan CSV" [ref=f21e182]
+                              - generic [ref=f21e183]:
+                                    - generic [ref=f21e184]:
+                                          - generic [ref=f21e185]: 'Filter Analitik:'
+                                          - combobox [ref=f21e189]:
+                                                - generic: Semua Unit Pendidikan
+                                          - combobox [ref=f21e190]:
+                                                - generic: Semua Tahun Ajaran
+                                          - combobox [ref=f21e191]:
+                                                - generic: Semua Angkatan
+                                    - generic [ref=f21e192]: Single Source of Truth · Read-Only BI
+                              - generic [ref=f21e193]:
+                                    - generic [ref=f21e194]:
+                                          - generic [ref=f21e195]: Total Peserta Didik
+                                          - generic [ref=f21e201]:
+                                                - generic [ref=f21e202]: '63'
+                                                - paragraph [ref=f21e204]: 63 berstatus aktif
+                                    - generic [ref=f21e205]:
+                                          - generic [ref=f21e206]: Pendidik & Tendik
+                                          - generic [ref=f21e214]:
+                                                - generic [ref=f21e215]: '21'
+                                                - paragraph [ref=f21e217]: 12 tenaga pendidik
+                                    - generic [ref=f21e218]:
+                                          - generic [ref=f21e219]: 'Rasio Guru : Siswa'
+                                          - generic [ref=f21e225]:
+                                                - generic [ref=f21e226]:
+                                                      - generic [ref=f21e227]: '1 : 5'
+                                                      - generic [ref=f21e228]: Rasio
+                                                - paragraph [ref=f21e229]: Proporsi beban bimbingan
+                                    - generic [ref=f21e230]:
+                                          - generic [ref=f21e231]: Rombel & Okupansi
+                                          - generic [ref=f21e239]:
+                                                - generic [ref=f21e240]: '144'
+                                                - paragraph [ref=f21e242]: 0 / 4.320 kursi (0%)
+                                    - generic [ref=f21e243]:
+                                          - generic [ref=f21e244]: Bangunan & Ruang
+                                          - generic [ref=f21e251]:
+                                                - generic [ref=f21e252]: 8 / 32
+                                                - paragraph [ref=f21e254]: Gedung fisik & ruang aktif
+                                    - link "Skor Kualitas MDM 89.5% Perlu Audit Standar 5 dimensi ISO/IEC 25012" [ref=f21e255] [cursor=pointer]:
+                                          - /url: https://mdm.putraharapan.my.id/data-quality
+                                          - generic [ref=f21e256]:
+                                                - generic [ref=f21e257]: Skor Kualitas MDM
+                                                - generic [ref=f21e263]:
+                                                      - generic [ref=f21e264]:
+                                                            - generic [ref=f21e265]: 89.5%
+                                                            - generic [ref=f21e266]: Perlu Audit
+                                                      - paragraph [ref=f21e267]: Standar 5 dimensi ISO/IEC 25012
+                              - generic [ref=f21e268]:
+                                    - generic [ref=f21e269]:
+                                          - generic [ref=f21e270]:
+                                                - generic [ref=f21e271]: Distribusi Siswa, Kapasitas Rombel & SDM per Jenjang
+                                                - generic [ref=f21e272]: Perbandingan jumlah peserta didik, daya tampung kursi rombel, dan SDM antar unit.
+                                          - generic [ref=f21e275]:
+                                                - list [ref=f21e277]:
+                                                      - listitem [ref=f21e278]:
+                                                            - img "Kapasitas Kelas legend icon" [ref=f21e279]
+                                                            - text: Kapasitas Kelas
+                                                      - listitem [ref=f21e281]:
+                                                            - img "SDM legend icon" [ref=f21e282]
+                                                            - text: SDM
+                                                      - listitem [ref=f21e284]:
+                                                            - img "Siswa legend icon" [ref=f21e285]
+                                                            - text: Siswa
+                                                - application [ref=f21e287]:
+                                                      - generic [ref=f21e299]:
+                                                            - generic [ref=f21e300]:
+                                                                  - generic [ref=f21e301]: PG
+                                                                  - generic [ref=f21e303]: TK
+                                                                  - generic [ref=f21e305]: SD
+                                                                  - generic [ref=f21e307]: SMP
+                                                                  - generic [ref=f21e309]: SMA
+                                                                  - generic [ref=f21e311]: BOARDING
+                                                                  - generic [ref=f21e313]: TPA
+                                                            - generic [ref=f21e315]:
+                                                                  - generic [ref=f21e316]: '0'
+                                                                  - generic [ref=f21e318]: '400'
+                                                                  - generic [ref=f21e320]: '800'
+                                                                  - generic [ref=f21e322]: '1200'
+                                                                  - generic [ref=f21e324]: '1600'
+                                    - generic [ref=f21e326]:
+                                          - generic [ref=f21e327]:
+                                                - generic [ref=f21e328]: Tren Siswa per Angkatan
+                                                - generic [ref=f21e329]: Pertumbuhan jumlah peserta didik berdasarkan tahun angkatan masuk.
+                                          - application [ref=f21e333]:
+                                                - generic [ref=f21e345]:
+                                                      - generic [ref=f21e346]:
+                                                            - generic [ref=f21e347]: '2022'
+                                                            - generic [ref=f21e349]: '2023'
+                                                            - generic [ref=f21e351]: '2024'
+                                                            - generic [ref=f21e353]: '2025'
+                                                            - generic [ref=f21e355]: '2026'
+                                                      - generic [ref=f21e357]:
+                                                            - generic [ref=f21e358]: '0'
+                                                            - generic [ref=f21e360]: '4'
+                                                            - generic [ref=f21e362]: '8'
+                                                            - generic [ref=f21e364]: '12'
+                                                            - generic [ref=f21e366]: '16'
+                              - generic [ref=f21e368]:
+                                    - generic [ref=f21e369]:
+                                          - generic [ref=f21e370]:
+                                                - generic [ref=f21e371]: Demografi Jenis Kelamin Siswa
+                                                - generic [ref=f21e372]: Proporsi peserta didik laki-laki dan perempuan.
+                                          - generic [ref=f21e375]:
+                                                - list [ref=f21e377]:
+                                                      - listitem [ref=f21e378]:
+                                                            - img "Laki-laki legend icon" [ref=f21e379]
+                                                            - text: Laki-laki
+                                                      - listitem [ref=f21e381]:
+                                                            - img "Perempuan legend icon" [ref=f21e382]
+                                                            - text: Perempuan
+                                                - application [ref=f21e384]
+                                    - generic [ref=f21e385]:
+                                          - generic [ref=f21e386]:
+                                                - generic [ref=f21e387]: Komposisi Status Peserta Didik
+                                                - generic [ref=f21e388]: Distribusi status keaktifan peserta didik pada repositori MDM.
+                                          - generic [ref=f21e391]:
+                                                - list [ref=f21e393]:
+                                                      - listitem [ref=f21e394]:
+                                                            - img "Aktif legend icon" [ref=f21e395]
+                                                            - text: Aktif
+                                                - application [ref=f21e397]
+                              - generic [ref=f21e398]:
+                                    - generic [ref=f21e399]:
+                                          - generic [ref=f21e400]: Ikhtisar Kinerja Operasional per Satuan Pendidikan
+                                          - generic [ref=f21e401]: Rekapitulasi kapasitas rombel dan okupansi aktual anggota kelas tiap unit untuk mendukung keputusan pimpinan.
+                                    - table [ref=f21e405]:
+                                          - rowgroup [ref=f21e406]:
+                                                - row [ref=f21e407]:
+                                                      - columnheader "Jenjang" [ref=f21e408]
+                                                      - columnheader "Nama Unit Pendidikan" [ref=f21e409]
+                                                      - columnheader "Siswa" [ref=f21e410]
+                                                      - columnheader "SDM" [ref=f21e411]
+                                                      - columnheader "Rombel" [ref=f21e412]
+                                                      - columnheader "Terisi / Kapasitas" [ref=f21e413]
+                                                      - columnheader "Okupansi" [ref=f21e414]
+                                          - rowgroup [ref=f21e415]:
+                                                - row [ref=f21e416]:
+                                                      - cell "PG" [ref=f21e417]
+                                                      - cell "Playgroup Putra Harapan" [ref=f21e419]
+                                                      - cell "10" [ref=f21e420]
+                                                      - cell "4" [ref=f21e421]
+                                                      - cell "8" [ref=f21e422]
+                                                      - cell "0 / 240" [ref=f21e423]
+                                                      - cell "0%" [ref=f21e424]
+                                                - row [ref=f21e426]:
+                                                      - cell "TK" [ref=f21e427]
+                                                      - cell "TK Putra Harapan" [ref=f21e429]
+                                                      - cell "10" [ref=f21e430]
+                                                      - cell "3" [ref=f21e431]
+                                                      - cell "16" [ref=f21e432]
+                                                      - cell "0 / 480" [ref=f21e433]
+                                                      - cell "0%" [ref=f21e434]
+                                                - row [ref=f21e436]:
+                                                      - cell "SD" [ref=f21e437]
+                                                      - cell "SD Putra Harapan" [ref=f21e439]
+                                                      - cell "10" [ref=f21e440]
+                                                      - cell "5" [ref=f21e441]
+                                                      - cell "48" [ref=f21e442]
+                                                      - cell "0 / 1.440" [ref=f21e443]
+                                                      - cell "0%" [ref=f21e444]
+                                                - row [ref=f21e446]:
+                                                      - cell "SMP" [ref=f21e447]
+                                                      - cell "SMP Putra Harapan" [ref=f21e449]
+                                                      - cell "10" [ref=f21e450]
+                                                      - cell "3" [ref=f21e451]
+                                                      - cell "24" [ref=f21e452]
+                                                      - cell "0 / 720" [ref=f21e453]
+                                                      - cell "0%" [ref=f21e454]
+                                                - row [ref=f21e456]:
+                                                      - cell "SMA" [ref=f21e457]
+                                                      - cell "SMA Putra Harapan" [ref=f21e459]
+                                                      - cell "12" [ref=f21e460]
+                                                      - cell "3" [ref=f21e461]
+                                                      - cell "24" [ref=f21e462]
+                                                      - cell "0 / 720" [ref=f21e463]
+                                                      - cell "0%" [ref=f21e464]
+                                                - row [ref=f21e466]:
+                                                      - cell "BOARDING" [ref=f21e467]
+                                                      - cell "Boarding School Putra Harapan" [ref=f21e469]
+                                                      - cell "11" [ref=f21e470]
+                                                      - cell "3" [ref=f21e471]
+                                                      - cell "24" [ref=f21e472]
+                                                      - cell "0 / 720" [ref=f21e473]
+                                                      - cell "0%" [ref=f21e474]
+                                                - row [ref=f21e476]:
+                                                      - cell "TPA" [ref=f21e477]
+                                                      - cell "Taman Penitipan Anak" [ref=f21e479]
+                                                      - cell "0" [ref=f21e480]
+                                                      - cell "0" [ref=f21e481]
+                                                      - cell "0" [ref=f21e482]
+                                                      - cell "0 / 0" [ref=f21e483]
+                                                      - cell "0%" [ref=f21e484]
+            - region "Notifications alt+T"
+      - generic [aria-hidden] [ref=f21e486]: '4'

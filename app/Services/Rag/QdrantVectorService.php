@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Services\Rag;
+
+use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Support\Facades\Http;
+
+class QdrantVectorService
+{
+    protected string $baseUrl;
+
+    protected string $collection;
+
+    protected ?string $apiKey;
+
+    public function __construct()
+    {
+        $this->baseUrl = rtrim((string) config('rag.qdrant.host'), '/');
+        $this->collection = (string) config('rag.qdrant.collection');
+        $this->apiKey = config('rag.qdrant.api_key');
+    }
+
+    protected function client(): PendingRequest
+    {
+        $request = Http::timeout(15);
+
+        if (! empty($this->apiKey)) {
+            $request->withHeaders(['api-key' => $this->apiKey]);
+        }
+
+        return $request;
+    }
+
+    /**
+     * Create the collection with Cosine distance when it does not exist yet.
+     */
+    public function ensureCollectionExists(?int $dimension = null): void
+    {
+        $check = $this->client()->get("{$this->baseUrl}/collections/{$this->collection}");
+
+        if ($check->notFound()) {
+            $this->client()->put("{$this->baseUrl}/collections/{$this->collection}", [
+                'vectors' => [
+                    'size' => $dimension ?? (int) config('rag.qdrant.dimension'),
+                    'distance' => 'Cosine',
+                ],
+            ]);
+        }
+    }
+
+    /**
+     * Upsert a batch of vector points.
+     *
+     * @param  array<int, array<string, mixed>>  $points
+     */
+    public function upsertPoints(array $points): bool
+    {
+        return $this->client()
+            ->put("{$this->baseUrl}/collections/{$this->collection}/points?wait=true", ['points' => $points])
+            ->successful();
+    }
+
+    /**
+     * Delete every vector belonging to the given content reference (avoids orphans).
+     */
+    public function deleteByReference(string $contentType, int $contentId): bool
+    {
+        return $this->client()
+            ->post("{$this->baseUrl}/collections/{$this->collection}/points/delete?wait=true", [
+                'filter' => [
+                    'must' => [
+                        [
+                            'key' => 'reference',
+                            'match' => ['value' => "{$contentType}:{$contentId}"],
+                        ],
+                    ],
+                ],
+            ])
+            ->successful();
+    }
+
+    /**
+     * Search the closest chunks by cosine similarity.
+     *
+     * @param  array<int, float>  $queryVector
+     * @return array<int, array<string, mixed>>
+     */
+    public function searchTopK(array $queryVector, ?int $topK = null): array
+    {
+        $response = $this->client()
+            ->post("{$this->baseUrl}/collections/{$this->collection}/points/search", [
+                'vector' => $queryVector,
+                'limit' => $topK ?? (int) config('rag.top_k'),
+                'with_payload' => true,
+            ]);
+
+        return $response->json('result') ?? [];
+    }
+}

@@ -1,0 +1,41 @@
+<?php
+
+use App\Http\Controllers\Auth\SsoController;
+use App\Http\Controllers\ChatController;
+use App\Http\Controllers\PortalController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware('guest')->group(function () {
+    Route::get('/auth/sso/redirect', [SsoController::class, 'redirect'])->name('sso.redirect');
+    Route::get('/auth/sso/callback', [SsoController::class, 'callback'])->name('sso.callback');
+});
+
+Route::post('/auth/sso/logout', [SsoController::class, 'logout'])->middleware('auth')->name('sso.logout');
+
+Route::get('/', [PortalController::class, 'home'])->name('home');
+
+Route::get('/profil', [PortalController::class, 'profil'])->name('public.profil');
+Route::get('/unit-pendidikan', [PortalController::class, 'units'])->name('public.units');
+Route::get('/program', [PortalController::class, 'program'])->name('public.program');
+Route::get('/berita', [PortalController::class, 'news'])->name('public.berita.index');
+Route::get('/berita/{slug}', [PortalController::class, 'newsShow'])->name('public.berita.show');
+Route::get('/pengumuman', [PortalController::class, 'announcements'])->name('public.pengumuman.index');
+Route::get('/pengumuman/{slug}', [PortalController::class, 'announcementShow'])->name('public.pengumuman.show');
+Route::get('/agenda', [PortalController::class, 'agenda'])->name('public.agenda');
+Route::get('/galeri', [PortalController::class, 'gallery'])->name('public.galeri');
+
+Route::get('/kontak', [PortalController::class, 'contact'])->name('public.contact');
+
+Route::post('/chatbot', ChatController::class)
+    ->middleware('throttle:20,1')
+    ->name('chatbot.ask');
+
+// SSO users are trusted at first login, so no email verification step is
+// required. `/dashboard` is kept only as an alias so stale links and the SSO
+// redirect target still land somewhere useful.
+Route::middleware('auth')->group(function () {
+    Route::redirect('dashboard', '/admin/news')->name('dashboard');
+});
+
+require __DIR__.'/settings.php';
+require __DIR__.'/admin.php';

@@ -1,0 +1,8 @@
+[     622ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/__dev_login:180
+[    2212ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://portal.localhost:8001/__dev_login:267
+[    2553ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/resources/js/components/admin/rich-text-editor.tsx?t=1796884033050:1
+[    2563ms] Failed to fetch dynamically imported module: http://localhost:5173/resources/js/pages/admin/contents/create.tsx?t=1796882453802
+[    3591ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/__dev_login:180
+[    5247ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://portal.localhost:8001/__dev_login:267
+[    7024ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/resources/js/components/admin/rich-text-editor.tsx?t=1796884458077:1
+[    7027ms] Failed to fetch dynamically imported module: http://localhost:5173/resources/js/pages/admin/contents/create.tsx?t=1796882453802

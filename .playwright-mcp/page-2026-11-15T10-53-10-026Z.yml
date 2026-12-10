@@ -1,0 +1,202 @@
+- generic [ref=f43e2]:
+      - generic [ref=f43e3]:
+            - link "Lompat ke konten" [ref=f43e4] [cursor=pointer]:
+                  - /url: '#konten-utama'
+            - banner [ref=f43e5]:
+                  - generic [ref=f43e6]:
+                        - link "PH Putra Harapan Yayasan Pendidikan Islam · Purwokerto" [ref=f43e7] [cursor=pointer]:
+                              - /url: /
+                              - generic [ref=f43e8]: PH
+                              - generic [ref=f43e9]:
+                                    - generic [ref=f43e10]: Putra Harapan
+                                    - generic [ref=f43e11]: Yayasan Pendidikan Islam · Purwokerto
+                        - navigation "Navigasi utama" [ref=f43e12]:
+                              - link "Profil" [ref=f43e13] [cursor=pointer]:
+                                    - /url: /profil
+                              - link "Jenjang" [ref=f43e14] [cursor=pointer]:
+                                    - /url: /unit-pendidikan
+                              - link "Program" [ref=f43e15] [cursor=pointer]:
+                                    - /url: /program
+                              - link "Berita" [ref=f43e16] [cursor=pointer]:
+                                    - /url: /berita
+                              - link "Agenda" [ref=f43e17] [cursor=pointer]:
+                                    - /url: /agenda
+                              - link "Kontak" [ref=f43e18] [cursor=pointer]:
+                                    - /url: /kontak
+                        - generic [ref=f43e19]:
+                              - link "0877-1870-7000" [ref=f43e20] [cursor=pointer]:
+                                    - /url: tel:087718707000
+                              - link "Daftar PPDB" [ref=f43e23] [cursor=pointer]:
+                                    - /url: /ppdb
+            - main [ref=f43e24]:
+                  - generic [ref=f43e26]:
+                        - heading "Hubungi kami." [level=1] [ref=f43e27]
+                        - paragraph [ref=f43e28]: Kantor yayasan melayani informasi umum dan administrasi. Untuk pertanyaan akademik atau kunjungan sekolah, hubungi unit yang dituju.
+                  - generic [ref=f43e30]:
+                        - generic [ref=f43e31]:
+                              - heading "Kantor yayasan" [level=2] [ref=f43e32]
+                              - generic [ref=f43e33]:
+                                    - paragraph [ref=f43e34]: Jl. Ks. Tubun No. 77, Rejasari, Purwokerto Barat, Banyumas, Jawa Tengah
+                                    - paragraph [ref=f43e35]:
+                                          - link "(0281) 433 237" [ref=f43e36] [cursor=pointer]:
+                                                - /url: tel:0281433237
+                                          - link "0877-1870-7000 (panitia PPDB)" [ref=f43e37] [cursor=pointer]:
+                                                - /url: tel:087718707000
+                                    - paragraph [ref=f43e38]:
+                                          - link "lpaputraharapanpurwokerto@gmail.com" [ref=f43e39] [cursor=pointer]:
+                                                - /url: mailto:lpaputraharapanpurwokerto@gmail.com
+                              - generic [ref=f43e40]:
+                                    - generic [ref=f43e41]:
+                                          - term [ref=f43e42]: Jam layanan
+                                          - definition [ref=f43e43]: Senin–Jumat, 07.00–15.00 WIB
+                                    - generic [ref=f43e44]:
+                                          - term [ref=f43e45]: Wilayah
+                                          - definition [ref=f43e46]: Purwokerto Barat, Banyumas, Jawa Tengah
+                              - generic [ref=f43e47]:
+                                    - link "Kirim email" [ref=f43e48] [cursor=pointer]:
+                                          - /url: mailto:lpaputraharapanpurwokerto@gmail.com?subject=Informasi%20Putra%20Harapan
+                                    - link "Telepon panitia" [ref=f43e52] [cursor=pointer]:
+                                          - /url: tel:087718707000
+                        - generic [ref=f43e53]:
+                              - iframe [ref=f43e54]:
+                                    - generic [ref=f44e1]:
+                                          - generic [ref=f44e6]:
+                                                - link "Open in Maps (opens in new tab)" [ref=f44e7] [cursor=pointer]:
+                                                      - /url: https://maps.google.com/?cid=13698527740275939907&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF
+                                                      - text: Open in Maps
+                                                - link "Get directions (opens in new tab)" [ref=f44e12] [cursor=pointer]:
+                                                      - /url: https://www.google.com/maps/dir//''/data=!4m7!4m6!1m1!4e2!1m2!1m1!1s0x2e655e419a9bc563:0xbe1af266e0fb5a43!3e0?g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF
+                                          - generic [ref=f44e18]:
+                                                - generic:
+                                                      - button "Keyboard shortcuts"
+                                                - region "Map" [ref=f44e19]
+                                                - generic [ref=f44e20]:
+                                                      - iframe [aria-hidden] [ref=f44e51]
+                                                      - button "Map camera controls" [ref=f44e53] [cursor=pointer]
+                                                      - button "Show satellite imagery" [ref=f44e56] [cursor=pointer]:
+                                                            - generic [ref=f44e60]:
+                                                                  - region [ref=f44e61]
+                                                                  - iframe [aria-hidden] [ref=f44e67]
+                                                      - img "Google" [ref=f44e69]
+                                                      - generic [ref=f44e70]:
+                                                            - button "Keyboard shortcuts" [ref=f44e76] [cursor=pointer]
+                                                            - generic [ref=f44e77]: Map data ©2026 Google
+                                                            - link "Terms (opens in new tab)" [ref=f44e86] [cursor=pointer]:
+                                                                  - /url: https://www.google.com/intl/en-US_US/help/terms_maps.html
+                                                                  - text: Terms
+                                                            - link "Report a map error (opens in new tab)" [ref=f44e91] [cursor=pointer]:
+                                                                  - /url: https://www.google.com/maps/@-7.4160291,109.216877,16z/data=!10m1!1e1!12b1?source=apiv3&rapsrc=apiv3
+                                                                  - text: Report a map error
+                              - paragraph [ref=f43e55]: Peta mengarah ke kantor yayasan di Jl. Ks. Tubun, Purwokerto Barat.
+                  - generic [ref=f43e57]:
+                        - heading "Kontak setiap jenjang" [level=2] [ref=f43e58]
+                        - list [ref=f43e59]:
+                              - listitem [ref=f43e60]:
+                                    - generic [ref=f43e61]:
+                                          - heading "PAUD Terpadu Putra Harapan" [level=3] [ref=f43e62]
+                                          - paragraph [ref=f43e63]: 3–6 tahun
+                                    - generic [ref=f43e64]:
+                                          - paragraph [ref=f43e65]: Kompleks Pendidikan Putra Harapan, Purwokerto Barat
+                                          - link "(0281) 433 237" [ref=f43e66] [cursor=pointer]:
+                                                - /url: tel:0281433237
+                                          - link "lpaputraharapanpurwokerto@gmail.com" [ref=f43e67] [cursor=pointer]:
+                                                - /url: mailto:lpaputraharapanpurwokerto@gmail.com
+                                          - link "Situs PAUD" [ref=f43e68] [cursor=pointer]:
+                                                - /url: https://paud.putra-harapan.sch.id
+                              - listitem [ref=f43e72]:
+                                    - generic [ref=f43e73]:
+                                          - heading "SD Terpadu Putra Harapan" [level=3] [ref=f43e74]
+                                          - paragraph [ref=f43e75]: 6–12 tahun
+                                    - generic [ref=f43e76]:
+                                          - paragraph [ref=f43e77]: Jl. Pasiraja No. 22, Bantarsoka, Purwokerto Barat
+                                          - link "0856-0257-6646" [ref=f43e78] [cursor=pointer]:
+                                                - /url: tel:085602576646
+                                          - link "sd.putra-harapan@gmail.com" [ref=f43e79] [cursor=pointer]:
+                                                - /url: mailto:sd.putra-harapan@gmail.com
+                                          - link "Situs SD" [ref=f43e80] [cursor=pointer]:
+                                                - /url: https://sd.putra-harapan.sch.id
+                              - listitem [ref=f43e84]:
+                                    - generic [ref=f43e85]:
+                                          - heading "SMP Boarding School Putra Harapan" [level=3] [ref=f43e86]
+                                          - paragraph [ref=f43e87]: 12–15 tahun
+                                    - generic [ref=f43e88]:
+                                          - paragraph [ref=f43e89]: Jl. Ks. Tubun Gg. Slobor No. 3, Kober, Purwokerto Barat
+                                          - link "(0281) 644055 / 0823-2762-5174" [ref=f43e90] [cursor=pointer]:
+                                                - /url: tel:0281644055082327625174
+                                          - link "smpbsputraharapan@gmail.com" [ref=f43e91] [cursor=pointer]:
+                                                - /url: mailto:smpbsputraharapan@gmail.com
+                                          - link "Situs SMP" [ref=f43e92] [cursor=pointer]:
+                                                - /url: https://smp.putra-harapan.sch.id
+                              - listitem [ref=f43e96]:
+                                    - generic [ref=f43e97]:
+                                          - heading "SMA Boarding School Putra Harapan" [level=3] [ref=f43e98]
+                                          - paragraph [ref=f43e99]: 15–18 tahun
+                                    - generic [ref=f43e100]:
+                                          - paragraph [ref=f43e101]: Jl. Ks. Tubun Gg. Slobor No. 3, Kober, Purwokerto Barat
+                                          - link "0877-7724-7925" [ref=f43e102] [cursor=pointer]:
+                                                - /url: tel:087777247925
+                                          - link "smabsputraharapan@gmail.com" [ref=f43e103] [cursor=pointer]:
+                                                - /url: mailto:smabsputraharapan@gmail.com
+                                          - link "Situs SMA" [ref=f43e104] [cursor=pointer]:
+                                                - /url: https://sma.putra-harapan.sch.id
+            - contentinfo [ref=f43e108]:
+                  - generic [ref=f43e109]:
+                        - generic [ref=f43e110]:
+                              - generic [ref=f43e111]:
+                                    - paragraph [ref=f43e112]: Putra Harapan
+                                    - paragraph [ref=f43e113]: 'Satu yayasan yang menaungi PAUD, SD, SMP, dan SMA Boarding School. Anak bertumbuh dalam satu lingkaran pendidikan yang utuh: iman, ilmu, amal, dan akhlak.'
+                                    - link "Penerimaan Murid Baru 2027/2028" [ref=f43e114] [cursor=pointer]:
+                                          - /url: /ppdb
+                              - generic [ref=f43e118]:
+                                    - generic [ref=f43e119]:
+                                          - paragraph [ref=f43e120]: Jenjang
+                                          - list [ref=f43e121]:
+                                                - listitem [ref=f43e122]:
+                                                      - link "PAUD" [ref=f43e123] [cursor=pointer]:
+                                                            - /url: https://paud.putra-harapan.sch.id
+                                                - listitem [ref=f43e127]:
+                                                      - link "SD" [ref=f43e128] [cursor=pointer]:
+                                                            - /url: https://sd.putra-harapan.sch.id
+                                                - listitem [ref=f43e132]:
+                                                      - link "SMP" [ref=f43e133] [cursor=pointer]:
+                                                            - /url: https://smp.putra-harapan.sch.id
+                                                - listitem [ref=f43e137]:
+                                                      - link "SMA" [ref=f43e138] [cursor=pointer]:
+                                                            - /url: https://sma.putra-harapan.sch.id
+                                    - generic [ref=f43e142]:
+                                          - paragraph [ref=f43e143]: Jelajahi
+                                          - list [ref=f43e144]:
+                                                - listitem [ref=f43e145]:
+                                                      - link "Profil yayasan" [ref=f43e146] [cursor=pointer]:
+                                                            - /url: /profil
+                                                - listitem [ref=f43e147]:
+                                                      - link "Unit pendidikan" [ref=f43e148] [cursor=pointer]:
+                                                            - /url: /unit-pendidikan
+                                                - listitem [ref=f43e149]:
+                                                      - link "Program" [ref=f43e150] [cursor=pointer]:
+                                                            - /url: /program
+                                                - listitem [ref=f43e151]:
+                                                      - link "Berita" [ref=f43e152] [cursor=pointer]:
+                                                            - /url: /berita
+                                                - listitem [ref=f43e153]:
+                                                      - link "Agenda" [ref=f43e154] [cursor=pointer]:
+                                                            - /url: /agenda
+                                                - listitem [ref=f43e155]:
+                                                      - link "Kontak" [ref=f43e156] [cursor=pointer]:
+                                                            - /url: /kontak
+                                    - generic [ref=f43e157]:
+                                          - paragraph [ref=f43e158]: Kantor yayasan
+                                          - generic [ref=f43e159]:
+                                                - paragraph [ref=f43e160]: Jl. Ks. Tubun No. 77, Rejasari, Purwokerto Barat, Banyumas, Jawa Tengah
+                                                - paragraph [ref=f43e161]:
+                                                      - link "0877-1870-7000" [ref=f43e162] [cursor=pointer]:
+                                                            - /url: tel:087718707000
+                                                      - generic [ref=f43e163]: Panitia PPDB
+                                                - paragraph [ref=f43e164]:
+                                                      - link "lpaputraharapanpurwokerto@gmail.com" [ref=f43e165] [cursor=pointer]:
+                                                            - /url: mailto:lpaputraharapanpurwokerto@gmail.com
+                        - generic [ref=f43e166]:
+                              - paragraph [ref=f43e167]: © 2026 Yayasan Pendidikan Islam Putra Harapan
+                              - paragraph [ref=f43e168]: Purwokerto Barat, Banyumas, Jawa Tengah
+            - button "Buka asisten virtual" [ref=f43e169]
+      - region "Notifications alt+T"

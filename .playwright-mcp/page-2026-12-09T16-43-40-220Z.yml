@@ -1,0 +1,275 @@
+- generic:
+      - generic:
+            - generic:
+                  - complementary [aria-hidden]:
+                        - generic:
+                              - generic:
+                                    - heading [level=1]: Yayasan MDM
+                                    - paragraph: Putra Harapan
+                        - navigation:
+                              - generic:
+                                    - generic: Entitas Inti (Core)
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/dashboard
+                                          - generic: Dashboard
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/units
+                                          - generic: Unit Pendidikan
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/siswa
+                                          - generic: Data Siswa
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/guru
+                                          - generic: Data Guru
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/karyawan
+                                          - generic: Data Karyawan
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/orang-tua
+                                          - generic: Orang Tua / Wali
+                              - generic:
+                                    - generic: Akademik & Logistik
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/tahun-ajaran
+                                          - generic: Tahun Ajaran
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/kelas
+                                          - generic: Rombel / Kelas
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/bangunan
+                                          - generic: Bangunan Gedung
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/ruang
+                                          - generic: Ruangan Fasilitas
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/mata-pelajaran
+                                          - generic: Mata Pelajaran
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/ekstrakurikuler
+                                          - generic: Ekstrakurikuler
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/vendor
+                                          - generic: Rekanan & Vendor
+                              - generic:
+                                    - generic: Business Intelligence
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/bi
+                                          - generic: Ringkasan Eksekutif
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/bi/akademik
+                                          - generic: Akademik & Rombel
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/bi/sdm
+                                          - generic: SDM & Rasio Guru
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/bi/sarpras
+                                          - generic: Sarpras & Vendor
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/data-quality
+                                          - generic: Kualitas Data MDM
+                              - generic:
+                                    - generic: Pengembang & API
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/api-tokens
+                                          - generic: Akses API Token
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/users
+                                          - generic: Kelola Pengguna
+                                    - link:
+                                          - /url: https://mdm.putraharapan.my.id/activity-logs
+                                          - generic: Log Aktivitas Data
+                        - generic:
+                              - link:
+                                    - /url: /docs/api
+                                    - generic: REST API Docs
+                              - generic:
+                                    - generic:
+                                          - generic: Superadmin Yayasan
+                                          - generic: Global
+                                    - paragraph: Otoritas Seluruh Unit
+                  - generic [aria-hidden]:
+                        - banner:
+                              - generic:
+                                    - generic:
+                                          - generic:
+                                                - heading [level=2]: Manajemen Akses & API Token (Sanctum)
+                              - generic:
+                                    - button:
+                                          - generic: Toggle theme
+                                    - button:
+                                          - generic: Administrator Yayasan
+                                          - generic: Admin
+                        - main:
+                              - generic:
+                                    - generic:
+                                          - generic:
+                                                - generic:
+                                                      - generic: Akses REST API Terproteksi
+                                                      - link:
+                                                            - /url: /docs/api
+                                                            - text: Buka Dokumentasi Interaktif (Swagger UI)
+                                          - generic:
+                                                - paragraph:
+                                                      - text: Semua endpoint
+                                                      - code: /api/v1/*
+                                                      - text: wajib menyertakan header
+                                                      - code: 'Authorization: Bearer sk-yayasan-ph-...'
+                                                      - text: . Terbitkan secret key untuk setiap rekan tim Anda di bawah ini dan bagikan secara aman.
+                                    - generic:
+                                          - generic:
+                                                - generic:
+                                                      - generic: Daftar Token Aktif
+                                                      - generic: Token yang memiliki izin mengakses seluruh REST API data master yayasan
+                                                - button: Terbitkan Token Baru
+                                          - generic:
+                                                - generic:
+                                                      - generic:
+                                                            - textbox:
+                                                                  - /placeholder: Cari nama token...
+                                                      - generic:
+                                                            - combobox:
+                                                                  - generic: 10 Baris
+                                                - generic:
+                                                      - generic:
+                                                            - table:
+                                                                  - rowgroup:
+                                                                        - row:
+                                                                              - columnheader: Nama / Keterangan Rekan
+                                                                              - columnheader: Terakhir Digunakan
+                                                                              - columnheader: Tanggal Dibuat
+                                                                              - columnheader: Status
+                                                                              - columnheader: Aksi
+                                                                  - rowgroup:
+                                                                        - row:
+                                                                              - cell:
+                                                                                    - generic: SSO Putra Harapan
+                                                                              - cell: Belum pernah
+                                                                              - cell: 09 Des 2026, 22:59 WIB
+                                                                              - cell:
+                                                                                    - generic: Aktif
+                                                                              - cell:
+                                                                                    - button:
+                                                                                          - generic: Cabut Akses
+                                                                        - row:
+                                                                              - cell:
+                                                                                    - generic: SSO Putra Harapan
+                                                                              - cell: Belum pernah
+                                                                              - cell: 09 Des 2026, 22:58 WIB
+                                                                              - cell:
+                                                                                    - generic: Aktif
+                                                                              - cell:
+                                                                                    - button:
+                                                                                          - generic: Cabut Akses
+                                                                        - row:
+                                                                              - cell:
+                                                                                    - generic: SSO Putra Harapan
+                                                                              - cell: Belum pernah
+                                                                              - cell: 09 Des 2026, 22:49 WIB
+                                                                              - cell:
+                                                                                    - generic: Aktif
+                                                                              - cell:
+                                                                                    - button:
+                                                                                          - generic: Cabut Akses
+                                                                        - row:
+                                                                              - cell:
+                                                                                    - generic: SSO Putra Harapan
+                                                                              - cell: Belum pernah
+                                                                              - cell: 09 Des 2026, 22:46 WIB
+                                                                              - cell:
+                                                                                    - generic: Aktif
+                                                                              - cell:
+                                                                                    - button:
+                                                                                          - generic: Cabut Akses
+                                                                        - row:
+                                                                              - cell:
+                                                                                    - generic: external_client
+                                                                              - cell: Belum pernah
+                                                                              - cell: 09 Des 2026, 22:30 WIB
+                                                                              - cell:
+                                                                                    - generic: Aktif
+                                                                              - cell:
+                                                                                    - button:
+                                                                                          - generic: Cabut Akses
+                                                                        - row:
+                                                                              - cell:
+                                                                                    - generic: SSO Putra Harapan
+                                                                              - cell: Belum pernah
+                                                                              - cell: 09 Des 2026, 22:29 WIB
+                                                                              - cell:
+                                                                                    - generic: Aktif
+                                                                              - cell:
+                                                                                    - button:
+                                                                                          - generic: Cabut Akses
+                                                                        - row:
+                                                                              - cell:
+                                                                                    - generic: SSO Putra Harapan
+                                                                              - cell: Belum pernah
+                                                                              - cell: 09 Des 2026, 22:29 WIB
+                                                                              - cell:
+                                                                                    - generic: Aktif
+                                                                              - cell:
+                                                                                    - button:
+                                                                                          - generic: Cabut Akses
+                                                                        - row:
+                                                                              - cell:
+                                                                                    - generic: Athaya/sipus
+                                                                              - cell: 1 jam yang lalu
+                                                                              - cell: 09 Des 2026, 22:01 WIB
+                                                                              - cell:
+                                                                                    - generic: Aktif
+                                                                              - cell:
+                                                                                    - button:
+                                                                                          - generic: Cabut Akses
+                                                                        - row:
+                                                                              - cell:
+                                                                                    - generic: SSO Putra Harapan
+                                                                              - cell: Belum pernah
+                                                                              - cell: 09 Des 2026, 22:01 WIB
+                                                                              - cell:
+                                                                                    - generic: Aktif
+                                                                              - cell:
+                                                                                    - button:
+                                                                                          - generic: Cabut Akses
+                                                                        - row:
+                                                                              - cell:
+                                                                                    - generic: SSO Putra Harapan
+                                                                              - cell: Belum pernah
+                                                                              - cell: 09 Des 2026, 21:36 WIB
+                                                                              - cell:
+                                                                                    - generic: Aktif
+                                                                              - cell:
+                                                                                    - button:
+                                                                                          - generic: Cabut Akses
+                                                - generic:
+                                                      - generic: Menampilkan 1 - 10 dari 32 data
+                                                      - generic:
+                                                            - button [disabled]: Sebelumnya
+                                                            - link:
+                                                                  - /url: https://mdm.putraharapan.my.id/api-tokens?page=1
+                                                                  - button: '1'
+                                                            - link:
+                                                                  - /url: https://mdm.putraharapan.my.id/api-tokens?page=2
+                                                                  - button: '2'
+                                                            - link:
+                                                                  - /url: https://mdm.putraharapan.my.id/api-tokens?page=3
+                                                                  - button: '3'
+                                                            - link:
+                                                                  - /url: https://mdm.putraharapan.my.id/api-tokens?page=4
+                                                                  - button: '4'
+                                                            - link:
+                                                                  - /url: https://mdm.putraharapan.my.id/api-tokens?page=2
+                                                                  - button: Selanjutnya
+                  - region "Notifications alt+T"
+      - dialog "Terbitkan API Token Baru" [ref=f22e379]:
+            - generic [ref=f22e380]:
+                  - heading "Terbitkan API Token Baru" [level=2] [ref=f22e381]
+                  - paragraph [ref=f22e382]: Beri nama deskriptif untuk mengidentifikasi siapa rekan yang menggunakan token ini.
+            - generic [ref=f22e383]:
+                  - generic [ref=f22e384]:
+                        - generic [ref=f22e385]: Nama Token / Keterangan Rekan *
+                        - textbox "Nama Token / Keterangan Rekan *" [active] [ref=f22e386]:
+                              - /placeholder: 'Contoh: Frontend Tim - Budi / Postman Mahasiswa X'
+                  - generic [ref=f22e387]:
+                        - button "Batal" [ref=f22e388]
+                        - button "Buat Token" [disabled]
+            - button "Close" [ref=f22e389]

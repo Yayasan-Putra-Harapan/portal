@@ -1,0 +1,211 @@
+- generic [ref=f17e3]:
+      - complementary [ref=f17e4]:
+            - generic [ref=f17e5]:
+                  - img "Logo Yayasan Putra Harapan" [ref=f17e7]
+                  - generic [ref=f17e8]:
+                        - heading "Yayasan MDM" [level=1] [ref=f17e9]
+                        - paragraph [ref=f17e10]: Putra Harapan
+            - navigation [ref=f17e11]:
+                  - generic [ref=f17e12]:
+                        - generic [ref=f17e13]: Entitas Inti (Core)
+                        - link "Dashboard" [ref=f17e14] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/dashboard
+                        - link "Unit Pendidikan" [ref=f17e21] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/units
+                        - link "Data Siswa" [ref=f17e28] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/siswa
+                        - link "Data Guru" [ref=f17e33] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/guru
+                        - link "Data Karyawan" [ref=f17e39] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/karyawan
+                        - link "Orang Tua / Wali" [ref=f17e46] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/orang-tua
+                  - generic [ref=f17e51]:
+                        - generic [ref=f17e52]: Akademik & Logistik
+                        - link "Tahun Ajaran" [ref=f17e53] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/tahun-ajaran
+                        - link "Rombel / Kelas" [ref=f17e57] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/kelas
+                        - link "Bangunan Gedung" [ref=f17e63] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bangunan
+                        - link "Ruangan Fasilitas" [ref=f17e68] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/ruang
+                        - link "Mata Pelajaran" [ref=f17e73] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/mata-pelajaran
+                        - link "Ekstrakurikuler" [ref=f17e77] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/ekstrakurikuler
+                        - link "Rekanan & Vendor" [ref=f17e85] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/vendor
+                  - generic [ref=f17e92]:
+                        - generic [ref=f17e93]: Business Intelligence
+                        - link "Ringkasan Eksekutif" [ref=f17e94] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bi
+                        - link "Akademik & Rombel" [ref=f17e98] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bi/akademik
+                        - link "SDM & Rasio Guru" [ref=f17e103] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bi/sdm
+                        - link "Sarpras & Vendor" [ref=f17e108] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bi/sarpras
+                        - link "Kualitas Data MDM" [ref=f17e114] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/data-quality
+                  - generic [ref=f17e119]:
+                        - generic [ref=f17e120]: Pengembang & API
+                        - link "Akses API Token" [ref=f17e121] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/api-tokens
+                        - link "Kelola Pengguna" [ref=f17e126] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/users
+                        - link "Log Aktivitas Data" [ref=f17e140] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/activity-logs
+            - generic [ref=f17e146]:
+                  - link "REST API Docs" [ref=f17e147] [cursor=pointer]:
+                        - /url: /docs/api
+                  - generic [ref=f17e158]:
+                        - generic [ref=f17e159]:
+                              - generic [ref=f17e160]: Superadmin Yayasan
+                              - generic [ref=f17e161]: Global
+                        - paragraph [ref=f17e162]: Otoritas Seluruh Unit
+      - generic [ref=f17e163]:
+            - banner [ref=f17e164]:
+                  - heading "Master Data Unit Pendidikan" [level=2] [ref=f17e173]
+                  - generic [ref=f17e174]:
+                        - button "Toggle theme" [ref=f17e175]
+                        - button "Administrator Yayasan Admin" [ref=f17e177]:
+                              - generic [ref=f17e178]: Administrator Yayasan
+                              - generic [ref=f17e179]: Admin
+            - main [ref=f17e180]:
+                  - generic [ref=f17e182]:
+                        - generic [ref=f17e183]:
+                              - generic [ref=f17e184]:
+                                    - generic [ref=f17e185]: Daftar Satuan Pendidikan
+                                    - paragraph [ref=f17e186]: Mengelola seluruh unit sekolah di bawah naungan Yayasan Pendidikan Putra Harapan
+                              - button "Tambah Unit" [ref=f17e187]
+                        - generic [ref=f17e188]:
+                              - generic [ref=f17e189]:
+                                    - textbox "Cari kode unit, nama, atau kepala sekolah..." [ref=f17e194]
+                                    - combobox [ref=f17e196]:
+                                          - generic: Semua Jenjang
+                              - table [ref=f17e199]:
+                                    - rowgroup [ref=f17e200]:
+                                          - row [ref=f17e201]:
+                                                - columnheader "Kode" [ref=f17e202]
+                                                - columnheader "Nama Unit" [ref=f17e203]
+                                                - columnheader "Jenjang" [ref=f17e204]
+                                                - columnheader "Kepala Sekolah" [ref=f17e205]
+                                                - columnheader "Kontak" [ref=f17e206]
+                                                - columnheader "Siswa" [ref=f17e207]
+                                                - columnheader "Karyawan" [ref=f17e208]
+                                                - columnheader "Status" [ref=f17e209]
+                                                - columnheader "Aksi" [ref=f17e210]
+                                    - rowgroup [ref=f17e211]:
+                                          - row [ref=f17e212]:
+                                                - cell "PG" [ref=f17e213]
+                                                - cell "Playgroup Putra Harapan" [ref=f17e214]
+                                                - cell "PG" [ref=f17e215]
+                                                - cell "Siti Nurhaliza, S.Pd." [ref=f17e217]
+                                                - cell "0281-635111 pg@putraharapan.sch.id" [ref=f17e218]:
+                                                      - generic [ref=f17e219]: 0281-635111
+                                                      - generic [ref=f17e220]: pg@putraharapan.sch.id
+                                                - cell "10" [ref=f17e221]
+                                                - cell "4" [ref=f17e222]
+                                                - cell "Aktif" [ref=f17e223]
+                                                - cell [ref=f17e225]:
+                                                      - generic [ref=f17e226]:
+                                                            - button [ref=f17e227]
+                                                            - button [ref=f17e228]
+                                          - row [ref=f17e229]:
+                                                - cell "TK" [ref=f17e230]
+                                                - cell "TK Putra Harapan" [ref=f17e231]
+                                                - cell "TK" [ref=f17e232]
+                                                - cell "Rina Wijayanti, S.Pd.AUD." [ref=f17e234]
+                                                - cell "0281-635112 tk@putraharapan.sch.id" [ref=f17e235]:
+                                                      - generic [ref=f17e236]: 0281-635112
+                                                      - generic [ref=f17e237]: tk@putraharapan.sch.id
+                                                - cell "10" [ref=f17e238]
+                                                - cell "3" [ref=f17e239]
+                                                - cell "Aktif" [ref=f17e240]
+                                                - cell [ref=f17e242]:
+                                                      - generic [ref=f17e243]:
+                                                            - button [ref=f17e244]
+                                                            - button [ref=f17e245]
+                                          - row [ref=f17e246]:
+                                                - cell "SD" [ref=f17e247]
+                                                - cell "SD Putra Harapan" [ref=f17e248]
+                                                - cell "SD" [ref=f17e249]
+                                                - cell "Bambang Santoso, M.Pd." [ref=f17e251]
+                                                - cell "0281-635113 sd@putraharapan.sch.id" [ref=f17e252]:
+                                                      - generic [ref=f17e253]: 0281-635113
+                                                      - generic [ref=f17e254]: sd@putraharapan.sch.id
+                                                - cell "10" [ref=f17e255]
+                                                - cell "5" [ref=f17e256]
+                                                - cell "Aktif" [ref=f17e257]
+                                                - cell [ref=f17e259]:
+                                                      - generic [ref=f17e260]:
+                                                            - button [ref=f17e261]
+                                                            - button [ref=f17e262]
+                                          - row [ref=f17e263]:
+                                                - cell "SMP" [ref=f17e264]
+                                                - cell "SMP Putra Harapan" [ref=f17e265]
+                                                - cell "SMP" [ref=f17e266]
+                                                - cell "Drs. Hendro Wibowo, M.M." [ref=f17e268]
+                                                - cell "0281-635114 smp@putraharapan.sch.id" [ref=f17e269]:
+                                                      - generic [ref=f17e270]: 0281-635114
+                                                      - generic [ref=f17e271]: smp@putraharapan.sch.id
+                                                - cell "10" [ref=f17e272]
+                                                - cell "3" [ref=f17e273]
+                                                - cell "Aktif" [ref=f17e274]
+                                                - cell [ref=f17e276]:
+                                                      - generic [ref=f17e277]:
+                                                            - button [ref=f17e278]
+                                                            - button [ref=f17e279]
+                                          - row [ref=f17e280]:
+                                                - cell "SMA" [ref=f17e281]
+                                                - cell "SMA Putra Harapan" [ref=f17e282]
+                                                - cell "SMA" [ref=f17e283]
+                                                - cell "Dr. Tri Wulandari, M.Pd." [ref=f17e285]
+                                                - cell "0281-635115 sma@putraharapan.sch.id" [ref=f17e286]:
+                                                      - generic [ref=f17e287]: 0281-635115
+                                                      - generic [ref=f17e288]: sma@putraharapan.sch.id
+                                                - cell "12" [ref=f17e289]
+                                                - cell "3" [ref=f17e290]
+                                                - cell "Aktif" [ref=f17e291]
+                                                - cell [ref=f17e293]:
+                                                      - generic [ref=f17e294]:
+                                                            - button [ref=f17e295]
+                                                            - button [ref=f17e296]
+                                          - row [ref=f17e297]:
+                                                - cell "BOARDING" [ref=f17e298]
+                                                - cell "Boarding School Putra Harapan" [ref=f17e299]
+                                                - cell "BOARDING" [ref=f17e300]
+                                                - cell "Ustadz Ahmad Fauzi, Lc., M.A." [ref=f17e302]
+                                                - cell "0281-635116 boarding@putraharapan.sch.id" [ref=f17e303]:
+                                                      - generic [ref=f17e304]: 0281-635116
+                                                      - generic [ref=f17e305]: boarding@putraharapan.sch.id
+                                                - cell "11" [ref=f17e306]
+                                                - cell "3" [ref=f17e307]
+                                                - cell "Aktif" [ref=f17e308]
+                                                - cell [ref=f17e310]:
+                                                      - generic [ref=f17e311]:
+                                                            - button [ref=f17e312]
+                                                            - button [ref=f17e313]
+                                          - row [ref=f17e314]:
+                                                - cell "TPA" [ref=f17e315]
+                                                - cell "Taman Penitipan Anak" [ref=f17e316]
+                                                - cell "TPA" [ref=f17e317]
+                                                - cell "-" [ref=f17e319]
+                                                - cell "-" [ref=f17e320]
+                                                - cell "0" [ref=f17e322]
+                                                - cell "0" [ref=f17e323]
+                                                - cell "Aktif" [ref=f17e324]
+                                                - cell [ref=f17e326]:
+                                                      - generic [ref=f17e327]:
+                                                            - button [ref=f17e328]
+                                                            - button [ref=f17e329]
+                              - generic [ref=f17e330]:
+                                    - generic [ref=f17e331]: Menampilkan 1 - 7 dari 7 data
+                                    - generic [ref=f17e333]:
+                                          - button "Sebelumnya" [disabled]
+                                          - link [ref=f17e334] [cursor=pointer]:
+                                                - /url: https://mdm.putraharapan.my.id/units?page=1
+                                                - button "1" [ref=f17e335]
+                                          - button "Selanjutnya" [disabled]
+      - region "Notifications alt+T"

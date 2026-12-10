@@ -1,0 +1,13 @@
+- generic [ref=f19e3]:
+      - generic [ref=f19e4]: '[plugin:vite:import-analysis] Failed to resolve import "@tiptap/react" from "resources/js/components/admin/rich-text-editor.tsx". Does the file exist?'
+      - generic [ref=f19e5]: rich-text-editor.tsx:1:54
+      - generic [ref=f19e6]: '1 | import { c as _c } from "react/compiler-runtime"; 2 | import { EditorContent, useEditor } from "@tiptap/react"; | ^ 3 | import StarterKit from "@tiptap/starter-kit"; 4 | import Image from "@tiptap/extension-image";'
+      - generic [ref=f19e7]: at TransformPluginContext._formatLog (file:///var/www/html/node_modules/vite/dist/vite/node/chunks/node.js:11540:39) at TransformPluginContext.error (file:///var/www/html/node_modules/vite/dist/vite/node/chunks/node.js:11537:14) at resolveId (file:///var/www/html/node_modules/vite/dist/vite/node/chunks/node.js:31725:18) at async file:///var/www/html/node_modules/vite/dist/vite/node/chunks/node.js:31824:23 at async Promise.all (index 1) at async TransformPluginContext.transform (file:///var/www/html/node_modules/vite/dist/vite/node/chunks/node.js:31797:4) at async EnvironmentPluginContainer.transform (file:///var/www/html/node_modules/vite/dist/vite/node/chunks/node.js:11319:14) at async loadAndTransform (file:///var/www/html/node_modules/vite/dist/vite/node/chunks/node.js:25310:26)
+      - generic [ref=f19e8]:
+            - text: Click outside, press Esc key, or fix the code to dismiss.You can also disable this overlay by setting
+            - code [ref=f19e9]: server.hmr.overlay
+            - text: to
+            - code [ref=f19e10]: 'false'
+            - text: in
+            - code [ref=f19e11]: vite.config.ts
+            - text: .

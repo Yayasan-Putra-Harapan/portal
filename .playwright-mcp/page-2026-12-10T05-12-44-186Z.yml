@@ -1,0 +1,17 @@
+- generic [ref=f1e2]:
+      - generic [ref=f1e5]:
+            - generic [ref=f1e6]:
+                  - link "Masuk ke Panel Admin" [ref=f1e7] [cursor=pointer]:
+                        - /url: /
+                  - generic [ref=f1e12]:
+                        - heading "Masuk ke Panel Admin" [level=1] [ref=f1e13]
+                        - paragraph [ref=f1e14]: Autentikasi administrator melalui Single Sign-On yayasan
+            - generic [ref=f1e15]:
+                  - generic [ref=f1e16]:
+                        - heading "Masuk ke Panel Admin" [level=1] [ref=f1e21]
+                        - paragraph [ref=f1e22]: Gunakan akun Yayasan Anda melalui Single Sign-On. Hanya administrator yang dapat mengakses panel ini.
+                  - link [ref=f1e23] [cursor=pointer]:
+                        - /url: /auth/sso/redirect
+                        - button "Masuk dengan SSO" [ref=f1e24]
+                  - paragraph [ref=f1e25]: Akun dikelola di Master Data. Hubungi administrator yayasan jika Anda tidak memiliki akses.
+      - region "Notifications alt+T"

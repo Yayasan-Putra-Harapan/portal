@@ -1,0 +1,202 @@
+- generic [ref=f37e2]:
+      - generic [ref=f37e3]:
+            - link "Lompat ke konten" [ref=f37e4] [cursor=pointer]:
+                  - /url: '#konten-utama'
+            - banner [ref=f37e5]:
+                  - generic [ref=f37e6]:
+                        - link "PH Putra Harapan Yayasan Pendidikan Islam · Purwokerto" [ref=f37e7] [cursor=pointer]:
+                              - /url: /
+                              - generic [ref=f37e8]: PH
+                              - generic [ref=f37e9]:
+                                    - generic [ref=f37e10]: Putra Harapan
+                                    - generic [ref=f37e11]: Yayasan Pendidikan Islam · Purwokerto
+                        - navigation "Navigasi utama" [ref=f37e12]:
+                              - link "Profil" [ref=f37e13] [cursor=pointer]:
+                                    - /url: /profil
+                              - link "Jenjang" [ref=f37e14] [cursor=pointer]:
+                                    - /url: /unit-pendidikan
+                              - link "Program" [ref=f37e15] [cursor=pointer]:
+                                    - /url: /program
+                              - link "Berita" [ref=f37e16] [cursor=pointer]:
+                                    - /url: /berita
+                              - link "Agenda" [ref=f37e17] [cursor=pointer]:
+                                    - /url: /agenda
+                              - link "Kontak" [ref=f37e18] [cursor=pointer]:
+                                    - /url: /kontak
+                        - generic [ref=f37e19]:
+                              - link "0877-1870-7000" [ref=f37e20] [cursor=pointer]:
+                                    - /url: tel:087718707000
+                              - link "Daftar PPDB" [ref=f37e23] [cursor=pointer]:
+                                    - /url: /ppdb
+            - main [ref=f37e24]:
+                  - generic [ref=f37e26]:
+                        - heading "Penerimaan Murid Baru 2027/2028." [level=1] [ref=f37e27]
+                        - paragraph [ref=f37e28]: Pendaftaran dibuka untuk PAUD, SD, SMP, dan SMA Boarding School. Pilih jenjang, ikuti alurnya, dan hubungi panitia bila ada yang perlu ditanyakan.
+                        - generic [ref=f37e30]:
+                              - link "Panitia PPDB · 0877-1870-7000" [ref=f37e31] [cursor=pointer]:
+                                    - /url: tel:087718707000
+                              - link "Lihat kontak unit" [ref=f37e32] [cursor=pointer]:
+                                    - /url: /kontak
+                  - generic [ref=f37e33]:
+                        - heading "Alur pendaftaran" [level=2] [ref=f37e34]
+                        - list [ref=f37e35]:
+                              - listitem [ref=f37e36]:
+                                    - text: '1'
+                                    - heading "Pilih jenjang" [level=3] [ref=f37e37]
+                                    - paragraph [ref=f37e38]: Baca profil dan program setiap unit, lalu tentukan jenjang yang sesuai dengan usia anak.
+                              - listitem [ref=f37e39]:
+                                    - text: '2'
+                                    - heading "Daftar lewat tautan resmi" [level=3] [ref=f37e40]
+                                    - paragraph [ref=f37e41]: Isi formulir pendaftaran unit yang dituju. Simpan nomor pendaftaran yang muncul.
+                              - listitem [ref=f37e42]:
+                                    - text: '3'
+                                    - heading "Lengkapi berkas" [level=3] [ref=f37e43]
+                                    - paragraph [ref=f37e44]: Siapkan akta kelahiran, kartu keluarga, rapor terakhir, dan pas foto sesuai ketentuan unit.
+                              - listitem [ref=f37e45]:
+                                    - text: '4'
+                                    - heading "Ikuti wawancara dan observasi" [level=3] [ref=f37e46]
+                                    - paragraph [ref=f37e47]: Panitia menghubungi untuk menjadwalkan wawancara orang tua dan observasi kesiapan anak.
+                  - generic [ref=f37e49]:
+                        - generic [ref=f37e50]:
+                              - heading "Jadwal" [level=2] [ref=f37e51]
+                              - table "Jadwal penerimaan murid baru 2027/2028" [ref=f37e52]:
+                                    - caption [ref=f37e53]: Jadwal penerimaan murid baru 2027/2028
+                                    - rowgroup [ref=f37e54]:
+                                          - row [ref=f37e55]:
+                                                - columnheader "Tahap" [ref=f37e56]
+                                                - columnheader "Waktu" [ref=f37e57]
+                                    - rowgroup [ref=f37e58]:
+                                          - row [ref=f37e59]:
+                                                - cell "Pembukaan pendaftaran" [ref=f37e60]
+                                                - cell "1 November 2026" [ref=f37e61]
+                                          - row [ref=f37e62]:
+                                                - cell "Open House dan Trial Class" [ref=f37e63]
+                                                - cell "17–29 November 2026" [ref=f37e64]
+                                          - row [ref=f37e65]:
+                                                - cell "Wawancara dan observasi" [ref=f37e66]
+                                                - cell "1–12 Desember 2026" [ref=f37e67]
+                                          - row [ref=f37e68]:
+                                                - cell "Pengumuman hasil" [ref=f37e69]
+                                                - cell "9 Januari 2027" [ref=f37e70]
+                                          - row [ref=f37e71]:
+                                                - cell "Daftar ulang" [ref=f37e72]
+                                                - cell "11–16 Januari 2027" [ref=f37e73]
+                              - heading "Berkas yang disiapkan" [level=2] [ref=f37e74]
+                              - list [ref=f37e75]:
+                                    - listitem [ref=f37e76]: Akta kelahiran dan kartu keluarga
+                                    - listitem [ref=f37e78]: Rapor dua semester terakhir untuk pendaftar SD, SMP, dan SMA
+                                    - listitem [ref=f37e80]: Pas foto terbaru ukuran 3×4 sebanyak dua lembar
+                                    - listitem [ref=f37e82]: Kartu identitas orang tua atau wali
+                                    - listitem [ref=f37e84]: Surat keterangan pindah bagi siswa dari sekolah lain
+                        - generic [ref=f37e86]:
+                              - heading "Tautan pendaftaran" [level=2] [ref=f37e87]
+                              - paragraph [ref=f37e88]: Formulir dikelola oleh masing-masing unit. Pilih jenjang yang dituju.
+                              - list [ref=f37e89]:
+                                    - listitem [ref=f37e90]:
+                                          - link "PAUD & SD Kompleks Pendidikan Putra Harapan, Purwokerto Barat" [ref=f37e91] [cursor=pointer]:
+                                                - /url: https://bit.ly/ayosekolahdiputraharapan
+                                                - generic [ref=f37e92]:
+                                                      - generic [ref=f37e93]: PAUD & SD
+                                                      - generic [ref=f37e94]: Kompleks Pendidikan Putra Harapan, Purwokerto Barat
+                                    - listitem [ref=f37e98]:
+                                          - link "SMP Boarding School Jl. Ks. Tubun Gg. Slobor No. 3, Kober, Purwokerto Barat" [ref=f37e99] [cursor=pointer]:
+                                                - /url: https://docs.google.com/forms/d/e/1FAIpQLSeAi5GGEyUhkek41X8myOhnrA-6qNMJZdtOUJj-lpeKYUC8rQ/viewform
+                                                - generic [ref=f37e100]:
+                                                      - generic [ref=f37e101]: SMP Boarding School
+                                                      - generic [ref=f37e102]: Jl. Ks. Tubun Gg. Slobor No. 3, Kober, Purwokerto Barat
+                                    - listitem [ref=f37e106]:
+                                          - link "SMA Boarding School Jl. Ks. Tubun Gg. Slobor No. 3, Kober, Purwokerto Barat" [ref=f37e107] [cursor=pointer]:
+                                                - /url: https://s.id/DaftarSMABSPH
+                                                - generic [ref=f37e108]:
+                                                      - generic [ref=f37e109]: SMA Boarding School
+                                                      - generic [ref=f37e110]: Jl. Ks. Tubun Gg. Slobor No. 3, Kober, Purwokerto Barat
+                              - paragraph [ref=f37e115]: Pendaftar PAUD dan SD menggunakan satu formulir bersama. Untuk SMP dan SMA, formulir dipisah karena proses wawancara dan observasi asrama berbeda.
+                  - generic [ref=f37e116]:
+                        - heading "Pertanyaan yang sering diajukan" [level=2] [ref=f37e117]
+                        - generic [ref=f37e118]:
+                              - group [ref=f37e119]:
+                                    - generic "Apakah SMP dan SMA wajib mondok?" [ref=f37e120] [cursor=pointer]:
+                                          - text: Apakah SMP dan SMA wajib mondok?
+                                          - generic [aria-hidden] [ref=f37e121]: +
+                              - group [ref=f37e122]:
+                                    - generic "Apakah tersedia beasiswa?" [ref=f37e123] [cursor=pointer]:
+                                          - text: Apakah tersedia beasiswa?
+                                          - generic [aria-hidden] [ref=f37e124]: +
+                              - group [ref=f37e125]:
+                                    - generic "Bisakah mendaftar setelah jadwal dibuka?" [ref=f37e126] [cursor=pointer]:
+                                          - text: Bisakah mendaftar setelah jadwal dibuka?
+                                          - generic [aria-hidden] [ref=f37e127]: +
+                              - group [ref=f37e128]:
+                                    - generic "Bagaimana cara melihat fasilitas sekolah?" [ref=f37e129] [cursor=pointer]:
+                                          - text: Bagaimana cara melihat fasilitas sekolah?
+                                          - generic [aria-hidden] [ref=f37e130]: +
+                  - generic [ref=f37e132]:
+                        - generic [ref=f37e133]:
+                              - heading "Ada yang perlu ditanyakan?" [level=2] [ref=f37e134]
+                              - paragraph [ref=f37e135]: Panitia PPDB melayani pertanyaan pada hari kerja, Senin–Jumat, 07.00–15.00 WIB.
+                        - generic [ref=f37e136]:
+                              - link "Kirim email" [ref=f37e137] [cursor=pointer]:
+                                    - /url: mailto:lpaputraharapanpurwokerto@gmail.com?subject=Pertanyaan%20PPDB%202027%2F2028
+                              - link "0877-1870-7000" [ref=f37e141] [cursor=pointer]:
+                                    - /url: tel:087718707000
+            - contentinfo [ref=f37e142]:
+                  - generic [ref=f37e143]:
+                        - generic [ref=f37e144]:
+                              - generic [ref=f37e145]:
+                                    - paragraph [ref=f37e146]: Putra Harapan
+                                    - paragraph [ref=f37e147]: 'Satu yayasan yang menaungi PAUD, SD, SMP, dan SMA Boarding School. Anak bertumbuh dalam satu lingkaran pendidikan yang utuh: iman, ilmu, amal, dan akhlak.'
+                                    - link "Penerimaan Murid Baru 2027/2028" [ref=f37e148] [cursor=pointer]:
+                                          - /url: /ppdb
+                              - generic [ref=f37e152]:
+                                    - generic [ref=f37e153]:
+                                          - paragraph [ref=f37e154]: Jenjang
+                                          - list [ref=f37e155]:
+                                                - listitem [ref=f37e156]:
+                                                      - link "PAUD" [ref=f37e157] [cursor=pointer]:
+                                                            - /url: https://paud.putra-harapan.sch.id
+                                                - listitem [ref=f37e161]:
+                                                      - link "SD" [ref=f37e162] [cursor=pointer]:
+                                                            - /url: https://sd.putra-harapan.sch.id
+                                                - listitem [ref=f37e166]:
+                                                      - link "SMP" [ref=f37e167] [cursor=pointer]:
+                                                            - /url: https://smp.putra-harapan.sch.id
+                                                - listitem [ref=f37e171]:
+                                                      - link "SMA" [ref=f37e172] [cursor=pointer]:
+                                                            - /url: https://sma.putra-harapan.sch.id
+                                    - generic [ref=f37e176]:
+                                          - paragraph [ref=f37e177]: Jelajahi
+                                          - list [ref=f37e178]:
+                                                - listitem [ref=f37e179]:
+                                                      - link "Profil yayasan" [ref=f37e180] [cursor=pointer]:
+                                                            - /url: /profil
+                                                - listitem [ref=f37e181]:
+                                                      - link "Unit pendidikan" [ref=f37e182] [cursor=pointer]:
+                                                            - /url: /unit-pendidikan
+                                                - listitem [ref=f37e183]:
+                                                      - link "Program" [ref=f37e184] [cursor=pointer]:
+                                                            - /url: /program
+                                                - listitem [ref=f37e185]:
+                                                      - link "Berita" [ref=f37e186] [cursor=pointer]:
+                                                            - /url: /berita
+                                                - listitem [ref=f37e187]:
+                                                      - link "Agenda" [ref=f37e188] [cursor=pointer]:
+                                                            - /url: /agenda
+                                                - listitem [ref=f37e189]:
+                                                      - link "Kontak" [ref=f37e190] [cursor=pointer]:
+                                                            - /url: /kontak
+                                    - generic [ref=f37e191]:
+                                          - paragraph [ref=f37e192]: Kantor yayasan
+                                          - generic [ref=f37e193]:
+                                                - paragraph [ref=f37e194]: Jl. Ks. Tubun No. 77, Rejasari, Purwokerto Barat, Banyumas, Jawa Tengah
+                                                - paragraph [ref=f37e195]:
+                                                      - link "0877-1870-7000" [ref=f37e196] [cursor=pointer]:
+                                                            - /url: tel:087718707000
+                                                      - generic [ref=f37e197]: Panitia PPDB
+                                                - paragraph [ref=f37e198]:
+                                                      - link "lpaputraharapanpurwokerto@gmail.com" [ref=f37e199] [cursor=pointer]:
+                                                            - /url: mailto:lpaputraharapanpurwokerto@gmail.com
+                        - generic [ref=f37e200]:
+                              - paragraph [ref=f37e201]: © 2026 Yayasan Pendidikan Islam Putra Harapan
+                              - paragraph [ref=f37e202]: Purwokerto Barat, Banyumas, Jawa Tengah
+            - button "Buka asisten virtual" [ref=f37e203]
+      - region "Notifications alt+T"

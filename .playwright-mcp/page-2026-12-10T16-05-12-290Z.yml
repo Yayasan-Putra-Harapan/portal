@@ -1,0 +1,127 @@
+- generic [ref=f10e2]:
+      - generic [ref=f10e3]:
+            - generic [ref=f10e7]:
+                  - list [ref=f10e9]:
+                        - listitem [ref=f10e10]:
+                              - link "Putra Harapan" [ref=f10e11] [cursor=pointer]:
+                                    - /url: /admin/news
+                  - generic [ref=f10e18]:
+                        - generic [ref=f10e19]: Platform
+                        - list [ref=f10e20]:
+                              - listitem [ref=f10e21]:
+                                    - link "Berita" [ref=f10e22] [cursor=pointer]:
+                                          - /url: /admin/news
+                              - listitem [ref=f10e27]:
+                                    - link "Pengumuman" [ref=f10e28] [cursor=pointer]:
+                                          - /url: /admin/announcements
+                              - listitem [ref=f10e33]:
+                                    - link "Agenda" [ref=f10e34] [cursor=pointer]:
+                                          - /url: /admin/agenda
+                              - listitem [ref=f10e38]:
+                                    - link "Program" [ref=f10e39] [cursor=pointer]:
+                                          - /url: /admin/programs
+                              - listitem [ref=f10e44]:
+                                    - link "Profil" [ref=f10e45] [cursor=pointer]:
+                                          - /url: /admin/profile
+                              - listitem [ref=f10e49]:
+                                    - link "Galeri" [ref=f10e50] [cursor=pointer]:
+                                          - /url: /admin/gallery
+                  - generic [ref=f10e57]:
+                        - list [ref=f10e60]:
+                              - listitem [ref=f10e61]:
+                                    - link "Lihat portal publik" [ref=f10e62] [cursor=pointer]:
+                                          - /url: /
+                        - list [ref=f10e68]:
+                              - listitem [ref=f10e69]:
+                                    - button "TU Test User" [ref=f10e70]:
+                                          - generic [ref=f10e71]: TU
+                                          - generic [ref=f10e73]: Test User
+            - main [ref=f10e78]:
+                  - button "Toggle sidebar" [ref=f10e81]
+                  - generic [ref=f10e83]:
+                        - generic [ref=f10e84]:
+                              - generic [ref=f10e85]:
+                                    - link "Kembali" [ref=f10e86] [cursor=pointer]:
+                                          - /url: /admin/news
+                                    - heading "Edit Berita" [level=1] [ref=f10e89]
+                              - generic [ref=f10e90]:
+                                    - link "Lihat di portal" [ref=f10e91] [cursor=pointer]:
+                                          - /url: /berita/haflah-akhirussanah-2026
+                                    - button "Hapus" [ref=f10e92]
+                        - generic [ref=f10e93]:
+                              - generic [ref=f10e94]:
+                                    - generic [ref=f10e95]:
+                                          - generic [ref=f10e96]: Judul
+                                          - textbox "Judul" [active] [ref=f10e97]:
+                                                - /placeholder: Judul berita
+                                                - text: Haflah Akhirussanah dan Khotmil Qur’an 2026
+                                    - generic [ref=f10e98]:
+                                          - generic [ref=f10e99]: Ringkasan (kartu & mesin pencari)
+                                          - textbox "Ringkasan (kartu & mesin pencari)" [ref=f10e100]:
+                                                - /placeholder: Satu atau dua kalimat yang merangkum isi.
+                                                - text: Penutupan tahun ajaran dirayakan bersama orang tua, guru, dan siswa dengan khotmil Qur’an dan penyerahan penghargaan.
+                                          - generic [ref=f10e101]:
+                                                - generic [ref=f10e102]: Opsional, tapi disarankan.
+                                                - generic [ref=f10e103]: 117/500
+                                    - generic [ref=f10e104]:
+                                          - generic [ref=f10e105]: Isi Konten
+                                          - generic [ref=f10e106]:
+                                                - generic [ref=f10e107]:
+                                                      - button "Tebal" [ref=f10e108]
+                                                      - button "Miring" [ref=f10e111]
+                                                      - button "Garis bawah" [ref=f10e114]
+                                                      - button "Coret" [ref=f10e117]
+                                                      - button "Judul 1" [ref=f10e122]
+                                                      - button "Judul 2" [ref=f10e125]
+                                                      - button "Judul 3" [ref=f10e128]
+                                                      - button "Daftar berbutir" [ref=f10e133]
+                                                      - button "Daftar bernomor" [ref=f10e135]
+                                                      - button "Kutipan" [ref=f10e139]
+                                                      - button "Kode" [ref=f10e143]
+                                                      - button "Garis pemisah" [ref=f10e147]
+                                                      - button "Tautan" [ref=f10e150]
+                                                      - button "Sisipkan gambar" [ref=f10e154]
+                                                      - button "Urungkan" [disabled] [ref=f10e160]
+                                                      - button "Ulangi" [disabled] [ref=f10e164]
+                                                - textbox [ref=f10e169]:
+                                                      - paragraph [ref=f10e170]: Haflah Akhirussanah SD Terpadu Putra Harapan digelar di aula sekolah bersama orang tua dan wali siswa. Rangkaian acara dibuka dengan khotmil Qur’an, dilanjutkan pembacaan hasil belajar, dan penyerahan penghargaan.
+                                                      - paragraph [ref=f10e171]: Acara ditutup dengan doa bersama dan ramah tamah. Foto bersama di panggung menjadi penanda kelas yang naik jenjang.
+                              - complementary [ref=f10e172]:
+                                    - generic [ref=f10e173]:
+                                          - generic [ref=f10e174]:
+                                                - generic [ref=f10e175]: Unit
+                                                - textbox "Unit" [ref=f10e176]:
+                                                      - /placeholder: Yayasan, SD, SMP…
+                                                      - text: SD Putra Harapan
+                                          - generic [ref=f10e178]:
+                                                - checkbox "Sematkan Tampil di atas daftar." [ref=f10e179]
+                                                - generic [ref=f10e180]:
+                                                      - text: Sematkan
+                                                      - generic [ref=f10e181]: Tampil di atas daftar.
+                                          - generic [ref=f10e182]:
+                                                - generic [ref=f10e183]: Slug (opsional)
+                                                - textbox "Slug (opsional)" [ref=f10e184]:
+                                                      - /placeholder: otomatis-dari-judul
+                                                      - text: haflah-akhirussanah-2026
+                                    - generic [ref=f10e185]:
+                                          - paragraph [ref=f10e186]: Gambar sampul
+                                          - button "Unggah gambar sampul Tarik ke sini atau klik · JPG, PNG, WEBP · maks 4 MB · minimal 400×300" [ref=f10e188]:
+                                                - generic [ref=f10e194]: Unggah gambar sampul
+                                                - generic [ref=f10e195]: Tarik ke sini atau klik · JPG, PNG, WEBP · maks 4 MB · minimal 400×300
+                                          - generic [ref=f10e196]:
+                                                - generic [ref=f10e197]: Teks alternatif
+                                                - textbox "Teks alternatif" [ref=f10e198]:
+                                                      - /placeholder: Deskripsi singkat gambar
+                                                      - text: Haflah Akhirussanah dan Khotmil Qur’an 2026
+                                    - generic [ref=f10e199]:
+                                          - paragraph [ref=f10e200]: Status
+                                          - generic [ref=f10e201]:
+                                                - checkbox "Terbitkan Tampil di portal publik setelah disimpan." [checked] [ref=f10e202]
+                                                - generic [ref=f10e203]:
+                                                      - text: Terbitkan
+                                                      - generic [ref=f10e204]: Tampil di portal publik setelah disimpan.
+                                    - generic [ref=f10e205]:
+                                          - button "Perbarui" [ref=f10e206]
+                                          - link "Batal" [ref=f10e207] [cursor=pointer]:
+                                                - /url: /admin/news
+      - region "Notifications alt+T"

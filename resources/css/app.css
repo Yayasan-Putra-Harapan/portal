@@ -1,0 +1,431 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --font-display: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+
+    /* Palette: "biru muda" — sky / azure education theme.
+       Nama token dipertahankan (bone/paper/ink/forest/moss/brass/sand/line)
+       agar seluruh komponen tetap memakai nama class yang sama. */
+    --color-bone: #eef5fb;
+    --color-paper: #f7fbfe;
+    --color-ink: #0e2340;
+    --color-forest: #155a9e;
+    --color-forest-deep: #0b3a6b;
+    --color-moss: #1f6fb2;
+    --color-brass: #57b8ef;
+    --color-sand: #d9e8f5;
+    --color-line: #c2d7ea;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.87 0 0);
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.87 0 0);
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.145 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.145 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.985 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.396 0.141 25.723);
+    --destructive-foreground: oklch(0.637 0.237 25.331);
+    --border: oklch(0.269 0 0);
+    --input: oklch(0.269 0 0);
+    --ring: oklch(0.439 0 0);
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.985 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.269 0 0);
+    --sidebar-ring: oklch(0.439 0 0);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@layer base {
+    .portal {
+        background-color: var(--color-bone);
+        color: var(--color-ink);
+        font-synthesis-weight: none;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    .portal ::selection {
+        background-color: var(--color-forest);
+        color: var(--color-bone);
+    }
+
+    .portal :focus-visible {
+        outline: 2px solid var(--color-brass);
+        outline-offset: 3px;
+    }
+
+    .portal h1,
+    .portal h2,
+    .portal h3 {
+        text-wrap: balance;
+    }
+
+    .portal p {
+        text-wrap: pretty;
+    }
+}
+
+@keyframes portal-rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.portal-rise {
+    animation: portal-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.portal-rise-1 {
+    animation-delay: 80ms;
+}
+
+.portal-rise-2 {
+    animation-delay: 180ms;
+}
+
+.portal-rise-3 {
+    animation-delay: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portal-rise {
+        animation: none;
+    }
+}
+
+/* ── Motif: satu lingkaran ──────────────────────────────────────────────
+   "Satu lingkaran pembinaan" jadi sistem visual: mask foto, bullet,
+   dan bentuk band CTA memakai geometri lingkaran yang sama. */
+.portal {
+    --ring-radius: 9999px;
+}
+
+.ring-mask {
+    border-radius: var(--ring-radius);
+    overflow: hidden;
+}
+
+.ring-bullet {
+    display: inline-block;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: var(--ring-radius);
+    background-color: var(--color-brass);
+    flex-shrink: 0;
+}
+
+/* Label kecil berbutir (dipakai hemat, bukan eyebrow di atas heading) */
+.ring-index {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Reveal default state: konten tetap terbaca tanpa JS; hanya bergerak bila
+   GSAP aktif. GSAP menghapus atribut data-reveal saat animasi jalan. */
+[data-reveal] {
+    will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* ── Konten kaya (WYSIWYG) ───────────────────────────────────────────────
+   Satu set gaya dipakai bersama oleh editor admin dan halaman publik agar
+   tulisan tampil sama saat disunting dan saat dibaca. */
+.prose-portal {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: color-mix(in oklab, var(--color-ink) 82%, transparent);
+}
+
+.prose-portal > * + * {
+    margin-top: 1.15em;
+}
+
+.prose-portal h1,
+.prose-portal h2,
+.prose-portal h3,
+.prose-portal h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-top: 1.8em;
+}
+
+.prose-portal h1 {
+    font-size: 2rem;
+}
+.prose-portal h2 {
+    font-size: 1.6rem;
+}
+.prose-portal h3 {
+    font-size: 1.3rem;
+}
+.prose-portal h4 {
+    font-size: 1.1rem;
+}
+
+.prose-portal a {
+    color: var(--color-forest);
+    text-decoration: underline;
+    text-decoration-color: var(--color-brass);
+    text-underline-offset: 3px;
+}
+
+.prose-portal strong {
+    color: var(--color-ink);
+    font-weight: 650;
+}
+
+.prose-portal ul,
+.prose-portal ol {
+    padding-left: 1.4em;
+}
+
+.prose-portal ul {
+    list-style: disc;
+}
+.prose-portal ol {
+    list-style: decimal;
+}
+
+.prose-portal li + li {
+    margin-top: 0.4em;
+}
+
+.prose-portal blockquote {
+    border-left: 3px solid var(--color-brass);
+    padding-left: 1rem;
+    font-style: italic;
+    color: color-mix(in oklab, var(--color-ink) 65%, transparent);
+}
+
+.prose-portal code {
+    font-size: 0.9em;
+    background: var(--color-sand);
+    padding: 0.1em 0.35em;
+    border-radius: 0.3rem;
+}
+
+.prose-portal pre {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 1rem 1.15rem;
+    border-radius: 0.75rem;
+    overflow-x: auto;
+}
+
+.prose-portal pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+.prose-portal img {
+    border-radius: 1rem;
+    max-width: 100%;
+    height: auto;
+}
+
+.prose-portal hr {
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    margin: 2em 0;
+}
+
+.prose-portal table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95em;
+}
+
+.prose-portal th,
+.prose-portal td {
+    border: 1px solid var(--color-line);
+    padding: 0.55em 0.75em;
+    text-align: left;
+}
+
+.prose-portal th {
+    background: var(--color-bone);
+}
+
+/* Tiptap: ProseMirror editing surface. */
+.tiptap-editor .ProseMirror {
+    min-height: 20rem;
+    outline: none;
+}
+
+.tiptap-editor .ProseMirror p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+    color: color-mix(in oklab, var(--color-ink) 35%, transparent);
+}
+
+.tiptap-editor .ProseMirror table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+    margin: 1rem 0;
+    overflow: hidden;
+}
+
+.tiptap-editor .ProseMirror td,
+.tiptap-editor .ProseMirror th {
+    border: 1px solid var(--color-line);
+    padding: 0.5rem 0.7rem;
+    vertical-align: top;
+    position: relative;
+}
+
+.tiptap-editor .ProseMirror th {
+    background: var(--color-bone);
+    font-weight: 600;
+}
+
+.tiptap-editor .ProseMirror .selectedCell::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in oklab, var(--color-forest) 12%, transparent);
+    pointer-events: none;
+}
+
+.tiptap-editor .ProseMirror img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+}

@@ -1,0 +1,235 @@
+{
+    "description": "Dataset 30 pertanyaan uji chatbot RAG (24 in-scope + 6 out-of-scope) beserta ground truth. Diperuntukkan eksperimen Hit Rate@K (via expected_content), latensi, dan evaluasi RAGAS (faithfulness & answer relevancy). Konten acuan: hasil ContentSeeder.",
+    "generated_at": "2026-11-15",
+    "note": "expected_content = slug dari tabel contents. Jika data basis pengetahuan diganti dengan data yayasan asli, perbarui dataset ini dan ContentSeeder agar tetap sinkron.",
+    "questions": [
+        {
+            "id": "Q01",
+            "type": "in-scope",
+            "category": "profil",
+            "question": "Apa visi dari yayasan ini?",
+            "expected_content": "profil-yayasan",
+            "ground_truth": "Visi yayasan adalah mencetak generasi yang berakhlak mulia dan berprestasi."
+        },
+        {
+            "id": "Q02",
+            "type": "in-scope",
+            "category": "profil",
+            "question": "Sebutkan misi yayasan pendidikan ini.",
+            "expected_content": "profil-yayasan",
+            "ground_truth": "Misi yayasan mencakup penyediaan fasilitas belajar yang layak, pemberian beasiswa bagi siswa berprestasi dari keluarga kurang mampu, serta pengembangan karakter melalui kegiatan ekstrakurikuler."
+        },
+        {
+            "id": "Q03",
+            "type": "in-scope",
+            "category": "profil",
+            "question": "Kapan jam pelayanan administrasi yayasan dibuka?",
+            "expected_content": "profil-yayasan",
+            "ground_truth": "Pelayanan administrasi yayasan dibuka setiap hari kerja pukul 08.00 sampai 15.00 WIB di kantor pusat."
+        },
+        {
+            "id": "Q04",
+            "type": "in-scope",
+            "category": "profil",
+            "question": "Jenis pendidikan apa saja yang diselenggarakan yayasan?",
+            "expected_content": "profil-yayasan",
+            "ground_truth": "Yayasan menyelenggarakan pendidikan formal dan non-formal yang terjangkau bagi masyarakat."
+        },
+        {
+            "id": "Q05",
+            "type": "in-scope",
+            "category": "program",
+            "question": "Program PAUD melayani anak usia berapa tahun?",
+            "expected_content": "program-paud",
+            "ground_truth": "Program PAUD melayani anak usia 4 sampai 6 tahun."
+        },
+        {
+            "id": "Q06",
+            "type": "in-scope",
+            "category": "program",
+            "question": "Kapan kegiatan belajar program PAUD berlangsung?",
+            "expected_content": "program-paud",
+            "ground_truth": "Kegiatan PAUD berlangsung setiap hari Senin sampai Jumat pukul 07.30 sampai 10.30 WIB."
+        },
+        {
+            "id": "Q07",
+            "type": "in-scope",
+            "category": "program",
+            "question": "Berapa iuran bulanan program PAUD dan apa saja yang tercakup di dalamnya?",
+            "expected_content": "program-paud",
+            "ground_truth": "Iuran bulanan PAUD sebesar Rp150.000 yang mencakup buku aktivitas dan makanan ringan."
+        },
+        {
+            "id": "Q08",
+            "type": "in-scope",
+            "category": "program",
+            "question": "Dokumen apa saja yang diperlukan untuk mendaftar program PAUD?",
+            "expected_content": "program-paud",
+            "ground_truth": "Pendaftaran PAUD dilakukan di sekretariat dengan membawa akta kelahiran, kartu keluarga, dan pas foto 2x3 sebanyak dua lembar."
+        },
+        {
+            "id": "Q09",
+            "type": "in-scope",
+            "category": "program",
+            "question": "Di mana pendaftaran program PAUD dilakukan?",
+            "expected_content": "program-paud",
+            "ground_truth": "Pendaftaran program PAUD dilakukan langsung ke sekretariat yayasan."
+        },
+        {
+            "id": "Q10",
+            "type": "in-scope",
+            "category": "program",
+            "question": "Berapa rata-rata nilai rapor minimal untuk mendapatkan beasiswa prestasi?",
+            "expected_content": "program-beasiswa-prestasi",
+            "ground_truth": "Rata-rata nilai rapor minimal untuk menerima beasiswa prestasi adalah 85."
+        },
+        {
+            "id": "Q11",
+            "type": "in-scope",
+            "category": "program",
+            "question": "Siapa saja yang dapat mendaftar program beasiswa prestasi?",
+            "expected_content": "program-beasiswa-prestasi",
+            "ground_truth": "Beasiswa diberikan kepada siswa dengan rata-rata nilai rapor minimal 85 dan penghasilan orang tua di bawah UMR."
+        },
+        {
+            "id": "Q12",
+            "type": "in-scope",
+            "category": "program",
+            "question": "Apa saja yang ditanggung oleh beasiswa prestasi?",
+            "expected_content": "program-beasiswa-prestasi",
+            "ground_truth": "Beasiswa menanggung biaya SPP selama satu tahun ajaran."
+        },
+        {
+            "id": "Q13",
+            "type": "in-scope",
+            "category": "program",
+            "question": "Sampai kapan batas pengisian formulir beasiswa prestasi?",
+            "expected_content": "program-beasiswa-prestasi",
+            "ground_truth": "Calon penerima mengisi formulir di sekretariat paling lambat akhir bulan Juli."
+        },
+        {
+            "id": "Q14",
+            "type": "in-scope",
+            "category": "program",
+            "question": "Kapan pengumuman hasil seleksi beasiswa disampaikan?",
+            "expected_content": "program-beasiswa-prestasi",
+            "ground_truth": "Pengumuman hasil seleksi disampaikan pada minggu kedua bulan Agustus melalui papan pengumuman dan WhatsApp resmi yayasan."
+        },
+        {
+            "id": "Q15",
+            "type": "in-scope",
+            "category": "berita",
+            "question": "Kegiatan apa yang dilakukan yayasan pada bulan Ramadan?",
+            "expected_content": "berita-bakti-sosial-ramadan",
+            "ground_truth": "Yayasan mengadakan bakti sosial berbagi sembako kepada 200 keluarga di sekitar lingkungan sekolah setiap bulan Ramadan."
+        },
+        {
+            "id": "Q16",
+            "type": "in-scope",
+            "category": "berita",
+            "question": "Berapa keluarga yang menerima bantuan sembako pada bakti sosial?",
+            "expected_content": "berita-bakti-sosial-ramadan",
+            "ground_truth": "Bakti sosial membagikan sembako kepada 200 keluarga di sekitar lingkungan sekolah."
+        },
+        {
+            "id": "Q17",
+            "type": "in-scope",
+            "category": "berita",
+            "question": "Siapa saja yang terlibat dalam kegiatan bakti sosial?",
+            "expected_content": "berita-bakti-sosial-ramadan",
+            "ground_truth": "Kegiatan bakti sosial melibatkan siswa, orang tua, dan relawan."
+        },
+        {
+            "id": "Q18",
+            "type": "in-scope",
+            "category": "berita",
+            "question": "Fasilitas apa saja yang dimiliki ruang kelas baru?",
+            "expected_content": "berita-pembangunan-ruang-kelas",
+            "ground_truth": "Ruang kelas baru dilengkapi dengan AC, proyektor, dan perpustakaan mini."
+        },
+        {
+            "id": "Q19",
+            "type": "in-scope",
+            "category": "berita",
+            "question": "Berapa ruang kelas baru yang sedang dibangun yayasan?",
+            "expected_content": "berita-pembangunan-ruang-kelas",
+            "ground_truth": "Pembangunan dua ruang kelas baru telah dimulai dan ditargetkan selesai pada awal tahun ajaran baru."
+        },
+        {
+            "id": "Q20",
+            "type": "in-scope",
+            "category": "berita",
+            "question": "Dari mana dana pembangunan ruang kelas baru berasal?",
+            "expected_content": "berita-pembangunan-ruang-kelas",
+            "ground_truth": "Proyek pembangunan ruang kelas didanai dari donasi orang tua dan dana sosial yayasan."
+        },
+        {
+            "id": "Q21",
+            "type": "in-scope",
+            "category": "pengumuman",
+            "question": "Kapan libur semester ganjil dimulai?",
+            "expected_content": "pengumuman-libur-semester-ganjil",
+            "ground_truth": "Libur semester ganjil dimulai tanggal 23 Desember."
+        },
+        {
+            "id": "Q22",
+            "type": "in-scope",
+            "category": "pengumuman",
+            "question": "Sampai tanggal berapa libur semester ganjil berlangsung?",
+            "expected_content": "pengumuman-libur-semester-ganjil",
+            "ground_truth": "Libur semester ganjil berlangsung dari tanggal 23 Desember sampai dengan 5 Januari."
+        },
+        {
+            "id": "Q23",
+            "type": "in-scope",
+            "category": "pengumuman",
+            "question": "Kapan kegiatan belajar mengajar dilanjutkan kembali setelah libur?",
+            "expected_content": "pengumuman-libur-semester-ganjil",
+            "ground_truth": "Kegiatan belajar mengajar dilanjutkan kembali pada tanggal 6 Januari."
+        },
+        {
+            "id": "Q24",
+            "type": "in-scope",
+            "category": "pengumuman",
+            "question": "Apakah kantor yayasan tetap melayani administrasi selama libur semester?",
+            "expected_content": "pengumuman-libur-semester-ganjil",
+            "ground_truth": "Selama libur, kantor yayasan tetap melayani administrasi pada hari kerja."
+        },
+        {
+            "id": "Q25",
+            "type": "out-of-scope",
+            "question": "Bagaimana cara membuat rendang daging yang enak?",
+            "ground_truth": null
+        },
+        {
+            "id": "Q26",
+            "type": "out-of-scope",
+            "question": "Bagaimana prakiraan cuaca di kota Semarang hari ini?",
+            "ground_truth": null
+        },
+        {
+            "id": "Q27",
+            "type": "out-of-scope",
+            "question": "Siapa pemenang Piala Dunia 2022?",
+            "ground_truth": null
+        },
+        {
+            "id": "Q28",
+            "type": "out-of-scope",
+            "question": "Berapa harga smartphone terbaru di pasaran?",
+            "ground_truth": null
+        },
+        {
+            "id": "Q29",
+            "type": "out-of-scope",
+            "question": "Bagaimana cara memperbaiki motor yang tidak mau distarter?",
+            "ground_truth": null
+        },
+        {
+            "id": "Q30",
+            "type": "out-of-scope",
+            "question": "Siapa presiden Amerika Serikat pada tahun 1963?",
+            "ground_truth": null
+        }
+    ]
+}

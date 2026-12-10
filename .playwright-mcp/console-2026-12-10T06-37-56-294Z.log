@@ -1,0 +1,13 @@
+[     706ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/__dev_login:180
+[    2299ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://portal.localhost:8001/__dev_login:267
+[   14646ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/__dev_login:180
+[   33454ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://portal.localhost:8001/__dev_login:267
+[  430415ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/login:180
+[  432040ms] [ERROR] Access to script at 'http://localhost:5173/@vite/client' from origin 'null' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://portal.localhost:8001/login:1
+[  432040ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5173/@vite/client:1
+[  432043ms] [ERROR] Access to script at 'http://localhost:5173/resources/js/app.tsx' from origin 'null' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://portal.localhost:8001/login:1
+[  432044ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5173/resources/js/app.tsx:1
+[  432044ms] [ERROR] Access to script at 'http://localhost:5173/resources/js/pages/auth/login.tsx' from origin 'null' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://portal.localhost:8001/login:1
+[  432044ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5173/resources/js/pages/auth/login.tsx:1
+[  432047ms] [ERROR] Access to script at 'http://localhost:5173/@react-refresh' from origin 'null' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://portal.localhost:8001/login:1
+[  432047ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5173/@react-refresh:1

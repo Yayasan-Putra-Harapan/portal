@@ -1,0 +1,11 @@
+[     627ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/admin/gallery/2/edit:180
+[    2585ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://portal.localhost:8001/admin/gallery/2/edit:267
+[   69235ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/admin/gallery:180
+[   69243ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://portal.localhost:8001/admin/gallery:267
+[  493192ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/admin/gallery:180
+[  493214ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://portal.localhost:8001/admin/gallery:267
+[  883672ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/admin/gallery:180
+[  892540ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://portal.localhost:8001/admin/gallery:267
+[  956141ms] [ERROR] [vite] ReferenceError: galeri is not defined
+    at http://localhost:5173/resources/js/components/portal/site-header.tsx?t=1796920388286:49:9 @ http://portal.localhost:8001/admin/gallery:267
+[  956142ms] [ERROR] [vite] Failed to reload /resources/js/components/portal/site-header.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://portal.localhost:8001/admin/gallery:267

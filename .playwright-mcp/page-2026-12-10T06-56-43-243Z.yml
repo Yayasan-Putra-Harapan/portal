@@ -1,0 +1,129 @@
+- generic [ref=f26e2]:
+      - generic [ref=f26e3]:
+            - link "Lompat ke konten" [ref=f26e4] [cursor=pointer]:
+                  - /url: '#konten-utama'
+            - banner [ref=f26e5]:
+                  - generic [ref=f26e6]:
+                        - link "PH Putra Harapan Yayasan Pendidikan Islam · Purwokerto" [ref=f26e7] [cursor=pointer]:
+                              - /url: /
+                              - generic [ref=f26e8]: PH
+                              - generic [ref=f26e9]:
+                                    - generic [ref=f26e10]: Putra Harapan
+                                    - generic [ref=f26e11]: Yayasan Pendidikan Islam · Purwokerto
+                        - navigation "Navigasi utama" [ref=f26e12]:
+                              - link "Profil" [ref=f26e13] [cursor=pointer]:
+                                    - /url: /profil
+                              - link "Jenjang" [ref=f26e14] [cursor=pointer]:
+                                    - /url: /unit-pendidikan
+                              - link "Program" [ref=f26e15] [cursor=pointer]:
+                                    - /url: /program
+                              - link "Berita" [ref=f26e16] [cursor=pointer]:
+                                    - /url: /berita
+                              - link "Agenda" [ref=f26e17] [cursor=pointer]:
+                                    - /url: /agenda
+                              - link "Kontak" [ref=f26e18] [cursor=pointer]:
+                                    - /url: /kontak
+                        - generic [ref=f26e19]:
+                              - link "0877-1870-7000" [ref=f26e20] [cursor=pointer]:
+                                    - /url: tel:087718707000
+                              - link "Daftar PPDB" [ref=f26e23] [cursor=pointer]:
+                                    - /url: /ppdb
+            - main [ref=f26e24]:
+                  - article [ref=f26e26]:
+                        - link "Semua berita" [ref=f26e27] [cursor=pointer]:
+                              - /url: /berita
+                        - generic [ref=f26e30]:
+                              - paragraph [ref=f26e31]: SMP Boarding School · 10 Desember 2026
+                              - heading "Uji Coba Konten Admin" [level=1] [ref=f26e32]
+                              - paragraph [ref=f26e33]: Ringkasan uji coba konten admin lewat editor WYSIWYG.
+                        - figure [ref=f26e34]:
+                              - img "Siswa SD Putra Harapan berfoto bersama" [ref=f26e35]
+                        - generic [ref=f26e36]:
+                              - generic [ref=f26e37]:
+                                    - paragraph [ref=f26e38]:
+                                          - strong [ref=f26e39]: Ini paragraf tebal.
+                                          - text: Konten kaya hasil editor Tiptap.
+                                    - heading "Subjudul" [level=2] [ref=f26e40]
+                                    - list [ref=f26e41]:
+                                          - listitem [ref=f26e42]: Poin satu
+                                          - listitem [ref=f26e43]: Poin dua
+                                    - blockquote [ref=f26e44]: Kutipan indah.
+                                    - paragraph [ref=f26e45]:
+                                          - link "Tautan contoh" [ref=f26e46] [cursor=pointer]:
+                                                - /url: https://putra-harapan.sch.id
+                              - complementary [ref=f26e47]:
+                                    - paragraph [ref=f26e48]: Informasi lain
+                                    - list [ref=f26e49]:
+                                          - listitem [ref=f26e50]:
+                                                - link "15 Nov 2026 Kegiatan Bakti Sosial Bulan Ramadan" [ref=f26e51] [cursor=pointer]:
+                                                      - /url: /berita/berita-bakti-sosial-ramadan
+                                                      - generic [ref=f26e52]: 15 Nov 2026
+                                                      - generic [ref=f26e53]: Kegiatan Bakti Sosial Bulan Ramadan
+                                          - listitem [ref=f26e54]:
+                                                - link "15 Nov 2026 Pembangunan Ruang Kelas Baru" [ref=f26e55] [cursor=pointer]:
+                                                      - /url: /berita/berita-pembangunan-ruang-kelas
+                                                      - generic [ref=f26e56]: 15 Nov 2026
+                                                      - generic [ref=f26e57]: Pembangunan Ruang Kelas Baru
+                                    - link "Semua berita" [ref=f26e58] [cursor=pointer]:
+                                          - /url: /berita
+            - contentinfo [ref=f26e61]:
+                  - generic [ref=f26e62]:
+                        - generic [ref=f26e63]:
+                              - generic [ref=f26e64]:
+                                    - paragraph [ref=f26e65]: Putra Harapan
+                                    - paragraph [ref=f26e66]: 'Satu yayasan yang menaungi PAUD, SD, SMP, dan SMA Boarding School. Anak bertumbuh dalam satu lingkaran pendidikan yang utuh: iman, ilmu, amal, dan akhlak.'
+                                    - link "Penerimaan Murid Baru 2027/2028" [ref=f26e67] [cursor=pointer]:
+                                          - /url: /ppdb
+                              - generic [ref=f26e71]:
+                                    - generic [ref=f26e72]:
+                                          - paragraph [ref=f26e73]: Jenjang
+                                          - list [ref=f26e74]:
+                                                - listitem [ref=f26e75]:
+                                                      - link "PAUD" [ref=f26e76] [cursor=pointer]:
+                                                            - /url: https://paud.putra-harapan.sch.id
+                                                - listitem [ref=f26e80]:
+                                                      - link "SD" [ref=f26e81] [cursor=pointer]:
+                                                            - /url: https://sd.putra-harapan.sch.id
+                                                - listitem [ref=f26e85]:
+                                                      - link "SMP" [ref=f26e86] [cursor=pointer]:
+                                                            - /url: https://smp.putra-harapan.sch.id
+                                                - listitem [ref=f26e90]:
+                                                      - link "SMA" [ref=f26e91] [cursor=pointer]:
+                                                            - /url: https://sma.putra-harapan.sch.id
+                                    - generic [ref=f26e95]:
+                                          - paragraph [ref=f26e96]: Jelajahi
+                                          - list [ref=f26e97]:
+                                                - listitem [ref=f26e98]:
+                                                      - link "Profil yayasan" [ref=f26e99] [cursor=pointer]:
+                                                            - /url: /profil
+                                                - listitem [ref=f26e100]:
+                                                      - link "Unit pendidikan" [ref=f26e101] [cursor=pointer]:
+                                                            - /url: /unit-pendidikan
+                                                - listitem [ref=f26e102]:
+                                                      - link "Program" [ref=f26e103] [cursor=pointer]:
+                                                            - /url: /program
+                                                - listitem [ref=f26e104]:
+                                                      - link "Berita" [ref=f26e105] [cursor=pointer]:
+                                                            - /url: /berita
+                                                - listitem [ref=f26e106]:
+                                                      - link "Agenda" [ref=f26e107] [cursor=pointer]:
+                                                            - /url: /agenda
+                                                - listitem [ref=f26e108]:
+                                                      - link "Kontak" [ref=f26e109] [cursor=pointer]:
+                                                            - /url: /kontak
+                                    - generic [ref=f26e110]:
+                                          - paragraph [ref=f26e111]: Kantor yayasan
+                                          - generic [ref=f26e112]:
+                                                - paragraph [ref=f26e113]: Jl. Ks. Tubun No. 77, Rejasari, Purwokerto Barat, Banyumas, Jawa Tengah
+                                                - paragraph [ref=f26e114]:
+                                                      - link "0877-1870-7000" [ref=f26e115] [cursor=pointer]:
+                                                            - /url: tel:087718707000
+                                                      - generic [ref=f26e116]: Panitia PPDB
+                                                - paragraph [ref=f26e117]:
+                                                      - link "lpaputraharapanpurwokerto@gmail.com" [ref=f26e118] [cursor=pointer]:
+                                                            - /url: mailto:lpaputraharapanpurwokerto@gmail.com
+                        - generic [ref=f26e119]:
+                              - paragraph [ref=f26e120]: © 2026 Yayasan Pendidikan Islam Putra Harapan
+                              - paragraph [ref=f26e121]: Purwokerto Barat, Banyumas, Jawa Tengah
+            - button "Buka asisten virtual" [ref=f26e122]
+      - region "Notifications alt+T"

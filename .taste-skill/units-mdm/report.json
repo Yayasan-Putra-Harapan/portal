@@ -1,0 +1,1859 @@
+{
+    "url": "http://127.0.0.1:8000/unit-pendidikan",
+    "at": "2026-12-09T18:00:08.577Z",
+    "allow": [],
+    "viewports": [
+        {
+            "width": 1440,
+            "height": 900,
+            "load": "load",
+            "screens": 7,
+            "filled": [1, 1, 1, 1, 1, 0.99, 0.99],
+            "motion": {
+                "elements": 36,
+                "css": 0,
+                "transitions": 2,
+                "scripted": 34,
+                "videos": 0,
+                "playingVideos": 0
+            },
+            "metrics": {
+                "viewport": {
+                    "w": 1440,
+                    "h": 900
+                },
+                "page": {
+                    "height": 5576,
+                    "screens": 6.2,
+                    "words": 632,
+                    "img": 4,
+                    "video": 0,
+                    "canvas": 0,
+                    "svg": 13,
+                    "sections": 8,
+                    "horizontalOverflow": 0,
+                    "overflowCulprits": [],
+                    "uiFragments": 0,
+                    "uiAbuse": false,
+                    "realPictures": 4,
+                    "videoCount": 0,
+                    "uiPictures": 0,
+                    "pictureSamples": [
+                        "sd-4.jpg",
+                        "sd-5.jpg",
+                        "smp-3.jpeg",
+                        "sma-1.jpg"
+                    ],
+                    "blendText": 0,
+                    "sideScrollers": 0,
+                    "brokenImages": [],
+                    "emoji": [],
+                    "videosNoPoster": 0
+                },
+                "hero": {
+                    "text": "Empat sekolah, satu lingkaran pembinaan.",
+                    "words": 5,
+                    "chars": 40,
+                    "lines": 2,
+                    "size": 60,
+                    "vw": 4.2,
+                    "font": "Fraunces",
+                    "weight": 400,
+                    "tracking": -0.025,
+                    "leading": 1.02,
+                    "upper": false,
+                    "italic": false,
+                    "mono": false,
+                    "align": "left",
+                    "position": "center",
+                    "widthRatio": 0.62,
+                    "top": 170,
+                    "tag": "h1",
+                    "kind": "heading"
+                },
+                "h1": {
+                    "text": "Empat sekolah, satu lingkaran pembinaan.",
+                    "words": 5,
+                    "lines": 2,
+                    "size": 60,
+                    "font": "Fraunces"
+                },
+                "headings": [
+                    {
+                        "text": "Empat sekolah, satu lingkaran pembinaan.",
+                        "words": 5,
+                        "chars": 40,
+                        "lines": 2,
+                        "size": 60,
+                        "vw": 4.2,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.02,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.62,
+                        "top": 170,
+                        "tag": "h1",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "PAUD Terpadu Putra Harapan",
+                        "words": 4,
+                        "chars": 26,
+                        "lines": 2,
+                        "size": 48,
+                        "vw": 3.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "right",
+                        "widthRatio": 0.36,
+                        "top": 636,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "SD Terpadu Putra Harapan",
+                        "words": 4,
+                        "chars": 24,
+                        "lines": 2,
+                        "size": 48,
+                        "vw": 3.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.36,
+                        "top": 1483,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "SMP Boarding School Putra Harapan",
+                        "words": 5,
+                        "chars": 33,
+                        "lines": 2,
+                        "size": 48,
+                        "vw": 3.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "right",
+                        "widthRatio": 0.36,
+                        "top": 2305,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "SMA Boarding School Putra Harapan",
+                        "words": 5,
+                        "chars": 33,
+                        "lines": 2,
+                        "size": 48,
+                        "vw": 3.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.36,
+                        "top": 3166,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Sarana yang menopang kegiatan harian.",
+                        "words": 5,
+                        "chars": 37,
+                        "lines": 2,
+                        "size": 48,
+                        "vw": 3.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.47,
+                        "top": 4028,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "8",
+                        "words": 1,
+                        "chars": 1,
+                        "lines": 1,
+                        "size": 48,
+                        "vw": 3.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": 0,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.18,
+                        "top": 4238,
+                        "tag": "span",
+                        "kind": "statement"
+                    },
+                    {
+                        "text": "32",
+                        "words": 1,
+                        "chars": 2,
+                        "lines": 1,
+                        "size": 48,
+                        "vw": 3.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": 0,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.18,
+                        "top": 4238,
+                        "tag": "span",
+                        "kind": "statement"
+                    },
+                    {
+                        "text": "8.950",
+                        "words": 1,
+                        "chars": 5,
+                        "lines": 1,
+                        "size": 48,
+                        "vw": 3.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": 0,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "right",
+                        "widthRatio": 0.18,
+                        "top": 4238,
+                        "tag": "span",
+                        "kind": "statement"
+                    },
+                    {
+                        "text": "16",
+                        "words": 1,
+                        "chars": 2,
+                        "lines": 1,
+                        "size": 48,
+                        "vw": 3.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": 0,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "right",
+                        "widthRatio": 0.18,
+                        "top": 4238,
+                        "tag": "span",
+                        "kind": "statement"
+                    },
+                    {
+                        "text": "Masih ragu memilih jenjang?",
+                        "words": 4,
+                        "chars": 27,
+                        "lines": 2,
+                        "size": 48,
+                        "vw": 3.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.4,
+                        "top": 4838,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Putra Harapan",
+                        "words": 2,
+                        "chars": 13,
+                        "lines": 1,
+                        "size": 60,
+                        "vw": 4.2,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.39,
+                        "top": 5186,
+                        "tag": "p",
+                        "kind": "statement"
+                    }
+                ],
+                "headingSummary": {
+                    "count": 12,
+                    "maxLines": 2,
+                    "over2Lines": 0,
+                    "statements": 5,
+                    "centered": 0,
+                    "medianWords": 4,
+                    "mixedFontHeadings": 0
+                },
+                "type": {
+                    "families": [
+                        {
+                            "family": "Instrument Sans",
+                            "share": 0.94,
+                            "mono": false
+                        },
+                        {
+                            "family": "Fraunces",
+                            "share": 0.06,
+                            "mono": false
+                        }
+                    ],
+                    "familyCount": 2,
+                    "sizes": [13, 14, 16, 18, 20, 48, 60],
+                    "sizeCount": 7,
+                    "notLoaded": [],
+                    "body": {
+                        "font": "Instrument Sans",
+                        "size": 16,
+                        "leading": 1.63,
+                        "weight": 400,
+                        "tracking": 0,
+                        "contrast": 14.3
+                    },
+                    "measureChars": 66,
+                    "max": {
+                        "size": 60,
+                        "vw": 4.2,
+                        "font": "Fraunces",
+                        "text": "Empat sekolah, satu lingkaran pembinaan."
+                    },
+                    "monoShare": 0,
+                    "monoProseShare": 0,
+                    "monoFamilies": [],
+                    "monoSamples": [],
+                    "microLabels": 0,
+                    "microLabelShare": 0,
+                    "microSamples": [],
+                    "upperShare": 0,
+                    "centerShare": 0,
+                    "smallText": 0
+                },
+                "eyebrows": [],
+                "numbered": [],
+                "color": {
+                    "bodyBg": "#0a0a0a",
+                    "bodyBgHsl": {
+                        "h": 0,
+                        "s": 0,
+                        "l": 0.04
+                    },
+                    "dark": true,
+                    "sectionBgs": [
+                        {
+                            "color": "#eef5fb",
+                            "top": 0,
+                            "hsl": {
+                                "h": 208,
+                                "s": 0.62,
+                                "l": 0.96
+                            }
+                        },
+                        {
+                            "color": "#f7fbfe",
+                            "top": 1387,
+                            "hsl": {
+                                "h": 206,
+                                "s": 0.78,
+                                "l": 0.98
+                            }
+                        },
+                        {
+                            "color": "#0b3a6b",
+                            "top": 4758,
+                            "hsl": {
+                                "h": 211,
+                                "s": 0.81,
+                                "l": 0.23
+                            }
+                        }
+                    ],
+                    "textColors": [
+                        {
+                            "color": "#0d2340",
+                            "share": 0.31
+                        },
+                        {
+                            "color": "#0e2340",
+                            "share": 0.25
+                        },
+                        {
+                            "color": "#0f2340",
+                            "share": 0.1
+                        },
+                        {
+                            "color": "#eef5fb",
+                            "share": 0.08
+                        },
+                        {
+                            "color": "#0e2440",
+                            "share": 0.06
+                        }
+                    ],
+                    "button": {
+                        "bg": "#57b8ef",
+                        "hsl": {
+                            "h": 202,
+                            "s": 0.83,
+                            "l": 0.64
+                        },
+                        "fg": "#0e2340"
+                    },
+                    "lowContrast": []
+                },
+                "buttons": {
+                    "count": 5,
+                    "inHero": 2,
+                    "radius": 0,
+                    "height": 46,
+                    "withShadow": 0,
+                    "withGradient": 0,
+                    "mono": 0,
+                    "upper": 0,
+                    "heroLabels": ["Daftar PPDB", "PAUD"]
+                },
+                "surfaces": {
+                    "shadowStatic": 0,
+                    "shadowOverlay": 1,
+                    "shadowSamples": [],
+                    "gradients": 0,
+                    "scrims": 0,
+                    "gradientSamples": [],
+                    "gradientText": 0,
+                    "hairlines": 1,
+                    "hairlineSamples": ["section.relative.isolate 1440px"],
+                    "outlinedBoxes": 1,
+                    "dashed": 0,
+                    "blurred": 0,
+                    "roundedBoxes": 2,
+                    "boxRadius": 99,
+                    "squareMedia": 0,
+                    "roundedMedia": 4,
+                    "mediaRadius": 32,
+                    "textShadow": 0,
+                    "cardRows": []
+                },
+                "heroMedia": [],
+                "nav": {
+                    "links": 9,
+                    "fixed": true,
+                    "height": 74,
+                    "floatingPill": false,
+                    "blur": false
+                },
+                "fontsLoaded": ["instrument sans", "fraunces"]
+            },
+            "layout": {
+                "viewport": {
+                    "w": 1440,
+                    "h": 900
+                },
+                "pageH": 5576,
+                "margins": {
+                    "left": 164,
+                    "right": 164
+                },
+                "sections": [
+                    {
+                        "sel": "main#konten-utama.flex-1",
+                        "tag": "main",
+                        "top": 74,
+                        "height": 5032,
+                        "words": 543,
+                        "media": 4,
+                        "middle": 0,
+                        "heading": {
+                            "text": "Empat sekolah, satu lingkaran pembinaan.",
+                            "size": 60,
+                            "tag": "h1"
+                        },
+                        "left": 164,
+                        "right": 164,
+                        "textLeft": 164,
+                        "textRight": 181,
+                        "fullBleed": false,
+                        "footer": false,
+                        "hero": true,
+                        "continues": false,
+                        "pinned": false
+                    },
+                    {
+                        "sel": "footer.bg-forest-deep.text-bone",
+                        "tag": "footer",
+                        "top": 5106,
+                        "height": 470,
+                        "words": 78,
+                        "media": 0,
+                        "middle": 166,
+                        "heading": {
+                            "text": "Putra Harapan",
+                            "size": 60,
+                            "tag": "p"
+                        },
+                        "left": 164,
+                        "right": 125,
+                        "textLeft": 164,
+                        "textRight": 125,
+                        "fullBleed": false,
+                        "footer": true,
+                        "hero": false,
+                        "continues": false,
+                        "pinned": false
+                    }
+                ],
+                "gaps": [],
+                "h1s": [
+                    {
+                        "text": "Empat sekolah, satu lingkaran pembinaan.",
+                        "size": 60,
+                        "top": 170,
+                        "firstScreen": true
+                    }
+                ],
+                "edgeText": [],
+                "edges": [
+                    {
+                        "x": 164,
+                        "n": 12
+                    },
+                    {
+                        "x": 752,
+                        "n": 6
+                    }
+                ],
+                "leftBlocks": 18,
+                "bodySize": 16,
+                "stage": false,
+                "explains": true,
+                "slivers": [],
+                "voidShare": 0.24,
+                "voidBox": {
+                    "x": 780,
+                    "y": 120,
+                    "w": 660,
+                    "h": 480
+                }
+            },
+            "app": null,
+            "consoleErrors": []
+        },
+        {
+            "width": 768,
+            "height": 1024,
+            "load": "load",
+            "screens": 8,
+            "filled": [1, 1, 1, 1, 1, 1, 1, 0.97],
+            "motion": {
+                "elements": 36,
+                "css": 0,
+                "transitions": 2,
+                "scripted": 34,
+                "videos": 0,
+                "playingVideos": 0
+            },
+            "metrics": {
+                "viewport": {
+                    "w": 768,
+                    "h": 1024
+                },
+                "page": {
+                    "height": 7954,
+                    "screens": 7.8,
+                    "words": 624,
+                    "img": 4,
+                    "video": 0,
+                    "canvas": 0,
+                    "svg": 13,
+                    "sections": 8,
+                    "horizontalOverflow": 0,
+                    "overflowCulprits": [],
+                    "uiFragments": 0,
+                    "uiAbuse": false,
+                    "realPictures": 4,
+                    "videoCount": 0,
+                    "uiPictures": 0,
+                    "pictureSamples": [
+                        "sd-4.jpg",
+                        "sd-5.jpg",
+                        "smp-3.jpeg",
+                        "sma-1.jpg"
+                    ],
+                    "blendText": 0,
+                    "sideScrollers": 0,
+                    "brokenImages": [],
+                    "emoji": [],
+                    "videosNoPoster": 0
+                },
+                "hero": {
+                    "text": "Empat sekolah, satu lingkaran pembinaan.",
+                    "words": 5,
+                    "chars": 40,
+                    "lines": 2,
+                    "size": 60,
+                    "vw": 7.8,
+                    "font": "Fraunces",
+                    "weight": 400,
+                    "tracking": -0.025,
+                    "leading": 1.02,
+                    "upper": false,
+                    "italic": false,
+                    "mono": false,
+                    "align": "left",
+                    "position": "center",
+                    "widthRatio": 0.95,
+                    "top": 170,
+                    "tag": "h1",
+                    "kind": "heading"
+                },
+                "h1": {
+                    "text": "Empat sekolah, satu lingkaran pembinaan.",
+                    "words": 5,
+                    "lines": 2,
+                    "size": 60,
+                    "font": "Fraunces"
+                },
+                "headings": [
+                    {
+                        "text": "Empat sekolah, satu lingkaran pembinaan.",
+                        "words": 5,
+                        "chars": 40,
+                        "lines": 2,
+                        "size": 60,
+                        "vw": 7.8,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.02,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.95,
+                        "top": 170,
+                        "tag": "h1",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "PAUD Terpadu Putra Harapan",
+                        "words": 4,
+                        "chars": 26,
+                        "lines": 1,
+                        "size": 48,
+                        "vw": 6.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.95,
+                        "top": 1254,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "SD Terpadu Putra Harapan",
+                        "words": 4,
+                        "chars": 24,
+                        "lines": 1,
+                        "size": 48,
+                        "vw": 6.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.95,
+                        "top": 2611,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "SMP Boarding School Putra Harapan",
+                        "words": 5,
+                        "chars": 33,
+                        "lines": 2,
+                        "size": 48,
+                        "vw": 6.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.95,
+                        "top": 3967,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "SMA Boarding School Putra Harapan",
+                        "words": 5,
+                        "chars": 33,
+                        "lines": 2,
+                        "size": 48,
+                        "vw": 6.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.95,
+                        "top": 5384,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Sarana yang menopang kegiatan harian.",
+                        "words": 5,
+                        "chars": 37,
+                        "lines": 2,
+                        "size": 48,
+                        "vw": 6.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.88,
+                        "top": 6157,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "8",
+                        "words": 1,
+                        "chars": 1,
+                        "lines": 1,
+                        "size": 48,
+                        "vw": 6.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": 0,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.21,
+                        "top": 6367,
+                        "tag": "span",
+                        "kind": "statement"
+                    },
+                    {
+                        "text": "32",
+                        "words": 1,
+                        "chars": 2,
+                        "lines": 1,
+                        "size": 48,
+                        "vw": 6.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": 0,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.21,
+                        "top": 6367,
+                        "tag": "span",
+                        "kind": "statement"
+                    },
+                    {
+                        "text": "8.950",
+                        "words": 1,
+                        "chars": 5,
+                        "lines": 1,
+                        "size": 48,
+                        "vw": 6.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": 0,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "right",
+                        "widthRatio": 0.21,
+                        "top": 6367,
+                        "tag": "span",
+                        "kind": "statement"
+                    },
+                    {
+                        "text": "16",
+                        "words": 1,
+                        "chars": 2,
+                        "lines": 1,
+                        "size": 48,
+                        "vw": 6.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": 0,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "right",
+                        "widthRatio": 0.21,
+                        "top": 6367,
+                        "tag": "span",
+                        "kind": "statement"
+                    },
+                    {
+                        "text": "Masih ragu memilih jenjang?",
+                        "words": 4,
+                        "chars": 27,
+                        "lines": 2,
+                        "size": 48,
+                        "vw": 6.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.58,
+                        "top": 6967,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Putra Harapan",
+                        "words": 2,
+                        "chars": 13,
+                        "lines": 1,
+                        "size": 60,
+                        "vw": 7.8,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.95,
+                        "top": 7315,
+                        "tag": "p",
+                        "kind": "statement"
+                    }
+                ],
+                "headingSummary": {
+                    "count": 12,
+                    "maxLines": 2,
+                    "over2Lines": 0,
+                    "statements": 5,
+                    "centered": 0,
+                    "medianWords": 4,
+                    "mixedFontHeadings": 0
+                },
+                "type": {
+                    "families": [
+                        {
+                            "family": "Instrument Sans",
+                            "share": 0.94,
+                            "mono": false
+                        },
+                        {
+                            "family": "Fraunces",
+                            "share": 0.06,
+                            "mono": false
+                        }
+                    ],
+                    "familyCount": 2,
+                    "sizes": [13, 14, 16, 18, 20, 48, 60],
+                    "sizeCount": 7,
+                    "notLoaded": [],
+                    "body": {
+                        "font": "Instrument Sans",
+                        "size": 16,
+                        "leading": 1.63,
+                        "weight": 400,
+                        "tracking": 0,
+                        "contrast": 14.3
+                    },
+                    "measureChars": 91,
+                    "max": {
+                        "size": 60,
+                        "vw": 7.8,
+                        "font": "Fraunces",
+                        "text": "Empat sekolah, satu lingkaran pembinaan."
+                    },
+                    "monoShare": 0,
+                    "monoProseShare": 0,
+                    "monoFamilies": [],
+                    "monoSamples": [],
+                    "microLabels": 0,
+                    "microLabelShare": 0,
+                    "microSamples": [],
+                    "upperShare": 0.01,
+                    "centerShare": 0,
+                    "smallText": 0
+                },
+                "eyebrows": [],
+                "numbered": [],
+                "color": {
+                    "bodyBg": "#0a0a0a",
+                    "bodyBgHsl": {
+                        "h": 0,
+                        "s": 0,
+                        "l": 0.04
+                    },
+                    "dark": true,
+                    "sectionBgs": [
+                        {
+                            "color": "#eef5fb",
+                            "top": 0,
+                            "hsl": {
+                                "h": 208,
+                                "s": 0.62,
+                                "l": 0.96
+                            }
+                        },
+                        {
+                            "color": "#f7fbfe",
+                            "top": 1897,
+                            "hsl": {
+                                "h": 206,
+                                "s": 0.78,
+                                "l": 0.98
+                            }
+                        },
+                        {
+                            "color": "#0b3a6b",
+                            "top": 6887,
+                            "hsl": {
+                                "h": 211,
+                                "s": 0.81,
+                                "l": 0.23
+                            }
+                        }
+                    ],
+                    "textColors": [
+                        {
+                            "color": "#0d2340",
+                            "share": 0.32
+                        },
+                        {
+                            "color": "#0e2340",
+                            "share": 0.26
+                        },
+                        {
+                            "color": "#0f2340",
+                            "share": 0.1
+                        },
+                        {
+                            "color": "#eef5fb",
+                            "share": 0.08
+                        },
+                        {
+                            "color": "#0e2440",
+                            "share": 0.05
+                        }
+                    ],
+                    "button": {
+                        "bg": "#57b8ef",
+                        "hsl": {
+                            "h": 202,
+                            "s": 0.83,
+                            "l": 0.64
+                        },
+                        "fg": "#0e2340"
+                    },
+                    "lowContrast": []
+                },
+                "buttons": {
+                    "count": 4,
+                    "inHero": 1,
+                    "radius": 0,
+                    "height": 44,
+                    "withShadow": 0,
+                    "withGradient": 0,
+                    "mono": 0,
+                    "upper": 0,
+                    "heroLabels": ["PAUD"]
+                },
+                "surfaces": {
+                    "shadowStatic": 0,
+                    "shadowOverlay": 1,
+                    "shadowSamples": [],
+                    "gradients": 0,
+                    "scrims": 0,
+                    "gradientSamples": [],
+                    "gradientText": 0,
+                    "hairlines": 1,
+                    "hairlineSamples": ["section.relative.isolate 768px"],
+                    "outlinedBoxes": 1,
+                    "dashed": 0,
+                    "blurred": 0,
+                    "roundedBoxes": 2,
+                    "boxRadius": 99,
+                    "squareMedia": 0,
+                    "roundedMedia": 4,
+                    "mediaRadius": 32,
+                    "textShadow": 0,
+                    "cardRows": []
+                },
+                "heroMedia": [
+                    {
+                        "type": "img",
+                        "ratio": 0.36
+                    }
+                ],
+                "nav": {
+                    "links": 2,
+                    "fixed": true,
+                    "height": 74,
+                    "floatingPill": false,
+                    "blur": false
+                },
+                "fontsLoaded": ["instrument sans", "fraunces"]
+            },
+            "layout": {
+                "viewport": {
+                    "w": 768,
+                    "h": 1024
+                },
+                "pageH": 7954,
+                "margins": {
+                    "left": 20,
+                    "right": 20
+                },
+                "sections": [
+                    {
+                        "sel": "main#konten-utama.flex-1",
+                        "tag": "main",
+                        "top": 74,
+                        "height": 7161,
+                        "words": 543,
+                        "media": 4,
+                        "middle": 0,
+                        "heading": {
+                            "text": "Empat sekolah, satu lingkaran pembinaan.",
+                            "size": 60,
+                            "tag": "h1"
+                        },
+                        "left": 20,
+                        "right": 20,
+                        "textLeft": 20,
+                        "textRight": 25,
+                        "fullBleed": false,
+                        "footer": false,
+                        "hero": true,
+                        "continues": false,
+                        "pinned": false
+                    },
+                    {
+                        "sel": "footer.bg-forest-deep.text-bone",
+                        "tag": "footer",
+                        "top": 7235,
+                        "height": 720,
+                        "words": 78,
+                        "media": 0,
+                        "middle": 15,
+                        "heading": {
+                            "text": "Putra Harapan",
+                            "size": 60,
+                            "tag": "p"
+                        },
+                        "left": 20,
+                        "right": 20,
+                        "textLeft": 20,
+                        "textRight": 20,
+                        "fullBleed": false,
+                        "footer": true,
+                        "hero": false,
+                        "continues": false,
+                        "pinned": false
+                    }
+                ],
+                "gaps": [],
+                "h1s": [
+                    {
+                        "text": "Empat sekolah, satu lingkaran pembinaan.",
+                        "size": 60,
+                        "top": 170,
+                        "firstScreen": true
+                    }
+                ],
+                "edgeText": [],
+                "edges": [
+                    {
+                        "x": 20,
+                        "n": 18
+                    }
+                ],
+                "leftBlocks": 18,
+                "bodySize": 16,
+                "stage": false,
+                "explains": true,
+                "slivers": [],
+                "voidShare": 0,
+                "voidBox": null
+            },
+            "app": null,
+            "consoleErrors": []
+        },
+        {
+            "width": 390,
+            "height": 844,
+            "load": "load",
+            "screens": 10,
+            "filled": [1, 1, 1, 1, 1, 1, 1, 1, 0.75, 0.79],
+            "motion": {
+                "elements": 36,
+                "css": 0,
+                "transitions": 2,
+                "scripted": 34,
+                "videos": 0,
+                "playingVideos": 0
+            },
+            "metrics": {
+                "viewport": {
+                    "w": 390,
+                    "h": 844
+                },
+                "page": {
+                    "height": 7959,
+                    "screens": 9.4,
+                    "words": 624,
+                    "img": 4,
+                    "video": 0,
+                    "canvas": 0,
+                    "svg": 13,
+                    "sections": 8,
+                    "horizontalOverflow": 0,
+                    "overflowCulprits": [],
+                    "uiFragments": 0,
+                    "uiAbuse": false,
+                    "realPictures": 4,
+                    "videoCount": 0,
+                    "uiPictures": 0,
+                    "pictureSamples": [
+                        "sd-4.jpg",
+                        "sd-5.jpg",
+                        "smp-3.jpeg",
+                        "sma-1.jpg"
+                    ],
+                    "blendText": 0,
+                    "sideScrollers": 0,
+                    "brokenImages": [],
+                    "emoji": [],
+                    "videosNoPoster": 0
+                },
+                "hero": {
+                    "text": "Empat sekolah, satu lingkaran pembinaan.",
+                    "words": 5,
+                    "chars": 40,
+                    "lines": 3,
+                    "size": 36,
+                    "vw": 9.2,
+                    "font": "Fraunces",
+                    "weight": 400,
+                    "tracking": -0.025,
+                    "leading": 1.02,
+                    "upper": false,
+                    "italic": false,
+                    "mono": false,
+                    "align": "left",
+                    "position": "center",
+                    "widthRatio": 0.9,
+                    "top": 138,
+                    "tag": "h1",
+                    "kind": "heading"
+                },
+                "h1": {
+                    "text": "Empat sekolah, satu lingkaran pembinaan.",
+                    "words": 5,
+                    "lines": 3,
+                    "size": 36,
+                    "font": "Fraunces"
+                },
+                "headings": [
+                    {
+                        "text": "Empat sekolah, satu lingkaran pembinaan.",
+                        "words": 5,
+                        "chars": 40,
+                        "lines": 3,
+                        "size": 36,
+                        "vw": 9.2,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.02,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 138,
+                        "tag": "h1",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "PAUD Terpadu Putra Harapan",
+                        "words": 4,
+                        "chars": 26,
+                        "lines": 2,
+                        "size": 30,
+                        "vw": 7.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 856,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "SD Terpadu Putra Harapan",
+                        "words": 4,
+                        "chars": 24,
+                        "lines": 2,
+                        "size": 30,
+                        "vw": 7.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 2109,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "SMP Boarding School Putra Harapan",
+                        "words": 5,
+                        "chars": 33,
+                        "lines": 2,
+                        "size": 30,
+                        "vw": 7.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 3319,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "SMA Boarding School Putra Harapan",
+                        "words": 5,
+                        "chars": 33,
+                        "lines": 2,
+                        "size": 30,
+                        "vw": 7.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 4535,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Sarana yang menopang kegiatan harian.",
+                        "words": 5,
+                        "chars": 37,
+                        "lines": 2,
+                        "size": 30,
+                        "vw": 7.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 5391,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "8",
+                        "words": 1,
+                        "chars": 1,
+                        "lines": 1,
+                        "size": 36,
+                        "vw": 9.2,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": 0,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.42,
+                        "top": 5575,
+                        "tag": "span",
+                        "kind": "statement"
+                    },
+                    {
+                        "text": "32",
+                        "words": 1,
+                        "chars": 2,
+                        "lines": 1,
+                        "size": 36,
+                        "vw": 9.2,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": 0,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "right",
+                        "widthRatio": 0.42,
+                        "top": 5575,
+                        "tag": "span",
+                        "kind": "statement"
+                    },
+                    {
+                        "text": "8.950",
+                        "words": 1,
+                        "chars": 5,
+                        "lines": 1,
+                        "size": 36,
+                        "vw": 9.2,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": 0,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.42,
+                        "top": 5683,
+                        "tag": "span",
+                        "kind": "statement"
+                    },
+                    {
+                        "text": "16",
+                        "words": 1,
+                        "chars": 2,
+                        "lines": 1,
+                        "size": 36,
+                        "vw": 9.2,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": 0,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "right",
+                        "widthRatio": 0.42,
+                        "top": 5683,
+                        "tag": "span",
+                        "kind": "statement"
+                    },
+                    {
+                        "text": "Masih ragu memilih jenjang?",
+                        "words": 4,
+                        "chars": 27,
+                        "lines": 2,
+                        "size": 30,
+                        "vw": 7.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 6543,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Putra Harapan",
+                        "words": 2,
+                        "chars": 13,
+                        "lines": 1,
+                        "size": 36,
+                        "vw": 9.2,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 6886,
+                        "tag": "p",
+                        "kind": "statement"
+                    }
+                ],
+                "headingSummary": {
+                    "count": 12,
+                    "maxLines": 3,
+                    "over2Lines": 1,
+                    "statements": 5,
+                    "centered": 0,
+                    "medianWords": 4,
+                    "mixedFontHeadings": 0
+                },
+                "type": {
+                    "families": [
+                        {
+                            "family": "Instrument Sans",
+                            "share": 0.94,
+                            "mono": false
+                        },
+                        {
+                            "family": "Fraunces",
+                            "share": 0.06,
+                            "mono": false
+                        }
+                    ],
+                    "familyCount": 2,
+                    "sizes": [13, 14, 16, 18, 20, 30, 36],
+                    "sizeCount": 7,
+                    "notLoaded": [],
+                    "body": {
+                        "font": "Instrument Sans",
+                        "size": 16,
+                        "leading": 1.63,
+                        "weight": 400,
+                        "tracking": 0,
+                        "contrast": 14.2
+                    },
+                    "measureChars": 44,
+                    "max": {
+                        "size": 36,
+                        "vw": 9.2,
+                        "font": "Fraunces",
+                        "text": "Empat sekolah, satu lingkaran pembinaan."
+                    },
+                    "monoShare": 0,
+                    "monoProseShare": 0,
+                    "monoFamilies": [],
+                    "monoSamples": [],
+                    "microLabels": 0,
+                    "microLabelShare": 0,
+                    "microSamples": [],
+                    "upperShare": 0.01,
+                    "centerShare": 0,
+                    "smallText": 0
+                },
+                "eyebrows": [],
+                "numbered": [],
+                "color": {
+                    "bodyBg": "#0a0a0a",
+                    "bodyBgHsl": {
+                        "h": 0,
+                        "s": 0,
+                        "l": 0.04
+                    },
+                    "dark": true,
+                    "sectionBgs": [
+                        {
+                            "color": "#eef5fb",
+                            "top": 0,
+                            "hsl": {
+                                "h": 208,
+                                "s": 0.62,
+                                "l": 0.96
+                            }
+                        },
+                        {
+                            "color": "#f7fbfe",
+                            "top": 1690,
+                            "hsl": {
+                                "h": 206,
+                                "s": 0.78,
+                                "l": 0.98
+                            }
+                        },
+                        {
+                            "color": "#0b3a6b",
+                            "top": 6479,
+                            "hsl": {
+                                "h": 211,
+                                "s": 0.81,
+                                "l": 0.23
+                            }
+                        }
+                    ],
+                    "textColors": [
+                        {
+                            "color": "#0d2340",
+                            "share": 0.32
+                        },
+                        {
+                            "color": "#0e2340",
+                            "share": 0.26
+                        },
+                        {
+                            "color": "#0f2340",
+                            "share": 0.1
+                        },
+                        {
+                            "color": "#eef5fb",
+                            "share": 0.08
+                        },
+                        {
+                            "color": "#0e2440",
+                            "share": 0.05
+                        }
+                    ],
+                    "button": {
+                        "bg": "#57b8ef",
+                        "hsl": {
+                            "h": 202,
+                            "s": 0.83,
+                            "l": 0.64
+                        },
+                        "fg": "#0e2340"
+                    },
+                    "lowContrast": []
+                },
+                "buttons": {
+                    "count": 4,
+                    "inHero": 1,
+                    "radius": 0,
+                    "height": 46,
+                    "withShadow": 0,
+                    "withGradient": 0,
+                    "mono": 0,
+                    "upper": 0,
+                    "heroLabels": ["PAUD"]
+                },
+                "surfaces": {
+                    "shadowStatic": 0,
+                    "shadowOverlay": 1,
+                    "shadowSamples": [],
+                    "gradients": 0,
+                    "scrims": 0,
+                    "gradientSamples": [],
+                    "gradientText": 0,
+                    "hairlines": 1,
+                    "hairlineSamples": ["section.relative.isolate 390px"],
+                    "outlinedBoxes": 1,
+                    "dashed": 0,
+                    "blurred": 0,
+                    "roundedBoxes": 1,
+                    "boxRadius": 99,
+                    "squareMedia": 0,
+                    "roundedMedia": 4,
+                    "mediaRadius": 32,
+                    "textShadow": 0,
+                    "cardRows": []
+                },
+                "heroMedia": [
+                    {
+                        "type": "img",
+                        "ratio": 0.28
+                    }
+                ],
+                "nav": {
+                    "links": 2,
+                    "fixed": true,
+                    "height": 74,
+                    "floatingPill": false,
+                    "blur": false
+                },
+                "fontsLoaded": ["instrument sans", "fraunces"]
+            },
+            "layout": {
+                "viewport": {
+                    "w": 390,
+                    "h": 844
+                },
+                "pageH": 7959,
+                "margins": {
+                    "left": 20,
+                    "right": 20
+                },
+                "sections": [
+                    {
+                        "sel": "main#konten-utama.flex-1",
+                        "tag": "main",
+                        "top": 74,
+                        "height": 6748,
+                        "words": 543,
+                        "media": 4,
+                        "middle": 0,
+                        "heading": {
+                            "text": "Empat sekolah, satu lingkaran pembinaan.",
+                            "size": 36,
+                            "tag": "h1"
+                        },
+                        "left": 20,
+                        "right": 20,
+                        "textLeft": 20,
+                        "textRight": 22,
+                        "fullBleed": false,
+                        "footer": false,
+                        "hero": true,
+                        "continues": false,
+                        "pinned": false
+                    },
+                    {
+                        "sel": "footer.bg-forest-deep.text-bone",
+                        "tag": "footer",
+                        "top": 6822,
+                        "height": 1137,
+                        "words": 78,
+                        "media": 0,
+                        "middle": 0,
+                        "heading": {
+                            "text": "Putra Harapan",
+                            "size": 36,
+                            "tag": "p"
+                        },
+                        "left": 20,
+                        "right": 42,
+                        "textLeft": 20,
+                        "textRight": 42,
+                        "fullBleed": false,
+                        "footer": true,
+                        "hero": false,
+                        "continues": false,
+                        "pinned": false
+                    }
+                ],
+                "gaps": [],
+                "h1s": [
+                    {
+                        "text": "Empat sekolah, satu lingkaran pembinaan.",
+                        "size": 36,
+                        "top": 138,
+                        "firstScreen": true
+                    }
+                ],
+                "edgeText": [],
+                "edges": [
+                    {
+                        "x": 20,
+                        "n": 18
+                    }
+                ],
+                "leftBlocks": 18,
+                "bodySize": 16,
+                "stage": false,
+                "explains": false,
+                "slivers": [],
+                "voidShare": 0,
+                "voidBox": null
+            },
+            "app": null,
+            "consoleErrors": []
+        }
+    ],
+    "findings": [
+        {
+            "level": "WARN",
+            "id": "hairline",
+            "width": 1440,
+            "message": "1 thin rule(s)/divider line(s): section.relative.isolate 1440px",
+            "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+            "alsoAt": [768, 390]
+        },
+        {
+            "level": "WARN",
+            "id": "outlined-box",
+            "width": 1440,
+            "message": "1 box(es) drawn with a 1px outline.",
+            "fix": "Prefer a filled surface or no box.",
+            "alsoAt": [768, 390]
+        },
+        {
+            "level": "WARN",
+            "id": "no-footage",
+            "width": 1440,
+            "message": "No video anywhere on the page.",
+            "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+        },
+        {
+            "level": "FAIL",
+            "id": "focal-point",
+            "width": 1440,
+            "message": "The first screen has no dominant element: the largest type is 60px (4.2vw) and no single picture holds a third of the viewport.",
+            "fix": "Make one thing lead: the headline at display size, or one large picture. A grid of many small pictures is not one thing; in blind tests jurors marked a first screen without a headline down every time. On the strongest studied sites the largest type has a median of 8.4vw."
+        },
+        {
+            "level": "WARN",
+            "id": "dev-server",
+            "width": 1440,
+            "message": "This page is served by a development server (Vite, webpack or Next in dev mode).",
+            "fix": "Run the last gate on the production build too (vite build && vite preview, next build && next start, or the built index.html): minifiers and bundlers change the CSS a visitor receives.",
+            "alsoAt": [768, 390]
+        },
+        {
+            "level": "WARN",
+            "id": "font-not-dealt",
+            "width": 1440,
+            "message": "The sheet dealt Pilcrow Rounded and Pilcrow Rounded, but the page renders Instrument Sans, Fraunces.",
+            "fix": "Load the dealt face (the link on the sheet) and put it first in font-family. A build that falls back to a default face lands on the default look."
+        },
+        {
+            "level": "WARN",
+            "id": "measure",
+            "width": 768,
+            "message": "Longest paragraph runs about 91 characters per line.",
+            "fix": "Cap paragraphs at 45–75 characters (max-width: 60ch)."
+        },
+        {
+            "level": "FAIL",
+            "id": "headline-lines",
+            "width": 390,
+            "message": "1 headline(s) wrap past two lines at 390px: \"Empat sekolah, satu lingkaran pembinaan.\" → 3 lines (5 words, 36px)",
+            "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+        }
+    ],
+    "images": [
+        {
+            "viewport": "desktop",
+            "width": 1440,
+            "fold": "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\units-mdm\\desktop-fold.jpg",
+            "pages": [
+                "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\units-mdm\\desktop-page-01.jpg",
+                "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\units-mdm\\desktop-page-02.jpg"
+            ],
+            "film": []
+        },
+        {
+            "viewport": "tablet",
+            "width": 768,
+            "fold": "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\units-mdm\\tablet-fold.jpg",
+            "pages": [
+                "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\units-mdm\\tablet-page-01.jpg",
+                "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\units-mdm\\tablet-page-02.jpg"
+            ],
+            "film": []
+        },
+        {
+            "viewport": "mobile",
+            "width": 390,
+            "fold": "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\units-mdm\\mobile-fold.jpg",
+            "pages": [
+                "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\units-mdm\\mobile-page-01.jpg",
+                "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\units-mdm\\mobile-page-02.jpg"
+            ],
+            "film": []
+        }
+    ]
+}

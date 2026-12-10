@@ -1,0 +1,1753 @@
+{
+    "url": "http://127.0.0.1:8000/program",
+    "at": "2026-12-09T18:02:20.753Z",
+    "allow": [],
+    "viewports": [
+        {
+            "width": 1440,
+            "height": 900,
+            "load": "load",
+            "screens": 6,
+            "filled": [0.93, 0.84, 0.93, 0.92, 0.84, 0.98],
+            "motion": {
+                "elements": 35,
+                "css": 0,
+                "transitions": 9,
+                "scripted": 26,
+                "videos": 0,
+                "playingVideos": 0
+            },
+            "metrics": {
+                "viewport": {
+                    "w": 1440,
+                    "h": 900
+                },
+                "page": {
+                    "height": 5317,
+                    "screens": 5.9,
+                    "words": 932,
+                    "img": 0,
+                    "video": 0,
+                    "canvas": 0,
+                    "svg": 9,
+                    "sections": 5,
+                    "horizontalOverflow": 0,
+                    "overflowCulprits": [],
+                    "uiFragments": 0,
+                    "uiAbuse": false,
+                    "realPictures": 0,
+                    "videoCount": 0,
+                    "uiPictures": 0,
+                    "pictureSamples": [],
+                    "blendText": 0,
+                    "sideScrollers": 0,
+                    "brokenImages": [],
+                    "emoji": [],
+                    "videosNoPoster": 0
+                },
+                "hero": {
+                    "text": "Program yang dirawat lintas jenjang.",
+                    "words": 5,
+                    "chars": 36,
+                    "lines": 2,
+                    "size": 60,
+                    "vw": 4.2,
+                    "font": "Fraunces",
+                    "weight": 400,
+                    "tracking": -0.025,
+                    "leading": 1.02,
+                    "upper": false,
+                    "italic": false,
+                    "mono": false,
+                    "align": "left",
+                    "position": "center",
+                    "widthRatio": 0.62,
+                    "top": 170,
+                    "tag": "h1",
+                    "kind": "heading"
+                },
+                "h1": {
+                    "text": "Program yang dirawat lintas jenjang.",
+                    "words": 5,
+                    "lines": 2,
+                    "size": 60,
+                    "font": "Fraunces"
+                },
+                "headings": [
+                    {
+                        "text": "Program yang dirawat lintas jenjang.",
+                        "words": 5,
+                        "chars": 36,
+                        "lines": 2,
+                        "size": 60,
+                        "vw": 4.2,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.02,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.62,
+                        "top": 170,
+                        "tag": "h1",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Tahfidz dan Qur’an",
+                        "words": 3,
+                        "chars": 18,
+                        "lines": 1,
+                        "size": 36,
+                        "vw": 2.5,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.29,
+                        "top": 665,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Boarding School",
+                        "words": 2,
+                        "chars": 15,
+                        "lines": 1,
+                        "size": 36,
+                        "vw": 2.5,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.29,
+                        "top": 907,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Karakter dan Kepemimpinan",
+                        "words": 3,
+                        "chars": 25,
+                        "lines": 2,
+                        "size": 36,
+                        "vw": 2.5,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.29,
+                        "top": 1149,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Literasi dan Numerasi",
+                        "words": 3,
+                        "chars": 21,
+                        "lines": 1,
+                        "size": 36,
+                        "vw": 2.5,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.29,
+                        "top": 1429,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Sains, Coding, dan Robotik",
+                        "words": 4,
+                        "chars": 26,
+                        "lines": 2,
+                        "size": 36,
+                        "vw": 2.5,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.29,
+                        "top": 1671,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Beasiswa dan Kaderisasi",
+                        "words": 3,
+                        "chars": 23,
+                        "lines": 1,
+                        "size": 36,
+                        "vw": 2.5,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.29,
+                        "top": 1950,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "38 kegiatan, dari tahfidz sampai robotika.",
+                        "words": 6,
+                        "chars": 42,
+                        "lines": 2,
+                        "size": 48,
+                        "vw": 3.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.46,
+                        "top": 2320,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Lihat program di tiap jenjang.",
+                        "words": 5,
+                        "chars": 30,
+                        "lines": 2,
+                        "size": 48,
+                        "vw": 3.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.4,
+                        "top": 4579,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Putra Harapan",
+                        "words": 2,
+                        "chars": 13,
+                        "lines": 1,
+                        "size": 60,
+                        "vw": 4.2,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.39,
+                        "top": 4927,
+                        "tag": "p",
+                        "kind": "statement"
+                    }
+                ],
+                "headingSummary": {
+                    "count": 10,
+                    "maxLines": 2,
+                    "over2Lines": 0,
+                    "statements": 1,
+                    "centered": 0,
+                    "medianWords": 3,
+                    "mixedFontHeadings": 0
+                },
+                "type": {
+                    "families": [
+                        {
+                            "family": "Instrument Sans",
+                            "share": 0.96,
+                            "mono": false
+                        },
+                        {
+                            "family": "Fraunces",
+                            "share": 0.04,
+                            "mono": false
+                        }
+                    ],
+                    "familyCount": 2,
+                    "sizes": [13, 14, 16, 18, 20, 36, 48, 60],
+                    "sizeCount": 8,
+                    "notLoaded": [],
+                    "body": {
+                        "font": "Instrument Sans",
+                        "size": 16,
+                        "leading": 1.63,
+                        "weight": 400,
+                        "tracking": 0,
+                        "contrast": 14.3
+                    },
+                    "measureChars": 79,
+                    "max": {
+                        "size": 60,
+                        "vw": 4.2,
+                        "font": "Fraunces",
+                        "text": "Program yang dirawat lintas jenjang."
+                    },
+                    "monoShare": 0,
+                    "monoProseShare": 0,
+                    "monoFamilies": [],
+                    "monoSamples": [],
+                    "microLabels": 0,
+                    "microLabelShare": 0,
+                    "microSamples": [],
+                    "upperShare": 0.04,
+                    "centerShare": 0.01,
+                    "smallText": 0
+                },
+                "eyebrows": [],
+                "numbered": [],
+                "color": {
+                    "bodyBg": "#0a0a0a",
+                    "bodyBgHsl": {
+                        "h": 0,
+                        "s": 0,
+                        "l": 0.04
+                    },
+                    "dark": true,
+                    "sectionBgs": [
+                        {
+                            "color": "#eef5fb",
+                            "top": 0,
+                            "hsl": {
+                                "h": 208,
+                                "s": 0.62,
+                                "l": 0.96
+                            }
+                        },
+                        {
+                            "color": "#f7fbfe",
+                            "top": 2208,
+                            "hsl": {
+                                "h": 206,
+                                "s": 0.78,
+                                "l": 0.98
+                            }
+                        },
+                        {
+                            "color": "#155a9e",
+                            "top": 4499,
+                            "hsl": {
+                                "h": 210,
+                                "s": 0.77,
+                                "l": 0.35
+                            }
+                        },
+                        {
+                            "color": "#0b3a6b",
+                            "top": 4847,
+                            "hsl": {
+                                "h": 211,
+                                "s": 0.81,
+                                "l": 0.23
+                            }
+                        }
+                    ],
+                    "textColors": [
+                        {
+                            "color": "#0d233f",
+                            "share": 0.34
+                        },
+                        {
+                            "color": "#0d2340",
+                            "share": 0.29
+                        },
+                        {
+                            "color": "#0e2340",
+                            "share": 0.15
+                        },
+                        {
+                            "color": "#eef5fb",
+                            "share": 0.06
+                        },
+                        {
+                            "color": "#0e2341",
+                            "share": 0.04
+                        }
+                    ],
+                    "button": {
+                        "bg": "#155a9e",
+                        "hsl": {
+                            "h": 210,
+                            "s": 0.77,
+                            "l": 0.35
+                        },
+                        "fg": "#eef5fb"
+                    },
+                    "lowContrast": []
+                },
+                "buttons": {
+                    "count": 7,
+                    "inHero": 1,
+                    "radius": "pill",
+                    "height": 36,
+                    "withShadow": 0,
+                    "withGradient": 0,
+                    "mono": 0,
+                    "upper": 0,
+                    "heroLabels": ["Daftar PPDB"]
+                },
+                "surfaces": {
+                    "shadowStatic": 0,
+                    "shadowOverlay": 1,
+                    "shadowSamples": [],
+                    "gradients": 0,
+                    "scrims": 0,
+                    "gradientSamples": [],
+                    "gradientText": 0,
+                    "hairlines": 1,
+                    "hairlineSamples": ["section.relative.isolate 1440px"],
+                    "outlinedBoxes": 1,
+                    "dashed": 0,
+                    "blurred": 0,
+                    "roundedBoxes": 2,
+                    "boxRadius": 99,
+                    "squareMedia": 0,
+                    "roundedMedia": 0,
+                    "mediaRadius": 0,
+                    "textShadow": 0,
+                    "cardRows": []
+                },
+                "heroMedia": [],
+                "nav": {
+                    "links": 9,
+                    "fixed": true,
+                    "height": 74,
+                    "floatingPill": false,
+                    "blur": false
+                },
+                "fontsLoaded": ["instrument sans", "fraunces"]
+            },
+            "layout": {
+                "viewport": {
+                    "w": 1440,
+                    "h": 900
+                },
+                "pageH": 5317,
+                "margins": {
+                    "left": 164,
+                    "right": 175
+                },
+                "sections": [
+                    {
+                        "sel": "main#konten-utama.flex-1",
+                        "tag": "main",
+                        "top": 74,
+                        "height": 4773,
+                        "words": 898,
+                        "media": 0,
+                        "middle": 0,
+                        "heading": {
+                            "text": "Program yang dirawat lintas jenjang.",
+                            "size": 60,
+                            "tag": "h1"
+                        },
+                        "left": 164,
+                        "right": 172,
+                        "textLeft": 164,
+                        "textRight": 172,
+                        "fullBleed": false,
+                        "footer": false,
+                        "hero": true,
+                        "continues": false,
+                        "pinned": false
+                    },
+                    {
+                        "sel": "footer.bg-forest-deep.text-bone",
+                        "tag": "footer",
+                        "top": 4847,
+                        "height": 470,
+                        "words": 78,
+                        "media": 0,
+                        "middle": 166,
+                        "heading": {
+                            "text": "Putra Harapan",
+                            "size": 60,
+                            "tag": "p"
+                        },
+                        "left": 164,
+                        "right": 125,
+                        "textLeft": 164,
+                        "textRight": 125,
+                        "fullBleed": false,
+                        "footer": true,
+                        "hero": false,
+                        "continues": false,
+                        "pinned": false
+                    }
+                ],
+                "gaps": [],
+                "h1s": [
+                    {
+                        "text": "Program yang dirawat lintas jenjang.",
+                        "size": 60,
+                        "top": 170,
+                        "firstScreen": true
+                    }
+                ],
+                "edgeText": [],
+                "edges": [
+                    {
+                        "x": 164,
+                        "n": 25
+                    },
+                    {
+                        "x": 647,
+                        "n": 12
+                    }
+                ],
+                "leftBlocks": 37,
+                "bodySize": 16,
+                "stage": false,
+                "explains": true,
+                "slivers": [],
+                "voidShare": 0.2,
+                "voidBox": {
+                    "x": 0,
+                    "y": 480,
+                    "w": 1440,
+                    "h": 180
+                }
+            },
+            "app": null,
+            "consoleErrors": []
+        },
+        {
+            "width": 768,
+            "height": 1024,
+            "load": "load",
+            "screens": 7,
+            "filled": [0.94, 0.73, 0.8, 0.75, 0.8, 0.77, 0.97],
+            "motion": {
+                "elements": 35,
+                "css": 0,
+                "transitions": 9,
+                "scripted": 26,
+                "videos": 0,
+                "playingVideos": 0
+            },
+            "metrics": {
+                "viewport": {
+                    "w": 768,
+                    "h": 1024
+                },
+                "page": {
+                    "height": 6884,
+                    "screens": 6.7,
+                    "words": 924,
+                    "img": 0,
+                    "video": 0,
+                    "canvas": 0,
+                    "svg": 9,
+                    "sections": 5,
+                    "horizontalOverflow": 0,
+                    "overflowCulprits": [],
+                    "uiFragments": 0,
+                    "uiAbuse": false,
+                    "realPictures": 0,
+                    "videoCount": 0,
+                    "uiPictures": 0,
+                    "pictureSamples": [],
+                    "blendText": 0,
+                    "sideScrollers": 0,
+                    "brokenImages": [],
+                    "emoji": [],
+                    "videosNoPoster": 0
+                },
+                "hero": {
+                    "text": "Program yang dirawat lintas jenjang.",
+                    "words": 5,
+                    "chars": 36,
+                    "lines": 2,
+                    "size": 60,
+                    "vw": 7.8,
+                    "font": "Fraunces",
+                    "weight": 400,
+                    "tracking": -0.025,
+                    "leading": 1.02,
+                    "upper": false,
+                    "italic": false,
+                    "mono": false,
+                    "align": "left",
+                    "position": "center",
+                    "widthRatio": 0.95,
+                    "top": 170,
+                    "tag": "h1",
+                    "kind": "heading"
+                },
+                "h1": {
+                    "text": "Program yang dirawat lintas jenjang.",
+                    "words": 5,
+                    "lines": 2,
+                    "size": 60,
+                    "font": "Fraunces"
+                },
+                "headings": [
+                    {
+                        "text": "Program yang dirawat lintas jenjang.",
+                        "words": 5,
+                        "chars": 36,
+                        "lines": 2,
+                        "size": 60,
+                        "vw": 7.8,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.02,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.95,
+                        "top": 170,
+                        "tag": "h1",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Tahfidz dan Qur’an",
+                        "words": 3,
+                        "chars": 18,
+                        "lines": 1,
+                        "size": 36,
+                        "vw": 4.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.95,
+                        "top": 693,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Boarding School",
+                        "words": 2,
+                        "chars": 15,
+                        "lines": 1,
+                        "size": 36,
+                        "vw": 4.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.95,
+                        "top": 1049,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Karakter dan Kepemimpinan",
+                        "words": 3,
+                        "chars": 25,
+                        "lines": 1,
+                        "size": 36,
+                        "vw": 4.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.95,
+                        "top": 1405,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Literasi dan Numerasi",
+                        "words": 3,
+                        "chars": 21,
+                        "lines": 1,
+                        "size": 36,
+                        "vw": 4.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.95,
+                        "top": 1760,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Sains, Coding, dan Robotik",
+                        "words": 4,
+                        "chars": 26,
+                        "lines": 1,
+                        "size": 36,
+                        "vw": 4.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.95,
+                        "top": 2116,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Beasiswa dan Kaderisasi",
+                        "words": 3,
+                        "chars": 23,
+                        "lines": 1,
+                        "size": 36,
+                        "vw": 4.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.95,
+                        "top": 2472,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "38 kegiatan, dari tahfidz sampai robotika.",
+                        "words": 6,
+                        "chars": 42,
+                        "lines": 2,
+                        "size": 48,
+                        "vw": 6.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.88,
+                        "top": 2956,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Lihat program di tiap jenjang.",
+                        "words": 5,
+                        "chars": 30,
+                        "lines": 2,
+                        "size": 48,
+                        "vw": 6.3,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "left",
+                        "widthRatio": 0.59,
+                        "top": 5897,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Putra Harapan",
+                        "words": 2,
+                        "chars": 13,
+                        "lines": 1,
+                        "size": 60,
+                        "vw": 7.8,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.95,
+                        "top": 6245,
+                        "tag": "p",
+                        "kind": "statement"
+                    }
+                ],
+                "headingSummary": {
+                    "count": 10,
+                    "maxLines": 2,
+                    "over2Lines": 0,
+                    "statements": 1,
+                    "centered": 0,
+                    "medianWords": 3,
+                    "mixedFontHeadings": 0
+                },
+                "type": {
+                    "families": [
+                        {
+                            "family": "Instrument Sans",
+                            "share": 0.96,
+                            "mono": false
+                        },
+                        {
+                            "family": "Fraunces",
+                            "share": 0.04,
+                            "mono": false
+                        }
+                    ],
+                    "familyCount": 2,
+                    "sizes": [13, 14, 16, 18, 20, 36, 48, 60],
+                    "sizeCount": 8,
+                    "notLoaded": [],
+                    "body": {
+                        "font": "Instrument Sans",
+                        "size": 16,
+                        "leading": 1.63,
+                        "weight": 400,
+                        "tracking": 0,
+                        "contrast": 14.3
+                    },
+                    "measureChars": 91,
+                    "max": {
+                        "size": 60,
+                        "vw": 7.8,
+                        "font": "Fraunces",
+                        "text": "Program yang dirawat lintas jenjang."
+                    },
+                    "monoShare": 0,
+                    "monoProseShare": 0,
+                    "monoFamilies": [],
+                    "monoSamples": [],
+                    "microLabels": 0,
+                    "microLabelShare": 0,
+                    "microSamples": [],
+                    "upperShare": 0.04,
+                    "centerShare": 0.01,
+                    "smallText": 0
+                },
+                "eyebrows": [],
+                "numbered": [],
+                "color": {
+                    "bodyBg": "#0a0a0a",
+                    "bodyBgHsl": {
+                        "h": 0,
+                        "s": 0,
+                        "l": 0.04
+                    },
+                    "dark": true,
+                    "sectionBgs": [
+                        {
+                            "color": "#eef5fb",
+                            "top": 0,
+                            "hsl": {
+                                "h": 208,
+                                "s": 0.62,
+                                "l": 0.96
+                            }
+                        },
+                        {
+                            "color": "#f7fbfe",
+                            "top": 2844,
+                            "hsl": {
+                                "h": 206,
+                                "s": 0.78,
+                                "l": 0.98
+                            }
+                        },
+                        {
+                            "color": "#155a9e",
+                            "top": 5817,
+                            "hsl": {
+                                "h": 210,
+                                "s": 0.77,
+                                "l": 0.35
+                            }
+                        },
+                        {
+                            "color": "#0b3a6b",
+                            "top": 6165,
+                            "hsl": {
+                                "h": 211,
+                                "s": 0.81,
+                                "l": 0.23
+                            }
+                        }
+                    ],
+                    "textColors": [
+                        {
+                            "color": "#0d233f",
+                            "share": 0.34
+                        },
+                        {
+                            "color": "#0d2340",
+                            "share": 0.3
+                        },
+                        {
+                            "color": "#0e2340",
+                            "share": 0.15
+                        },
+                        {
+                            "color": "#eef5fb",
+                            "share": 0.06
+                        },
+                        {
+                            "color": "#0e2341",
+                            "share": 0.04
+                        }
+                    ],
+                    "button": {
+                        "bg": "#d9e8f5",
+                        "hsl": {
+                            "h": 208,
+                            "s": 0.58,
+                            "l": 0.91
+                        },
+                        "fg": "#0d2340"
+                    },
+                    "lowContrast": []
+                },
+                "buttons": {
+                    "count": 6,
+                    "inHero": 0,
+                    "radius": "pill",
+                    "height": 36,
+                    "withShadow": 0,
+                    "withGradient": 0,
+                    "mono": 0,
+                    "upper": 0,
+                    "heroLabels": []
+                },
+                "surfaces": {
+                    "shadowStatic": 0,
+                    "shadowOverlay": 1,
+                    "shadowSamples": [],
+                    "gradients": 0,
+                    "scrims": 0,
+                    "gradientSamples": [],
+                    "gradientText": 0,
+                    "hairlines": 1,
+                    "hairlineSamples": ["section.relative.isolate 768px"],
+                    "outlinedBoxes": 1,
+                    "dashed": 0,
+                    "blurred": 0,
+                    "roundedBoxes": 2,
+                    "boxRadius": 99,
+                    "squareMedia": 0,
+                    "roundedMedia": 0,
+                    "mediaRadius": 0,
+                    "textShadow": 0,
+                    "cardRows": []
+                },
+                "heroMedia": [],
+                "nav": {
+                    "links": 2,
+                    "fixed": true,
+                    "height": 74,
+                    "floatingPill": false,
+                    "blur": false
+                },
+                "fontsLoaded": ["instrument sans", "fraunces"]
+            },
+            "layout": {
+                "viewport": {
+                    "w": 768,
+                    "h": 1024
+                },
+                "pageH": 6884,
+                "margins": {
+                    "left": 20,
+                    "right": 28
+                },
+                "sections": [
+                    {
+                        "sel": "main#konten-utama.flex-1",
+                        "tag": "main",
+                        "top": 74,
+                        "height": 6091,
+                        "words": 898,
+                        "media": 0,
+                        "middle": 0,
+                        "heading": {
+                            "text": "Program yang dirawat lintas jenjang.",
+                            "size": 60,
+                            "tag": "h1"
+                        },
+                        "left": 20,
+                        "right": 26,
+                        "textLeft": 20,
+                        "textRight": 26,
+                        "fullBleed": false,
+                        "footer": false,
+                        "hero": true,
+                        "continues": false,
+                        "pinned": false
+                    },
+                    {
+                        "sel": "footer.bg-forest-deep.text-bone",
+                        "tag": "footer",
+                        "top": 6165,
+                        "height": 720,
+                        "words": 78,
+                        "media": 0,
+                        "middle": 15,
+                        "heading": {
+                            "text": "Putra Harapan",
+                            "size": 60,
+                            "tag": "p"
+                        },
+                        "left": 20,
+                        "right": 20,
+                        "textLeft": 20,
+                        "textRight": 20,
+                        "fullBleed": false,
+                        "footer": true,
+                        "hero": false,
+                        "continues": false,
+                        "pinned": false
+                    }
+                ],
+                "gaps": [],
+                "h1s": [
+                    {
+                        "text": "Program yang dirawat lintas jenjang.",
+                        "size": 60,
+                        "top": 170,
+                        "firstScreen": true
+                    }
+                ],
+                "edgeText": [],
+                "edges": [
+                    {
+                        "x": 20,
+                        "n": 37
+                    }
+                ],
+                "leftBlocks": 37,
+                "bodySize": 16,
+                "stage": false,
+                "explains": true,
+                "slivers": [],
+                "voidShare": 0,
+                "voidBox": null
+            },
+            "app": null,
+            "consoleErrors": []
+        },
+        {
+            "width": 390,
+            "height": 844,
+            "load": "load",
+            "screens": 12,
+            "filled": [
+                0.9, 0.77, 0.8, 0.76, 0.93, 0.67, 0.79, 0.74, 0.89, 0.91, 0.72,
+                0.79
+            ],
+            "motion": {
+                "elements": 35,
+                "css": 0,
+                "transitions": 9,
+                "scripted": 26,
+                "videos": 0,
+                "playingVideos": 0
+            },
+            "metrics": {
+                "viewport": {
+                    "w": 390,
+                    "h": 844
+                },
+                "page": {
+                    "height": 9415,
+                    "screens": 11.2,
+                    "words": 924,
+                    "img": 0,
+                    "video": 0,
+                    "canvas": 0,
+                    "svg": 9,
+                    "sections": 5,
+                    "horizontalOverflow": 0,
+                    "overflowCulprits": [],
+                    "uiFragments": 0,
+                    "uiAbuse": false,
+                    "realPictures": 0,
+                    "videoCount": 0,
+                    "uiPictures": 0,
+                    "pictureSamples": [],
+                    "blendText": 0,
+                    "sideScrollers": 0,
+                    "brokenImages": [],
+                    "emoji": [],
+                    "videosNoPoster": 0
+                },
+                "hero": {
+                    "text": "Program yang dirawat lintas jenjang.",
+                    "words": 5,
+                    "chars": 36,
+                    "lines": 3,
+                    "size": 36,
+                    "vw": 9.2,
+                    "font": "Fraunces",
+                    "weight": 400,
+                    "tracking": -0.025,
+                    "leading": 1.02,
+                    "upper": false,
+                    "italic": false,
+                    "mono": false,
+                    "align": "left",
+                    "position": "center",
+                    "widthRatio": 0.9,
+                    "top": 138,
+                    "tag": "h1",
+                    "kind": "heading"
+                },
+                "h1": {
+                    "text": "Program yang dirawat lintas jenjang.",
+                    "words": 5,
+                    "lines": 3,
+                    "size": 36,
+                    "font": "Fraunces"
+                },
+                "headings": [
+                    {
+                        "text": "Program yang dirawat lintas jenjang.",
+                        "words": 5,
+                        "chars": 36,
+                        "lines": 3,
+                        "size": 36,
+                        "vw": 9.2,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.02,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 138,
+                        "tag": "h1",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Tahfidz dan Qur’an",
+                        "words": 3,
+                        "chars": 18,
+                        "lines": 1,
+                        "size": 30,
+                        "vw": 7.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 629,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Boarding School",
+                        "words": 2,
+                        "chars": 15,
+                        "lines": 1,
+                        "size": 30,
+                        "vw": 7.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 1072,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Karakter dan Kepemimpinan",
+                        "words": 3,
+                        "chars": 25,
+                        "lines": 2,
+                        "size": 30,
+                        "vw": 7.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 1541,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Literasi dan Numerasi",
+                        "words": 3,
+                        "chars": 21,
+                        "lines": 1,
+                        "size": 30,
+                        "vw": 7.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 1996,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Sains, Coding, dan Robotik",
+                        "words": 4,
+                        "chars": 26,
+                        "lines": 2,
+                        "size": 30,
+                        "vw": 7.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 2439,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Beasiswa dan Kaderisasi",
+                        "words": 3,
+                        "chars": 23,
+                        "lines": 1,
+                        "size": 30,
+                        "vw": 7.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 2893,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "38 kegiatan, dari tahfidz sampai robotika.",
+                        "words": 6,
+                        "chars": 42,
+                        "lines": 2,
+                        "size": 30,
+                        "vw": 7.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 3458,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Lihat program di tiap jenjang.",
+                        "words": 5,
+                        "chars": 30,
+                        "lines": 2,
+                        "size": 30,
+                        "vw": 7.7,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1.25,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 8000,
+                        "tag": "h2",
+                        "kind": "heading"
+                    },
+                    {
+                        "text": "Putra Harapan",
+                        "words": 2,
+                        "chars": 13,
+                        "lines": 1,
+                        "size": 36,
+                        "vw": 9.2,
+                        "font": "Fraunces",
+                        "weight": 400,
+                        "tracking": -0.025,
+                        "leading": 1,
+                        "upper": false,
+                        "italic": false,
+                        "mono": false,
+                        "align": "left",
+                        "position": "center",
+                        "widthRatio": 0.9,
+                        "top": 8342,
+                        "tag": "p",
+                        "kind": "statement"
+                    }
+                ],
+                "headingSummary": {
+                    "count": 10,
+                    "maxLines": 3,
+                    "over2Lines": 1,
+                    "statements": 1,
+                    "centered": 0,
+                    "medianWords": 3,
+                    "mixedFontHeadings": 0
+                },
+                "type": {
+                    "families": [
+                        {
+                            "family": "Instrument Sans",
+                            "share": 0.96,
+                            "mono": false
+                        },
+                        {
+                            "family": "Fraunces",
+                            "share": 0.04,
+                            "mono": false
+                        }
+                    ],
+                    "familyCount": 2,
+                    "sizes": [13, 14, 16, 18, 20, 30, 36],
+                    "sizeCount": 7,
+                    "notLoaded": [],
+                    "body": {
+                        "font": "Instrument Sans",
+                        "size": 16,
+                        "leading": 1.63,
+                        "weight": 400,
+                        "tracking": 0,
+                        "contrast": 14.2
+                    },
+                    "measureChars": 44,
+                    "max": {
+                        "size": 36,
+                        "vw": 9.2,
+                        "font": "Fraunces",
+                        "text": "Program yang dirawat lintas jenjang."
+                    },
+                    "monoShare": 0,
+                    "monoProseShare": 0,
+                    "monoFamilies": [],
+                    "monoSamples": [],
+                    "microLabels": 0,
+                    "microLabelShare": 0,
+                    "microSamples": [],
+                    "upperShare": 0.04,
+                    "centerShare": 0.01,
+                    "smallText": 0
+                },
+                "eyebrows": [],
+                "numbered": [],
+                "color": {
+                    "bodyBg": "#0a0a0a",
+                    "bodyBgHsl": {
+                        "h": 0,
+                        "s": 0,
+                        "l": 0.04
+                    },
+                    "dark": true,
+                    "sectionBgs": [
+                        {
+                            "color": "#eef5fb",
+                            "top": 0,
+                            "hsl": {
+                                "h": 208,
+                                "s": 0.62,
+                                "l": 0.96
+                            }
+                        },
+                        {
+                            "color": "#f7fbfe",
+                            "top": 3378,
+                            "hsl": {
+                                "h": 206,
+                                "s": 0.78,
+                                "l": 0.98
+                            }
+                        },
+                        {
+                            "color": "#155a9e",
+                            "top": 7936,
+                            "hsl": {
+                                "h": 210,
+                                "s": 0.77,
+                                "l": 0.35
+                            }
+                        },
+                        {
+                            "color": "#0b3a6b",
+                            "top": 8278,
+                            "hsl": {
+                                "h": 211,
+                                "s": 0.81,
+                                "l": 0.23
+                            }
+                        }
+                    ],
+                    "textColors": [
+                        {
+                            "color": "#0d233f",
+                            "share": 0.34
+                        },
+                        {
+                            "color": "#0d2340",
+                            "share": 0.3
+                        },
+                        {
+                            "color": "#0e2340",
+                            "share": 0.15
+                        },
+                        {
+                            "color": "#eef5fb",
+                            "share": 0.06
+                        },
+                        {
+                            "color": "#0e2341",
+                            "share": 0.04
+                        }
+                    ],
+                    "button": {
+                        "bg": "#d9e8f5",
+                        "hsl": {
+                            "h": 208,
+                            "s": 0.58,
+                            "l": 0.91
+                        },
+                        "fg": "#0d2340"
+                    },
+                    "lowContrast": []
+                },
+                "buttons": {
+                    "count": 6,
+                    "inHero": 0,
+                    "radius": "pill",
+                    "height": 36,
+                    "withShadow": 0,
+                    "withGradient": 0,
+                    "mono": 0,
+                    "upper": 0,
+                    "heroLabels": []
+                },
+                "surfaces": {
+                    "shadowStatic": 0,
+                    "shadowOverlay": 1,
+                    "shadowSamples": [],
+                    "gradients": 0,
+                    "scrims": 0,
+                    "gradientSamples": [],
+                    "gradientText": 0,
+                    "hairlines": 1,
+                    "hairlineSamples": ["section.relative.isolate 390px"],
+                    "outlinedBoxes": 1,
+                    "dashed": 0,
+                    "blurred": 0,
+                    "roundedBoxes": 1,
+                    "boxRadius": 99,
+                    "squareMedia": 0,
+                    "roundedMedia": 0,
+                    "mediaRadius": 0,
+                    "textShadow": 0,
+                    "cardRows": []
+                },
+                "heroMedia": [],
+                "nav": {
+                    "links": 2,
+                    "fixed": true,
+                    "height": 74,
+                    "floatingPill": false,
+                    "blur": false
+                },
+                "fontsLoaded": ["instrument sans", "fraunces"]
+            },
+            "layout": {
+                "viewport": {
+                    "w": 390,
+                    "h": 844
+                },
+                "pageH": 9415,
+                "margins": {
+                    "left": 20,
+                    "right": 28
+                },
+                "sections": [
+                    {
+                        "sel": "main#konten-utama.flex-1",
+                        "tag": "main",
+                        "top": 74,
+                        "height": 8204,
+                        "words": 898,
+                        "media": 0,
+                        "middle": 0,
+                        "heading": {
+                            "text": "Program yang dirawat lintas jenjang.",
+                            "size": 36,
+                            "tag": "h1"
+                        },
+                        "left": 20,
+                        "right": 22,
+                        "textLeft": 20,
+                        "textRight": 22,
+                        "fullBleed": false,
+                        "footer": false,
+                        "hero": true,
+                        "continues": false,
+                        "pinned": false
+                    },
+                    {
+                        "sel": "footer.bg-forest-deep.text-bone",
+                        "tag": "footer",
+                        "top": 8278,
+                        "height": 1137,
+                        "words": 78,
+                        "media": 0,
+                        "middle": 0,
+                        "heading": {
+                            "text": "Putra Harapan",
+                            "size": 36,
+                            "tag": "p"
+                        },
+                        "left": 20,
+                        "right": 42,
+                        "textLeft": 20,
+                        "textRight": 42,
+                        "fullBleed": false,
+                        "footer": true,
+                        "hero": false,
+                        "continues": false,
+                        "pinned": false
+                    }
+                ],
+                "gaps": [],
+                "h1s": [
+                    {
+                        "text": "Program yang dirawat lintas jenjang.",
+                        "size": 36,
+                        "top": 138,
+                        "firstScreen": true
+                    }
+                ],
+                "edgeText": [],
+                "edges": [
+                    {
+                        "x": 20,
+                        "n": 37
+                    }
+                ],
+                "leftBlocks": 37,
+                "bodySize": 14,
+                "stage": false,
+                "explains": false,
+                "slivers": [],
+                "voidShare": 0,
+                "voidBox": null
+            },
+            "app": null,
+            "consoleErrors": []
+        }
+    ],
+    "findings": [
+        {
+            "level": "WARN",
+            "id": "hairline",
+            "width": 1440,
+            "message": "1 thin rule(s)/divider line(s): section.relative.isolate 1440px",
+            "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+            "alsoAt": [768, 390]
+        },
+        {
+            "level": "WARN",
+            "id": "outlined-box",
+            "width": 1440,
+            "message": "1 box(es) drawn with a 1px outline.",
+            "fix": "Prefer a filled surface or no box.",
+            "alsoAt": [768, 390]
+        },
+        {
+            "level": "FAIL",
+            "id": "few-pictures",
+            "width": 1440,
+            "message": "Only 0 picture(s) on the page (0 photographs, footage or raster images, 0 interface fragments). Drawings in SVG do not count.",
+            "fix": "Find real pictures of the subject's world with scripts/assets.mjs (photographs, archival images, maps, engravings, footage), download them to assets/ and give them room: a hero picture, one per section that has a subject, a full-width band. At least four, usually six to twelve."
+        },
+        {
+            "level": "WARN",
+            "id": "no-footage",
+            "width": 1440,
+            "message": "No video anywhere on the page.",
+            "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+        },
+        {
+            "level": "FAIL",
+            "id": "focal-point",
+            "width": 1440,
+            "message": "The first screen has no dominant element: the largest type is 60px (4.2vw) and no single picture holds a third of the viewport.",
+            "fix": "Make one thing lead: the headline at display size, or one large picture. A grid of many small pictures is not one thing; in blind tests jurors marked a first screen without a headline down every time. On the strongest studied sites the largest type has a median of 8.4vw."
+        },
+        {
+            "level": "WARN",
+            "id": "dev-server",
+            "width": 1440,
+            "message": "This page is served by a development server (Vite, webpack or Next in dev mode).",
+            "fix": "Run the last gate on the production build too (vite build && vite preview, next build && next start, or the built index.html): minifiers and bundlers change the CSS a visitor receives.",
+            "alsoAt": [768, 390]
+        },
+        {
+            "level": "WARN",
+            "id": "font-not-dealt",
+            "width": 1440,
+            "message": "The sheet dealt Pilcrow Rounded and Pilcrow Rounded, but the page renders Instrument Sans, Fraunces.",
+            "fix": "Load the dealt face (the link on the sheet) and put it first in font-family. A build that falls back to a default face lands on the default look."
+        },
+        {
+            "level": "WARN",
+            "id": "first-action",
+            "width": 768,
+            "message": "No visible button in the first screen.",
+            "fix": "Give the one primary action a real button in the first screen (a filled or solid-bordered control, 44px or taller), not only a link in the navigation.",
+            "alsoAt": [390]
+        },
+        {
+            "level": "WARN",
+            "id": "measure",
+            "width": 768,
+            "message": "Longest paragraph runs about 91 characters per line.",
+            "fix": "Cap paragraphs at 45–75 characters (max-width: 60ch)."
+        },
+        {
+            "level": "FAIL",
+            "id": "headline-lines",
+            "width": 390,
+            "message": "1 headline(s) wrap past two lines at 390px: \"Program yang dirawat lintas jenjang.\" → 3 lines (5 words, 36px)",
+            "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+        }
+    ],
+    "images": [
+        {
+            "viewport": "desktop",
+            "width": 1440,
+            "fold": "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\program-mdm\\desktop-fold.jpg",
+            "pages": [
+                "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\program-mdm\\desktop-page-01.jpg",
+                "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\program-mdm\\desktop-page-02.jpg"
+            ],
+            "film": []
+        },
+        {
+            "viewport": "tablet",
+            "width": 768,
+            "fold": "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\program-mdm\\tablet-fold.jpg",
+            "pages": [
+                "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\program-mdm\\tablet-page-01.jpg",
+                "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\program-mdm\\tablet-page-02.jpg"
+            ],
+            "film": []
+        },
+        {
+            "viewport": "mobile",
+            "width": 390,
+            "fold": "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\program-mdm\\mobile-fold.jpg",
+            "pages": [
+                "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\program-mdm\\mobile-page-01.jpg",
+                "D:\\GILANG\\Skripsi\\portal\\.taste-skill\\program-mdm\\mobile-page-02.jpg"
+            ],
+            "film": []
+        }
+    ]
+}

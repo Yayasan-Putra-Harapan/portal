@@ -1,0 +1,95 @@
+- generic [ref=f13e2]:
+      - generic [ref=f13e3]:
+            - generic [ref=f13e7]:
+                  - list [ref=f13e9]:
+                        - listitem [ref=f13e10]:
+                              - link "Putra Harapan" [ref=f13e11] [cursor=pointer]:
+                                    - /url: /admin/news
+                  - generic [ref=f13e18]:
+                        - generic [ref=f13e19]: Platform
+                        - list [ref=f13e20]:
+                              - listitem [ref=f13e21]:
+                                    - link "Berita" [ref=f13e22] [cursor=pointer]:
+                                          - /url: /admin/news
+                              - listitem [ref=f13e27]:
+                                    - link "Pengumuman" [ref=f13e28] [cursor=pointer]:
+                                          - /url: /admin/announcements
+                              - listitem [ref=f13e33]:
+                                    - link "Agenda" [ref=f13e34] [cursor=pointer]:
+                                          - /url: /admin/agenda
+                              - listitem [ref=f13e38]:
+                                    - link "Program" [ref=f13e39] [cursor=pointer]:
+                                          - /url: /admin/programs
+                              - listitem [ref=f13e44]:
+                                    - link "Profil" [ref=f13e45] [cursor=pointer]:
+                                          - /url: /admin/profile
+                              - listitem [ref=f13e49]:
+                                    - link "Galeri" [ref=f13e50] [cursor=pointer]:
+                                          - /url: /admin/gallery
+                  - generic [ref=f13e57]:
+                        - list [ref=f13e60]:
+                              - listitem [ref=f13e61]:
+                                    - link "Lihat portal publik" [ref=f13e62] [cursor=pointer]:
+                                          - /url: /
+                        - list [ref=f13e68]:
+                              - listitem [ref=f13e69]:
+                                    - button "TU Test User" [ref=f13e70]:
+                                          - generic [ref=f13e71]: TU
+                                          - generic [ref=f13e73]: Test User
+            - main [ref=f13e78]:
+                  - generic [ref=f13e80]:
+                        - button "Toggle sidebar" [ref=f13e81]
+                        - navigation "breadcrumb" [ref=f13e83]:
+                              - list [ref=f13e84]:
+                                    - listitem [ref=f13e85]:
+                                          - link "Galeri" [ref=f13e86] [cursor=pointer]:
+                                                - /url: /admin/gallery
+                                    - listitem [aria-hidden] [ref=f13e87]
+                                    - listitem [ref=f13e90]:
+                                          - link "Edit" [disabled] [ref=f13e91]
+                  - generic [ref=f13e92]:
+                        - generic [ref=f13e93]:
+                              - generic [ref=f13e94]:
+                                    - link "Kembali" [ref=f13e95] [cursor=pointer]:
+                                          - /url: /admin/gallery
+                                    - heading "Edit Item Galeri" [level=1] [ref=f13e98]
+                              - button "Hapus" [ref=f13e99]
+                        - generic [ref=f13e100]:
+                              - generic [ref=f13e101]:
+                                    - generic [ref=f13e102]:
+                                          - generic [ref=f13e103]: Judul
+                                          - textbox "Judul" [active] [ref=f13e104]:
+                                                - /placeholder: Judul item galeri
+                                                - text: Kegiatan belajar siswa SD Terpadu Putra Harapan
+                                    - generic [ref=f13e105]:
+                                          - generic [ref=f13e106]: Keterangan (opsional)
+                                          - textbox "Keterangan (opsional)" [ref=f13e107]:
+                                                - /placeholder: Keterangan singkat yang tampil di modal.
+                                    - generic [ref=f13e108]:
+                                          - generic [ref=f13e109]: Foto
+                                          - generic [ref=f13e110]:
+                                                - img "Pratinjau" [ref=f13e111]
+                                                - generic [ref=f13e112]:
+                                                      - button "Ganti" [ref=f13e113]
+                                                      - button "Hapus" [ref=f13e117]
+                              - complementary [ref=f13e121]:
+                                    - generic [ref=f13e122]:
+                                          - generic [ref=f13e123]:
+                                                - generic [ref=f13e124]: Jenis
+                                                - combobox "Jenis" [ref=f13e125]:
+                                                      - option "Foto" [selected]
+                                                      - option "Video YouTube"
+                                          - generic [ref=f13e126]:
+                                                - generic [ref=f13e127]: Urutan
+                                                - spinbutton "Urutan" [ref=f13e128]: '2'
+                                                - paragraph [ref=f13e129]: Angka kecil tampil lebih dulu.
+                                          - generic [ref=f13e130]:
+                                                - checkbox "Tampilkan di beranda Muncul di galeri portal publik." [checked] [ref=f13e131]
+                                                - generic [ref=f13e132]:
+                                                      - text: Tampilkan di beranda
+                                                      - generic [ref=f13e133]: Muncul di galeri portal publik.
+                                    - generic [ref=f13e134]:
+                                          - button "Perbarui" [ref=f13e135]
+                                          - link "Batal" [ref=f13e136] [cursor=pointer]:
+                                                - /url: /admin/gallery
+      - region "Notifications alt+T"

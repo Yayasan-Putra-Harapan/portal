@@ -1,0 +1,304 @@
+- generic [ref=f24e2]:
+      - generic [ref=f24e3]:
+            - link "Lompat ke konten" [ref=f24e4] [cursor=pointer]:
+                  - /url: '#konten-utama'
+            - banner [ref=f24e5]:
+                  - generic [ref=f24e6]:
+                        - link "PH Putra Harapan Yayasan Pendidikan Islam · Purwokerto" [ref=f24e7] [cursor=pointer]:
+                              - /url: /
+                              - generic [ref=f24e8]: PH
+                              - generic [ref=f24e9]:
+                                    - generic [ref=f24e10]: Putra Harapan
+                                    - generic [ref=f24e11]: Yayasan Pendidikan Islam · Purwokerto
+                        - navigation "Navigasi utama" [ref=f24e12]:
+                              - link "Profil" [ref=f24e13] [cursor=pointer]:
+                                    - /url: /profil
+                              - link "Jenjang" [ref=f24e14] [cursor=pointer]:
+                                    - /url: /unit-pendidikan
+                              - link "Program" [ref=f24e15] [cursor=pointer]:
+                                    - /url: /program
+                              - link "Berita" [ref=f24e16] [cursor=pointer]:
+                                    - /url: /berita
+                              - link "Agenda" [ref=f24e17] [cursor=pointer]:
+                                    - /url: /agenda
+                              - link "Kontak" [ref=f24e18] [cursor=pointer]:
+                                    - /url: /kontak
+                        - generic [ref=f24e19]:
+                              - link "0877-1870-7000" [ref=f24e20] [cursor=pointer]:
+                                    - /url: tel:087718707000
+                              - link "Daftar PPDB" [ref=f24e23] [cursor=pointer]:
+                                    - /url: /ppdb
+            - main [ref=f24e24]:
+                  - generic [ref=f24e25]:
+                        - generic [ref=f24e27]:
+                              - heading "Empat sekolah, satu lingkaran pembinaan." [level=1] [ref=f24e28]
+                              - paragraph [ref=f24e29]: Usia dan ritmenya berbeda, arah pembinaannya sama. Kenali setiap jenjang sebelum memilih.
+                              - navigation "Langsung ke jenjang" [ref=f24e31]:
+                                    - link "PAUD" [ref=f24e32] [cursor=pointer]:
+                                          - /url: '#paud'
+                                    - link "SD" [ref=f24e33] [cursor=pointer]:
+                                          - /url: '#sd'
+                                    - link "SMP" [ref=f24e34] [cursor=pointer]:
+                                          - /url: '#smp'
+                                    - link "SMA" [ref=f24e35] [cursor=pointer]:
+                                          - /url: '#sma'
+                        - generic [ref=f24e37]:
+                              - figure "Kegiatan luar kelas di lingkungan Putra Harapan." [ref=f24e38]:
+                                    - img "Anak-anak Putra Harapan mengikuti kegiatan luar kelas dengan kereta wisata" [ref=f24e39]
+                              - generic [ref=f24e41]:
+                                    - heading "PAUD Terpadu Putra Harapan" [level=2] [ref=f24e42]
+                                    - paragraph [ref=f24e43]: 3–6 tahun · Bermain dengan arah, bertumbuh dengan adab.
+                                    - paragraph [ref=f24e44]: PAUD Terpadu Putra Harapan mendampingi anak usia dini lewat bermain yang terarah, pembiasaan ibadah, dan pengenalan literasi dasar. Kelas dijaga kecil agar setiap anak dikenal dan ditemani sesuai ritmenya.
+                                    - heading "Program khas" [level=3] [ref=f24e45]
+                                    - list [ref=f24e46]:
+                                          - listitem [ref=f24e47]: Sentra bermain dan motorik
+                                          - listitem [ref=f24e49]: Pembiasaan doa dan wudhu
+                                          - listitem [ref=f24e51]: Pengenalan huruf dan angka
+                                          - listitem [ref=f24e53]: Hafalan surat pendek
+                                    - generic [ref=f24e55]:
+                                          - generic [ref=f24e56]:
+                                                - term [ref=f24e57]: Kepala sekolah
+                                                - definition [ref=f24e58]: Siti Nurhaliza, S.Pd.
+                                          - generic [ref=f24e59]:
+                                                - term [ref=f24e60]: Alamat
+                                                - definition [ref=f24e61]: Kompleks Pendidikan Putra Harapan, Purwokerto Barat
+                                          - generic [ref=f24e62]:
+                                                - term [ref=f24e63]: Telepon
+                                                - definition [ref=f24e64]:
+                                                      - link "(0281) 433 237" [ref=f24e65] [cursor=pointer]:
+                                                            - /url: tel:0281433237
+                                          - generic [ref=f24e66]:
+                                                - term [ref=f24e67]: Email
+                                                - definition [ref=f24e68]:
+                                                      - link "lpaputraharapanpurwokerto@gmail.com" [ref=f24e69] [cursor=pointer]:
+                                                            - /url: mailto:lpaputraharapanpurwokerto@gmail.com
+                                    - generic [ref=f24e70]:
+                                          - link "Kunjungi situs PAUD" [ref=f24e71] [cursor=pointer]:
+                                                - /url: https://paud.putra-harapan.sch.id
+                                          - link "Daftar PPDB" [ref=f24e75] [cursor=pointer]:
+                                                - /url: /ppdb
+                        - generic [ref=f24e77]:
+                              - figure "Siswa SD Terpadu Putra Harapan membawa pulang piala." [ref=f24e78]:
+                                    - img "Siswa SD Putra Harapan memegang piala dan trofi" [ref=f24e79]
+                              - generic [ref=f24e81]:
+                                    - heading "SD Terpadu Putra Harapan" [level=2] [ref=f24e82]
+                                    - paragraph [ref=f24e83]: 6–12 tahun · Sekolah calon pemimpin.
+                                    - paragraph [ref=f24e84]: SD Terpadu Putra Harapan menyiapkan dasar keilmuan, karakter, dan ibadah melalui pembelajaran terpadu. Budaya senyum, sapa, dan salam dijaga bersama agar anak merasa aman dan dikenal sepanjang hari.
+                                    - heading "Program khas" [level=3] [ref=f24e85]
+                                    - list [ref=f24e86]:
+                                          - listitem [ref=f24e87]: Ekstrakurikuler olahraga dan seni
+                                          - listitem [ref=f24e89]: Praktik ibadah dan tahfidz
+                                          - listitem [ref=f24e91]: Hafalan Asmaul Husna
+                                          - listitem [ref=f24e93]: 'Budaya 3S: senyum, sapa, salam'
+                                    - generic [ref=f24e95]:
+                                          - generic [ref=f24e96]:
+                                                - term [ref=f24e97]: Kepala sekolah
+                                                - definition [ref=f24e98]: Bambang Santoso, M.Pd.
+                                          - generic [ref=f24e99]:
+                                                - term [ref=f24e100]: Alamat
+                                                - definition [ref=f24e101]: Jl. Pasiraja No. 22, Bantarsoka, Purwokerto Barat
+                                          - generic [ref=f24e102]:
+                                                - term [ref=f24e103]: Telepon
+                                                - definition [ref=f24e104]:
+                                                      - link "0856-0257-6646" [ref=f24e105] [cursor=pointer]:
+                                                            - /url: tel:085602576646
+                                          - generic [ref=f24e106]:
+                                                - term [ref=f24e107]: Email
+                                                - definition [ref=f24e108]:
+                                                      - link "sd.putra-harapan@gmail.com" [ref=f24e109] [cursor=pointer]:
+                                                            - /url: mailto:sd.putra-harapan@gmail.com
+                                    - generic [ref=f24e110]:
+                                          - link "Kunjungi situs SD" [ref=f24e111] [cursor=pointer]:
+                                                - /url: https://sd.putra-harapan.sch.id
+                                          - link "Daftar PPDB" [ref=f24e115] [cursor=pointer]:
+                                                - /url: /ppdb
+                        - generic [ref=f24e117]:
+                              - figure "Outdoor Learning Experience siswa SMP Boarding School di FMIPA UNSOED." [ref=f24e118]:
+                                    - img "Siswa SMP Boarding School belajar di FMIPA UNSOED" [ref=f24e119]
+                              - generic [ref=f24e121]:
+                                    - heading "SMP Boarding School Putra Harapan" [level=2] [ref=f24e122]
+                                    - paragraph [ref=f24e123]: 12–15 tahun · Boarding school dengan akar karakter.
+                                    - paragraph [ref=f24e124]: SMP Boarding School Putra Harapan memadukan kurikulum nasional, pendampingan asrama, dan pengalaman belajar di luar kelas. Literasi, numerasi, dan kemandirian dirawat lewat ritme harian yang tertata.
+                                    - heading "Program khas" [level=3] [ref=f24e125]
+                                    - list [ref=f24e126]:
+                                          - listitem [ref=f24e127]: Boarding school dan pendampingan 24 jam
+                                          - listitem [ref=f24e129]: Literasi numerasi lintas mapel
+                                          - listitem [ref=f24e131]: Outdoor learning dan kunjungan kampus
+                                          - listitem [ref=f24e133]: Pramuka, panahan, dan PBB
+                                    - generic [ref=f24e135]:
+                                          - generic [ref=f24e136]:
+                                                - term [ref=f24e137]: Kepala sekolah
+                                                - definition [ref=f24e138]: Drs. Hendro Wibowo, M.M.
+                                          - generic [ref=f24e139]:
+                                                - term [ref=f24e140]: Alamat
+                                                - definition [ref=f24e141]: Jl. Ks. Tubun Gg. Slobor No. 3, Kober, Purwokerto Barat
+                                          - generic [ref=f24e142]:
+                                                - term [ref=f24e143]: Telepon
+                                                - definition [ref=f24e144]:
+                                                      - link "(0281) 644055 / 0823-2762-5174" [ref=f24e145] [cursor=pointer]:
+                                                            - /url: tel:0281644055082327625174
+                                          - generic [ref=f24e146]:
+                                                - term [ref=f24e147]: Email
+                                                - definition [ref=f24e148]:
+                                                      - link "smpbsputraharapan@gmail.com" [ref=f24e149] [cursor=pointer]:
+                                                            - /url: mailto:smpbsputraharapan@gmail.com
+                                    - generic [ref=f24e150]:
+                                          - link "Kunjungi situs SMP" [ref=f24e151] [cursor=pointer]:
+                                                - /url: https://smp.putra-harapan.sch.id
+                                          - link "Daftar PPDB" [ref=f24e155] [cursor=pointer]:
+                                                - /url: /ppdb
+                        - generic [ref=f24e157]:
+                              - figure "Khotmil Qur’an angkatan XI SMA Boarding School." [ref=f24e158]:
+                                    - img "Siswa SMA Boarding School mengikuti Khotmil Qur’an dengan pakaian adat" [ref=f24e159]
+                              - generic [ref=f24e161]:
+                                    - heading "SMA Boarding School Putra Harapan" [level=2] [ref=f24e162]
+                                    - paragraph [ref=f24e163]: 15–18 tahun · Menyiapkan langkah ke perguruan tinggi.
+                                    - paragraph [ref=f24e164]: SMA Boarding School Putra Harapan menyiapkan siswa untuk studi lanjut dan hidup mandiri. Pembinaan akademik, riset, kepemimpinan, dan ibadah berjalan dalam satu asrama yang terarah.
+                                    - heading "Program khas" [level=3] [ref=f24e165]
+                                    - list [ref=f24e166]:
+                                          - listitem [ref=f24e167]: Boarding school dan pembinaan karier
+                                          - listitem [ref=f24e169]: Riset, olimpiade, dan literasi ilmiah
+                                          - listitem [ref=f24e171]: Coding, tataboga, dan tapak suci
+                                          - listitem [ref=f24e173]: Khotmil Qur’an dan kepemimpinan siswa
+                                    - generic [ref=f24e175]:
+                                          - generic [ref=f24e176]:
+                                                - term [ref=f24e177]: Kepala sekolah
+                                                - definition [ref=f24e178]: Dr. Tri Wulandari, M.Pd.
+                                          - generic [ref=f24e179]:
+                                                - term [ref=f24e180]: Alamat
+                                                - definition [ref=f24e181]: Jl. Ks. Tubun Gg. Slobor No. 3, Kober, Purwokerto Barat
+                                          - generic [ref=f24e182]:
+                                                - term [ref=f24e183]: Telepon
+                                                - definition [ref=f24e184]:
+                                                      - link "0877-7724-7925" [ref=f24e185] [cursor=pointer]:
+                                                            - /url: tel:087777247925
+                                          - generic [ref=f24e186]:
+                                                - term [ref=f24e187]: Email
+                                                - definition [ref=f24e188]:
+                                                      - link "smabsputraharapan@gmail.com" [ref=f24e189] [cursor=pointer]:
+                                                            - /url: mailto:smabsputraharapan@gmail.com
+                                    - generic [ref=f24e190]:
+                                          - link "Kunjungi situs SMA" [ref=f24e191] [cursor=pointer]:
+                                                - /url: https://sma.putra-harapan.sch.id
+                                          - link "Daftar PPDB" [ref=f24e195] [cursor=pointer]:
+                                                - /url: /ppdb
+                        - generic [ref=f24e197]:
+                              - generic [ref=f24e198]:
+                                    - heading "Sarana yang menopang kegiatan harian." [level=2] [ref=f24e199]
+                                    - paragraph [ref=f24e200]: 8 gedung dengan 32 ruang, termasuk 16 laboratorium dan 16 ruang kelas.
+                              - generic [ref=f24e201]:
+                                    - generic [ref=f24e202]:
+                                          - term [ref=f24e203]: Gedung
+                                          - definition [ref=f24e204]:
+                                                - generic [ref=f24e205]: '8'
+                                                - generic [ref=f24e206]: Gedung
+                                    - generic [ref=f24e207]:
+                                          - term [ref=f24e208]: Ruang
+                                          - definition [ref=f24e209]:
+                                                - generic [ref=f24e210]: '32'
+                                                - generic [ref=f24e211]: Ruang
+                                    - generic [ref=f24e212]:
+                                          - term [ref=f24e213]: Luas lahan (m²)
+                                          - definition [ref=f24e214]:
+                                                - generic [ref=f24e215]: '8.950'
+                                                - generic [ref=f24e216]: Luas lahan (m²)
+                                    - generic [ref=f24e217]:
+                                          - term [ref=f24e218]: Laboratorium
+                                          - definition [ref=f24e219]:
+                                                - generic [ref=f24e220]: '16'
+                                                - generic [ref=f24e221]: Laboratorium
+                              - list [ref=f24e222]:
+                                    - listitem [ref=f24e223]:
+                                          - generic [ref=f24e224]: Gedung Sains & Humaniora SMA
+                                          - generic [ref=f24e225]: 4 lantai · 1.800 m²
+                                    - listitem [ref=f24e226]:
+                                          - generic [ref=f24e227]: Kompleks Asrama Putri (Khadijah)
+                                          - generic [ref=f24e228]: 3 lantai · 1.500 m²
+                                    - listitem [ref=f24e229]:
+                                          - generic [ref=f24e230]: Kompleks Asrama Putra (Thoriq bin Ziyad)
+                                          - generic [ref=f24e231]: 3 lantai · 1.500 m²
+                                    - listitem [ref=f24e232]:
+                                          - generic [ref=f24e233]: Gedung Terpadu SMP (Umar bin Khattab)
+                                          - generic [ref=f24e234]: 3 lantai · 1.400 m²
+                                    - listitem [ref=f24e235]:
+                                          - generic [ref=f24e236]: Gedung Utama SD (Aisyah)
+                                          - generic [ref=f24e237]: 3 lantai · 1.200 m²
+                                    - listitem [ref=f24e238]:
+                                          - generic [ref=f24e239]: Gedung Penunjang SD (Ali bin Abi Thalib)
+                                          - generic [ref=f24e240]: 2 lantai · 800 m²
+                                    - listitem [ref=f24e241]:
+                                          - generic [ref=f24e242]: Gedung Pelangi TK
+                                          - generic [ref=f24e243]: 2 lantai · 450 m²
+                                    - listitem [ref=f24e244]:
+                                          - generic [ref=f24e245]: Gedung Ceria Playgroup
+                                          - generic [ref=f24e246]: 1 lantai · 300 m²
+                        - generic [ref=f24e248]:
+                              - generic [ref=f24e249]:
+                                    - heading "Masih ragu memilih jenjang?" [level=2] [ref=f24e250]
+                                    - paragraph [ref=f24e251]: Panitia PPDB bisa membantu mencocokkan usia, kebutuhan, dan jarak tempuh dengan unit yang sesuai.
+                              - generic [ref=f24e252]:
+                                    - link "0877-1870-7000" [ref=f24e253] [cursor=pointer]:
+                                          - /url: tel:087718707000
+                                    - link "Lihat alur PPDB" [ref=f24e254] [cursor=pointer]:
+                                          - /url: /ppdb
+            - contentinfo [ref=f24e257]:
+                  - generic [ref=f24e258]:
+                        - generic [ref=f24e259]:
+                              - generic [ref=f24e260]:
+                                    - paragraph [ref=f24e261]: Putra Harapan
+                                    - paragraph [ref=f24e262]: 'Satu yayasan yang menaungi PAUD, SD, SMP, dan SMA Boarding School. Anak bertumbuh dalam satu lingkaran pendidikan yang utuh: iman, ilmu, amal, dan akhlak.'
+                                    - link "Penerimaan Murid Baru 2027/2028" [ref=f24e263] [cursor=pointer]:
+                                          - /url: /ppdb
+                              - generic [ref=f24e267]:
+                                    - generic [ref=f24e268]:
+                                          - paragraph [ref=f24e269]: Jenjang
+                                          - list [ref=f24e270]:
+                                                - listitem [ref=f24e271]:
+                                                      - link "PAUD" [ref=f24e272] [cursor=pointer]:
+                                                            - /url: https://paud.putra-harapan.sch.id
+                                                - listitem [ref=f24e276]:
+                                                      - link "SD" [ref=f24e277] [cursor=pointer]:
+                                                            - /url: https://sd.putra-harapan.sch.id
+                                                - listitem [ref=f24e281]:
+                                                      - link "SMP" [ref=f24e282] [cursor=pointer]:
+                                                            - /url: https://smp.putra-harapan.sch.id
+                                                - listitem [ref=f24e286]:
+                                                      - link "SMA" [ref=f24e287] [cursor=pointer]:
+                                                            - /url: https://sma.putra-harapan.sch.id
+                                    - generic [ref=f24e291]:
+                                          - paragraph [ref=f24e292]: Jelajahi
+                                          - list [ref=f24e293]:
+                                                - listitem [ref=f24e294]:
+                                                      - link "Profil yayasan" [ref=f24e295] [cursor=pointer]:
+                                                            - /url: /profil
+                                                - listitem [ref=f24e296]:
+                                                      - link "Unit pendidikan" [ref=f24e297] [cursor=pointer]:
+                                                            - /url: /unit-pendidikan
+                                                - listitem [ref=f24e298]:
+                                                      - link "Program" [ref=f24e299] [cursor=pointer]:
+                                                            - /url: /program
+                                                - listitem [ref=f24e300]:
+                                                      - link "Berita" [ref=f24e301] [cursor=pointer]:
+                                                            - /url: /berita
+                                                - listitem [ref=f24e302]:
+                                                      - link "Agenda" [ref=f24e303] [cursor=pointer]:
+                                                            - /url: /agenda
+                                                - listitem [ref=f24e304]:
+                                                      - link "Kontak" [ref=f24e305] [cursor=pointer]:
+                                                            - /url: /kontak
+                                    - generic [ref=f24e306]:
+                                          - paragraph [ref=f24e307]: Kantor yayasan
+                                          - generic [ref=f24e308]:
+                                                - paragraph [ref=f24e309]: Jl. Ks. Tubun No. 77, Rejasari, Purwokerto Barat, Banyumas, Jawa Tengah
+                                                - paragraph [ref=f24e310]:
+                                                      - link "0877-1870-7000" [ref=f24e311] [cursor=pointer]:
+                                                            - /url: tel:087718707000
+                                                      - generic [ref=f24e312]: Panitia PPDB
+                                                - paragraph [ref=f24e313]:
+                                                      - link "lpaputraharapanpurwokerto@gmail.com" [ref=f24e314] [cursor=pointer]:
+                                                            - /url: mailto:lpaputraharapanpurwokerto@gmail.com
+                        - generic [ref=f24e315]:
+                              - paragraph [ref=f24e316]: © 2026 Yayasan Pendidikan Islam Putra Harapan
+                              - paragraph [ref=f24e317]: Purwokerto Barat, Banyumas, Jawa Tengah
+            - button "Buka asisten virtual" [ref=f24e318]
+      - region "Notifications alt+T"

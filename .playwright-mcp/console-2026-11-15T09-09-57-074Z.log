@@ -1,0 +1,29 @@
+[     918ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://localhost:8000/_boost/browser-logs @ http://localhost:8000/:180
+[    2481ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8000/:267
+[  168165ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:8000/:267
+[  179960ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://localhost:8000/_boost/browser-logs @ http://localhost:8000/:180
+[  181158ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:8000/_boost/browser-logs:1
+[  181158ms] [ERROR] Failed to send logs: TypeError: Failed to fetch
+    at flushLogs (http://localhost:8000/:244:9) @ http://localhost:8000/:253
+[  183185ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:8000/:267
+[  183204ms] [ERROR] Failed to load resource: net::ERR_SOCKET_NOT_CONNECTED @ http://localhost:5173/resources/js/components/heading.tsx:1
+[  183204ms] [ERROR] Failed to load resource: net::ERR_SOCKET_NOT_CONNECTED @ http://localhost:5173/resources/js/components/ui/button.tsx:1
+[  183209ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8000/:267
+[  183225ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:5173/resources/js/components/ui/separator.tsx:1
+[  183241ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:5173/resources/js/routes/appearance/index.ts:1
+[  183243ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:5173/resources/js/routes/profile/index.ts:1
+[  183243ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:5173/resources/js/routes/security/index.ts:1
+[  183243ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:5173/resources/js/layouts/app/app-sidebar-layout.tsx:1
+[  183243ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:5173/resources/js/hooks/use-current-url.ts:1
+[  183253ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:5173/resources/js/layouts/auth/auth-simple-layout.tsx:1
+[  183257ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:5173/resources/js/components/portal/site-footer.tsx:1
+[  183257ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:5173/resources/js/components/chatbot-widget.tsx:1
+[  183265ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:8000/favicon.svg:1
+[  183276ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:5173/resources/js/components/portal/site-header.tsx:1
+[  183287ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:5173/resources/js/hooks/use-flash-toast.ts:1
+[  183288ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:8000/favicon.ico:1
+[  183322ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:8000/_boost/browser-logs:1
+[  183323ms] [ERROR] Failed to send logs: TypeError: Failed to fetch
+    at flushLogs (http://localhost:8000/:244:9) @ http://localhost:8000/:253
+[  199932ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://localhost:8000/_boost/browser-logs @ http://localhost:8000/:180
+[  210724ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8000/:267

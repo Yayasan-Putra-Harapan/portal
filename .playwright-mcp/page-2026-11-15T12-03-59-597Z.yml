@@ -1,0 +1,334 @@
+- generic [ref=f50e2]:
+      - generic [ref=f50e3]:
+            - link "Lompat ke konten" [ref=f50e4] [cursor=pointer]:
+                  - /url: '#konten-utama'
+            - banner [ref=f50e5]:
+                  - generic [ref=f50e6]:
+                        - link "PH Putra Harapan Yayasan Pendidikan Islam · Purwokerto" [ref=f50e7] [cursor=pointer]:
+                              - /url: /
+                              - generic [ref=f50e8]: PH
+                              - generic [ref=f50e9]:
+                                    - generic [ref=f50e10]: Putra Harapan
+                                    - generic [ref=f50e11]: Yayasan Pendidikan Islam · Purwokerto
+                        - navigation "Navigasi utama" [ref=f50e12]:
+                              - link "Profil" [ref=f50e13] [cursor=pointer]:
+                                    - /url: /profil
+                              - link "Jenjang" [ref=f50e14] [cursor=pointer]:
+                                    - /url: /unit-pendidikan
+                              - link "Program" [ref=f50e15] [cursor=pointer]:
+                                    - /url: /program
+                              - link "Berita" [ref=f50e16] [cursor=pointer]:
+                                    - /url: /berita
+                              - link "Agenda" [ref=f50e17] [cursor=pointer]:
+                                    - /url: /agenda
+                              - link "Kontak" [ref=f50e18] [cursor=pointer]:
+                                    - /url: /kontak
+                        - generic [ref=f50e19]:
+                              - link "0877-1870-7000" [ref=f50e20] [cursor=pointer]:
+                                    - /url: tel:087718707000
+                              - link "Daftar PPDB" [ref=f50e23] [cursor=pointer]:
+                                    - /url: /ppdb
+            - main [ref=f50e24]:
+                  - generic [ref=f50e25]:
+                        - img "Siswa Putra Harapan mengikuti upacara pagi dengan bendera dan poster kegiatan" [ref=f50e26]
+                        - generic [ref=f50e28]:
+                              - heading "Empat jenjang, satu jalan." [level=1] [ref=f50e29]
+                              - paragraph [ref=f50e30]: 'Satu yayasan yang menaungi PAUD, SD, SMP, dan SMA Boarding School. Anak bertumbuh dalam satu lingkaran pendidikan yang utuh: iman, ilmu, amal, dan akhlak.'
+                              - generic [ref=f50e31]:
+                                    - link "Daftar PPDB 2027/2028" [ref=f50e32] [cursor=pointer]:
+                                          - /url: /ppdb
+                                    - link "Kenali yayasan" [ref=f50e35] [cursor=pointer]:
+                                          - /url: /profil
+                              - paragraph [ref=f50e36]: Upacara dan pembiasaan pagi di SD Terpadu Putra Harapan.
+                  - generic [ref=f50e39]:
+                        - link "Anak-anak Putra Harapan mengikuti kegiatan luar kelas dengan kereta wisata PAUD 3–6 tahun" [ref=f50e40] [cursor=pointer]:
+                              - /url: /unit-pendidikan#paud
+                              - img "Anak-anak Putra Harapan mengikuti kegiatan luar kelas dengan kereta wisata" [ref=f50e41]
+                              - generic [ref=f50e43]: PAUD
+                              - generic [ref=f50e44]: 3–6 tahun
+                        - link "Siswa SD Putra Harapan memegang piala dan trofi SD 6–12 tahun" [ref=f50e48] [cursor=pointer]:
+                              - /url: /unit-pendidikan#sd
+                              - img "Siswa SD Putra Harapan memegang piala dan trofi" [ref=f50e49]
+                              - generic [ref=f50e51]: SD
+                              - generic [ref=f50e52]: 6–12 tahun
+                        - link "Siswa SMP Boarding School belajar di FMIPA UNSOED SMP 12–15 tahun" [ref=f50e56] [cursor=pointer]:
+                              - /url: /unit-pendidikan#smp
+                              - img "Siswa SMP Boarding School belajar di FMIPA UNSOED" [ref=f50e57]
+                              - generic [ref=f50e59]: SMP
+                              - generic [ref=f50e60]: 12–15 tahun
+                        - link "Siswa SMA Boarding School mengikuti Khotmil Qur’an dengan pakaian adat SMA 15–18 tahun" [ref=f50e64] [cursor=pointer]:
+                              - /url: /unit-pendidikan#sma
+                              - img "Siswa SMA Boarding School mengikuti Khotmil Qur’an dengan pakaian adat" [ref=f50e65]
+                              - generic [ref=f50e67]: SMA
+                              - generic [ref=f50e68]: 15–18 tahun
+                  - generic [ref=f50e72]:
+                        - generic [ref=f50e73]:
+                              - heading "Satu yayasan, empat sekolah." [level=2] [ref=f50e74]
+                              - generic [ref=f50e75]:
+                                    - paragraph [ref=f50e76]: 'Yayasan Pendidikan Islam Putra Harapan menaungi PAUD, SD, SMP, dan SMA Boarding School di Purwokerto Barat. Setiap unit punya ritme dan programnya sendiri, tetapi semuanya berdiri di atas pembiasaan yang sama: ibadah, adab, dan rasa ingin tahu.'
+                                    - paragraph [ref=f50e77]: Anak tidak berpindah dunia ketika naik jenjang. Guru, bahasa pembinaan, dan harapan orang tua berjalan dalam satu garis yang bisa diikuti dari usia dini sampai siap melanjutkan studi.
+                                    - link "Baca profil yayasan" [ref=f50e78] [cursor=pointer]:
+                                          - /url: /profil
+                        - generic [ref=f50e81]:
+                              - generic [ref=f50e82]:
+                                    - term [ref=f50e83]: jenjang pendidikan
+                                    - definition [ref=f50e84]:
+                                          - generic [ref=f50e85]: '0'
+                                          - generic [ref=f50e86]: jenjang pendidikan
+                              - generic [ref=f50e87]:
+                                    - term [ref=f50e88]: siswa aktif
+                                    - definition [ref=f50e89]:
+                                          - generic [ref=f50e90]: 0+
+                                          - generic [ref=f50e91]: siswa aktif
+                              - generic [ref=f50e92]:
+                                    - term [ref=f50e93]: pendidik dan tenaga kependidikan
+                                    - definition [ref=f50e94]:
+                                          - generic [ref=f50e95]: '0'
+                                          - generic [ref=f50e96]: pendidik dan tenaga kependidikan
+                              - generic [ref=f50e97]:
+                                    - term [ref=f50e98]: ekstrakurikuler
+                                    - definition [ref=f50e99]:
+                                          - generic [ref=f50e100]: 0+
+                                          - generic [ref=f50e101]: ekstrakurikuler
+                  - generic [ref=f50e103]:
+                        - generic [ref=f50e104]:
+                              - heading "Pilih jenjangnya." [level=2] [ref=f50e105]
+                              - paragraph [ref=f50e106]: Setiap jenjang punya usia, program, dan alamat yang berbeda. Bandingkan keempatnya di satu tempat.
+                        - generic [ref=f50e108]:
+                              - tablist "Pilih jenjang pendidikan" [ref=f50e109]:
+                                    - tab "PAUD 3–6 tahun" [selected] [ref=f50e110]:
+                                          - generic [ref=f50e111]: PAUD
+                                          - generic [ref=f50e112]: 3–6 tahun
+                                    - tab "SD 6–12 tahun" [ref=f50e113]:
+                                          - generic [ref=f50e114]: SD
+                                          - generic [ref=f50e115]: 6–12 tahun
+                                    - tab "SMP 12–15 tahun" [ref=f50e116]:
+                                          - generic [ref=f50e117]: SMP
+                                          - generic [ref=f50e118]: 12–15 tahun
+                                    - tab "SMA 15–18 tahun" [ref=f50e119]:
+                                          - generic [ref=f50e120]: SMA
+                                          - generic [ref=f50e121]: 15–18 tahun
+                              - tabpanel "PAUD 3–6 tahun" [ref=f50e122]:
+                                    - figure "Kegiatan luar kelas di lingkungan Putra Harapan." [ref=f50e123]:
+                                          - img "Anak-anak Putra Harapan mengikuti kegiatan luar kelas dengan kereta wisata" [ref=f50e124]
+                                    - generic [ref=f50e126]:
+                                          - heading "PAUD Terpadu Putra Harapan" [level=3] [ref=f50e127]
+                                          - paragraph [ref=f50e128]: Bermain dengan arah, bertumbuh dengan adab.
+                                          - paragraph [ref=f50e129]: PAUD Terpadu Putra Harapan mendampingi anak usia dini lewat bermain yang terarah, pembiasaan ibadah, dan pengenalan literasi dasar. Kelas dijaga kecil agar setiap anak dikenal dan ditemani sesuai ritmenya.
+                                          - list [ref=f50e130]:
+                                                - listitem [ref=f50e131]: Sentra bermain dan motorik
+                                                - listitem [ref=f50e133]: Pembiasaan doa dan wudhu
+                                                - listitem [ref=f50e135]: Pengenalan huruf dan angka
+                                                - listitem [ref=f50e137]: Hafalan surat pendek
+                                          - generic [ref=f50e139]:
+                                                - generic [ref=f50e140]:
+                                                      - term [ref=f50e141]: Alamat
+                                                      - definition [ref=f50e142]: Kompleks Pendidikan Putra Harapan, Purwokerto Barat
+                                                - generic [ref=f50e143]:
+                                                      - term [ref=f50e144]: Telepon
+                                                      - definition [ref=f50e145]: (0281) 433 237
+                                                - generic [ref=f50e146]:
+                                                      - term [ref=f50e147]: Email
+                                                      - definition [ref=f50e148]: lpaputraharapanpurwokerto@gmail.com
+                                          - generic [ref=f50e149]:
+                                                - link "Situs PAUD" [ref=f50e150] [cursor=pointer]:
+                                                      - /url: https://paud.putra-harapan.sch.id
+                                                - link "Daftar PPDB" [ref=f50e154] [cursor=pointer]:
+                                                      - /url: /ppdb
+                                                - link "Tanya panitia" [ref=f50e155] [cursor=pointer]:
+                                                      - /url: /kontak
+                        - link "Lihat semua unit pendidikan" [ref=f50e157] [cursor=pointer]:
+                              - /url: /unit-pendidikan
+                  - generic [ref=f50e160]:
+                        - generic [ref=f50e161]:
+                              - heading "Yang kami rawat setiap hari." [level=2] [ref=f50e162]
+                              - paragraph [ref=f50e163]: Program lintas jenjang yang menyambung pembiasaan di sekolah dan asrama.
+                        - generic [ref=f50e164]:
+                              - article [ref=f50e165]:
+                                    - heading "Tahfidz dan Qur’an" [level=3] [ref=f50e166]
+                                    - paragraph [ref=f50e167]: Hafalan bertahap dengan setoran rutin dan pendampingan mutaba’ah harian.
+                                    - paragraph [ref=f50e168]: PAUD · SD · SMP · SMA
+                              - article [ref=f50e169]:
+                                    - heading "Boarding School" [level=3] [ref=f50e170]
+                                    - paragraph [ref=f50e171]: Asrama terarah untuk SMP dan SMA dengan ritme belajar, ibadah, dan kemandirian.
+                                    - paragraph [ref=f50e172]: SMP · SMA
+                              - article [ref=f50e173]:
+                                    - heading "Karakter dan Kepemimpinan" [level=3] [ref=f50e174]
+                                    - paragraph [ref=f50e175]: Adab, tanggung jawab, dan keberanian memimpin dilatih melalui kegiatan nyata.
+                                    - paragraph [ref=f50e176]: SD · SMP · SMA
+                              - article [ref=f50e177]:
+                                    - heading "Literasi dan Numerasi" [level=3] [ref=f50e178]
+                                    - paragraph [ref=f50e179]: Membaca, menulis, dan bernalar angka menjadi kebiasaan lintas mata pelajaran.
+                                    - paragraph [ref=f50e180]: SD · SMP · SMA
+                              - article [ref=f50e181]:
+                                    - heading "Sains, Coding, dan Robotik" [level=3] [ref=f50e182]
+                                    - paragraph [ref=f50e183]: Belajar sains dengan praktik, lalu merangkainya lewat coding dan proyek teknologi.
+                                    - paragraph [ref=f50e184]: SMP · SMA
+                              - article [ref=f50e185]:
+                                    - heading "Beasiswa dan Kaderisasi" [level=3] [ref=f50e186]
+                                    - paragraph [ref=f50e187]: Dukungan bagi siswa berprestasi dan kader yang siap melayani lingkungannya.
+                                    - paragraph [ref=f50e188]: SD · SMP · SMA
+                        - link "Selengkapnya tentang program" [ref=f50e190] [cursor=pointer]:
+                              - /url: /program
+                  - generic [ref=f50e194]:
+                        - generic [ref=f50e195]:
+                              - generic [ref=f50e196]:
+                                    - heading "Kabar dari empat sekolah." [level=2] [ref=f50e197]
+                                    - paragraph [ref=f50e198]: Kegiatan belajar, prestasi, dan agenda terbaru dari lingkungan Putra Harapan.
+                              - link "Semua berita" [ref=f50e199] [cursor=pointer]:
+                                    - /url: /berita
+                        - generic [ref=f50e202]:
+                              - link [ref=f50e203] [cursor=pointer]:
+                                    - /url: /berita/workshop-literasi-numerasi-guru
+                                    - img "Guru-guru mengikuti workshop literasi numerasi di ruang kelas" [ref=f50e204]
+                              - generic [ref=f50e205]:
+                                    - link [ref=f50e206] [cursor=pointer]:
+                                          - /url: /berita/workshop-literasi-numerasi-guru
+                                          - paragraph [ref=f50e207]: SMP Boarding School · 24 Oktober 2026
+                                          - heading "Workshop Literasi Numerasi dan Refleksi Guru" [level=3] [ref=f50e208]
+                                          - paragraph [ref=f50e209]: Guru SMP Boarding School mengikuti workshop untuk menguatkan pembelajaran literasi numerasi dan refleksi praktik kelas.
+                                    - generic [ref=f50e210]:
+                                          - link [ref=f50e211] [cursor=pointer]:
+                                                - /url: /berita/hari-santri-nasional-2026
+                                                - img "Poster kegiatan peringatan Hari Santri Nasional dan Shalat Istisqa" [ref=f50e212]
+                                                - generic [ref=f50e213]:
+                                                      - paragraph [ref=f50e214]: 22 Okt 2026
+                                                      - heading "Peringatan Hari Santri Nasional 2026 di Lingkungan Putra Harapan" [level=3] [ref=f50e215]
+                                                      - paragraph [ref=f50e216]: Yayasan
+                                          - link [ref=f50e217] [cursor=pointer]:
+                                                - /url: /berita/outdoor-learning-fmipa-unsoed
+                                                - img "Siswa SMP Boarding School mengikuti kegiatan outdoor learning di kampus" [ref=f50e218]
+                                                - generic [ref=f50e219]:
+                                                      - paragraph [ref=f50e220]: 14 Okt 2026
+                                                      - 'heading "Outdoor Learning Experience: Belajar Sains di FMIPA UNSOED" [level=3] [ref=f50e221]'
+                                                      - paragraph [ref=f50e222]: SMP Boarding School
+                  - generic [ref=f50e223]:
+                        - generic [ref=f50e224]:
+                              - heading "Sekilas hari-hari di Putra Harapan." [level=2] [ref=f50e225]
+                              - link "Lihat berita" [ref=f50e226] [cursor=pointer]:
+                                    - /url: /berita
+                        - generic [ref=f50e229]:
+                              - figure [ref=f50e230]:
+                                    - img "Kegiatan belajar siswa SD Terpadu Putra Harapan" [ref=f50e231]
+                              - figure [ref=f50e232]:
+                                    - img "Siswa SMP Boarding School belajar di FMIPA UNSOED" [ref=f50e233]
+                              - figure [ref=f50e234]:
+                                    - img "Khotmil Qur’an angkatan XI SMA Boarding School" [ref=f50e235]
+                              - figure [ref=f50e236]:
+                                    - img "Siswa SD Putra Harapan memegang piala dan trofi" [ref=f50e237]
+                              - figure [ref=f50e238]:
+                                    - img "Kegiatan siswa SMP Boarding School Putra Harapan" [ref=f50e239]
+                              - figure [ref=f50e240]:
+                                    - img "Anak-anak Putra Harapan mengikuti kegiatan luar kelas" [ref=f50e241]
+                  - generic [ref=f50e243]:
+                        - generic [ref=f50e244]:
+                              - heading "Agenda terdekat." [level=2] [ref=f50e245]
+                              - link "Semua agenda" [ref=f50e246] [cursor=pointer]:
+                                    - /url: /agenda
+                        - list [ref=f50e249]:
+                              - listitem [ref=f50e250]:
+                                    - paragraph [ref=f50e251]: 17 Nov 2026
+                                    - generic [ref=f50e252]:
+                                          - heading "Open House PAUD dan SD" [level=3] [ref=f50e253]
+                                          - paragraph [ref=f50e254]: 08.00–11.00 · Kompleks Yayasan Putra Harapan
+                              - listitem [ref=f50e255]:
+                                    - paragraph [ref=f50e256]: 22 Nov 2026
+                                    - generic [ref=f50e257]:
+                                          - heading "Trial Class SMP Boarding School" [level=3] [ref=f50e258]
+                                          - paragraph [ref=f50e259]: 08.30–11.30 · SMP Boarding School Putra Harapan
+                              - listitem [ref=f50e260]:
+                                    - paragraph [ref=f50e261]: 29 Nov 2026
+                                    - generic [ref=f50e262]:
+                                          - heading "Campus Visit dan Konsultasi Studi Lanjut" [level=3] [ref=f50e263]
+                                          - paragraph [ref=f50e264]: 09.00–12.00 · SMA Boarding School Putra Harapan
+                              - listitem [ref=f50e265]:
+                                    - paragraph [ref=f50e266]: 5 Des 2026
+                                    - generic [ref=f50e267]:
+                                          - heading "Mabit dan Muhasabah Akhir Semester" [level=3] [ref=f50e268]
+                                          - paragraph [ref=f50e269]: 19.00–21.00 · Asrama Putra Harapan
+                  - generic [ref=f50e271]:
+                        - generic [ref=f50e272]:
+                              - heading "Penerimaan Murid Baru 2027/2028." [level=2] [ref=f50e273]
+                              - paragraph [ref=f50e274]: Pendaftaran dibuka untuk PAUD, SD, SMP, dan SMA Boarding School. Ikuti alurnya, atau hubungi panitia untuk bertanya langsung.
+                              - generic [ref=f50e275]:
+                                    - link "Lihat alur pendaftaran" [ref=f50e276] [cursor=pointer]:
+                                          - /url: /ppdb
+                                    - link "0877-1870-7000" [ref=f50e279] [cursor=pointer]:
+                                          - /url: tel:087718707000
+                        - list [ref=f50e280]:
+                              - listitem [ref=f50e281]:
+                                    - generic [ref=f50e282]: '1'
+                                    - generic [ref=f50e283]:
+                                          - generic [ref=f50e284]: Pilih jenjang
+                                          - generic [ref=f50e285]: Baca profil dan program setiap unit, lalu tentukan jenjang yang sesuai dengan usia anak.
+                              - listitem [ref=f50e286]:
+                                    - generic [ref=f50e287]: '2'
+                                    - generic [ref=f50e288]:
+                                          - generic [ref=f50e289]: Daftar lewat tautan resmi
+                                          - generic [ref=f50e290]: Isi formulir pendaftaran unit yang dituju. Simpan nomor pendaftaran yang muncul.
+                              - listitem [ref=f50e291]:
+                                    - generic [ref=f50e292]: '3'
+                                    - generic [ref=f50e293]:
+                                          - generic [ref=f50e294]: Lengkapi berkas
+                                          - generic [ref=f50e295]: Siapkan akta kelahiran, kartu keluarga, rapor terakhir, dan pas foto sesuai ketentuan unit.
+            - contentinfo [ref=f50e296]:
+                  - generic [ref=f50e297]:
+                        - generic [ref=f50e298]:
+                              - generic [ref=f50e299]:
+                                    - paragraph [ref=f50e300]: Putra Harapan
+                                    - paragraph [ref=f50e301]: 'Satu yayasan yang menaungi PAUD, SD, SMP, dan SMA Boarding School. Anak bertumbuh dalam satu lingkaran pendidikan yang utuh: iman, ilmu, amal, dan akhlak.'
+                                    - link "Penerimaan Murid Baru 2027/2028" [ref=f50e302] [cursor=pointer]:
+                                          - /url: /ppdb
+                              - generic [ref=f50e306]:
+                                    - generic [ref=f50e307]:
+                                          - paragraph [ref=f50e308]: Jenjang
+                                          - list [ref=f50e309]:
+                                                - listitem [ref=f50e310]:
+                                                      - link "PAUD" [ref=f50e311] [cursor=pointer]:
+                                                            - /url: https://paud.putra-harapan.sch.id
+                                                - listitem [ref=f50e315]:
+                                                      - link "SD" [ref=f50e316] [cursor=pointer]:
+                                                            - /url: https://sd.putra-harapan.sch.id
+                                                - listitem [ref=f50e320]:
+                                                      - link "SMP" [ref=f50e321] [cursor=pointer]:
+                                                            - /url: https://smp.putra-harapan.sch.id
+                                                - listitem [ref=f50e325]:
+                                                      - link "SMA" [ref=f50e326] [cursor=pointer]:
+                                                            - /url: https://sma.putra-harapan.sch.id
+                                    - generic [ref=f50e330]:
+                                          - paragraph [ref=f50e331]: Jelajahi
+                                          - list [ref=f50e332]:
+                                                - listitem [ref=f50e333]:
+                                                      - link "Profil yayasan" [ref=f50e334] [cursor=pointer]:
+                                                            - /url: /profil
+                                                - listitem [ref=f50e335]:
+                                                      - link "Unit pendidikan" [ref=f50e336] [cursor=pointer]:
+                                                            - /url: /unit-pendidikan
+                                                - listitem [ref=f50e337]:
+                                                      - link "Program" [ref=f50e338] [cursor=pointer]:
+                                                            - /url: /program
+                                                - listitem [ref=f50e339]:
+                                                      - link "Berita" [ref=f50e340] [cursor=pointer]:
+                                                            - /url: /berita
+                                                - listitem [ref=f50e341]:
+                                                      - link "Agenda" [ref=f50e342] [cursor=pointer]:
+                                                            - /url: /agenda
+                                                - listitem [ref=f50e343]:
+                                                      - link "Kontak" [ref=f50e344] [cursor=pointer]:
+                                                            - /url: /kontak
+                                    - generic [ref=f50e345]:
+                                          - paragraph [ref=f50e346]: Kantor yayasan
+                                          - generic [ref=f50e347]:
+                                                - paragraph [ref=f50e348]: Jl. Ks. Tubun No. 77, Rejasari, Purwokerto Barat, Banyumas, Jawa Tengah
+                                                - paragraph [ref=f50e349]:
+                                                      - link "0877-1870-7000" [ref=f50e350] [cursor=pointer]:
+                                                            - /url: tel:087718707000
+                                                      - generic [ref=f50e351]: Panitia PPDB
+                                                - paragraph [ref=f50e352]:
+                                                      - link "lpaputraharapanpurwokerto@gmail.com" [ref=f50e353] [cursor=pointer]:
+                                                            - /url: mailto:lpaputraharapanpurwokerto@gmail.com
+                        - generic [ref=f50e354]:
+                              - paragraph [ref=f50e355]: © 2026 Yayasan Pendidikan Islam Putra Harapan
+                              - paragraph [ref=f50e356]: Purwokerto Barat, Banyumas, Jawa Tengah
+            - button "Buka asisten virtual" [ref=f50e357]
+      - region "Notifications alt+T"

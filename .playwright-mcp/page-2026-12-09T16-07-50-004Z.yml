@@ -1,0 +1,377 @@
+- generic [active] [ref=f16e1]:
+      - banner [ref=f16e2]:
+            - link "Logo Yayasan Putra Harapan REST API Docs v1.0.0 Yayasan Pendidikan Putra Harapan — Master Data Gateway" [ref=f16e3] [cursor=pointer]:
+                  - /url: https://mdm.putraharapan.my.id/dashboard
+                  - img "Logo Yayasan Putra Harapan" [ref=f16e5]
+                  - generic [ref=f16e6]:
+                        - generic [ref=f16e7]:
+                              - generic [ref=f16e8]: REST API Docs
+                              - generic [ref=f16e9]: v1.0.0
+                        - generic [ref=f16e10]: Yayasan Pendidikan Putra Harapan — Master Data Gateway
+            - generic [ref=f16e11]:
+                  - link "Kelola API Token" [ref=f16e12] [cursor=pointer]:
+                        - /url: https://mdm.putraharapan.my.id/api-tokens
+                  - link "Kembali ke Portal" [ref=f16e18] [cursor=pointer]:
+                        - /url: https://mdm.putraharapan.my.id/dashboard
+                  - button "Toggle theme" [ref=f16e22] [cursor=pointer]
+      - generic [ref=f16e30]:
+            - generic [ref=f16e31]:
+                  - complementary "Sidebar for REST API Docs — Yayasan Pendidikan Putra Harapan" [ref=f16e32]:
+                        - 'button "Open Search Keyboard Shortcut: Control k" [ref=f16e34] [cursor=pointer]':
+                              - generic [ref=f16e38]:
+                                    - generic [ref=f16e39]: Open Search
+                                    - text: Search
+                              - generic [ref=f16e40]:
+                                    - generic [ref=f16e41]: 'Keyboard Shortcut:'
+                                    - generic [ref=f16e42]:
+                                          - generic [ref=f16e43]: Control
+                                          - text: ⌃ k
+                        - list [ref=f16e44]:
+                              - listitem [ref=f16e45]:
+                                    - generic [ref=f16e46]:
+                                          - link "Introduction" [ref=f16e47] [cursor=pointer]:
+                                                - /url: '#description/introduction'
+                                          - button "Open Group - Introduction" [ref=f16e50] [cursor=pointer]
+                              - listitem [ref=f16e56]:
+                                    - generic [ref=f16e57]:
+                                          - link "AnggotaKelasApi" [ref=f16e58] [cursor=pointer]:
+                                                - /url: '#tag/anggotakelasapi'
+                                          - button "Close Group - AnggotaKelasApi" [expanded] [ref=f16e61] [cursor=pointer]
+                                    - list [ref=f16e67]:
+                                          - listitem [ref=f16e68]:
+                                                - 'link "/v1/kelas/{kelas}/siswa HTTP Method: GET" [ref=f16e69] [cursor=pointer]':
+                                                      - /url: '#tag/anggotakelasapi/GET/v1/kelas/{kelas}/siswa'
+                                                      - generic [ref=f16e74]: '/v1/kelas/{kelas}/siswa'
+                                                      - generic [ref=f16e75]:
+                                                            - generic [ref=f16e76]: 'HTTP Method:'
+                                                            - text: GET
+                                          - listitem [ref=f16e77]:
+                                                - 'link "/v1/kelas/{kelas}/siswa HTTP Method: POST" [ref=f16e78] [cursor=pointer]':
+                                                      - /url: '#tag/anggotakelasapi/POST/v1/kelas/{kelas}/siswa'
+                                                      - generic [ref=f16e83]: '/v1/kelas/{kelas}/siswa'
+                                                      - generic [ref=f16e84]:
+                                                            - generic [ref=f16e85]: 'HTTP Method:'
+                                                            - text: POST
+                                          - listitem [ref=f16e86]:
+                                                - 'link "/v1/kelas/{kelas}/siswa/{siswa} HTTP Method: DEL" [ref=f16e87] [cursor=pointer]':
+                                                      - /url: '#tag/anggotakelasapi/DELETE/v1/kelas/{kelas}/siswa/{siswa}'
+                                                      - generic [ref=f16e92]: '/v1/kelas/{kelas}/siswa/{siswa}'
+                                                      - generic [ref=f16e93]:
+                                                            - generic [ref=f16e94]: 'HTTP Method:'
+                                                            - text: DEL
+                                          - listitem [ref=f16e95]:
+                                                - 'link "/v1/kelas/{kelas}/transfer HTTP Method: POST" [ref=f16e96] [cursor=pointer]':
+                                                      - /url: '#tag/anggotakelasapi/POST/v1/kelas/{kelas}/transfer'
+                                                      - generic [ref=f16e101]: '/v1/kelas/{kelas}/transfer'
+                                                      - generic [ref=f16e102]:
+                                                            - generic [ref=f16e103]: 'HTTP Method:'
+                                                            - text: POST
+                              - listitem [ref=f16e104]:
+                                    - generic [ref=f16e105]:
+                                          - link "AuthApi" [ref=f16e106] [cursor=pointer]:
+                                                - /url: '#tag/authapi'
+                                          - button "Open Group - AuthApi" [ref=f16e109] [cursor=pointer]
+                              - listitem [ref=f16e115]:
+                                    - generic [ref=f16e116]:
+                                          - link "BangunanApi" [ref=f16e117] [cursor=pointer]:
+                                                - /url: '#tag/bangunanapi'
+                                          - button "Open Group - BangunanApi" [ref=f16e120] [cursor=pointer]
+                              - listitem [ref=f16e126]:
+                                    - generic [ref=f16e127]:
+                                          - link "DataQualityApi" [ref=f16e128] [cursor=pointer]:
+                                                - /url: '#tag/dataqualityapi'
+                                          - button "Open Group - DataQualityApi" [ref=f16e131] [cursor=pointer]
+                              - listitem [ref=f16e137]:
+                                    - generic [ref=f16e138]:
+                                          - link "EkstrakurikulerApi" [ref=f16e139] [cursor=pointer]:
+                                                - /url: '#tag/ekstrakurikulerapi'
+                                          - button "Open Group - EkstrakurikulerApi" [ref=f16e142] [cursor=pointer]
+                              - listitem [ref=f16e148]:
+                                    - generic [ref=f16e149]:
+                                          - link "GuruApi" [ref=f16e150] [cursor=pointer]:
+                                                - /url: '#tag/guruapi'
+                                          - button "Open Group - GuruApi" [ref=f16e153] [cursor=pointer]
+                              - listitem [ref=f16e159]:
+                                    - generic [ref=f16e160]:
+                                          - link "KaryawanApi" [ref=f16e161] [cursor=pointer]:
+                                                - /url: '#tag/karyawanapi'
+                                          - button "Open Group - KaryawanApi" [ref=f16e164] [cursor=pointer]
+                              - listitem [ref=f16e170]:
+                                    - generic [ref=f16e171]:
+                                          - link "KelasApi" [ref=f16e172] [cursor=pointer]:
+                                                - /url: '#tag/kelasapi'
+                                          - button "Open Group - KelasApi" [ref=f16e175] [cursor=pointer]
+                              - listitem [ref=f16e181]:
+                                    - generic [ref=f16e182]:
+                                          - link "MataPelajaranApi" [ref=f16e183] [cursor=pointer]:
+                                                - /url: '#tag/matapelajaranapi'
+                                          - button "Open Group - MataPelajaranApi" [ref=f16e186] [cursor=pointer]
+                              - listitem [ref=f16e192]:
+                                    - generic [ref=f16e193]:
+                                          - link "OrangTuaApi" [ref=f16e194] [cursor=pointer]:
+                                                - /url: '#tag/orangtuaapi'
+                                          - button "Open Group - OrangTuaApi" [ref=f16e197] [cursor=pointer]
+                              - listitem [ref=f16e203]:
+                                    - generic [ref=f16e204]:
+                                          - link "RuangApi" [ref=f16e205] [cursor=pointer]:
+                                                - /url: '#tag/ruangapi'
+                                          - button "Open Group - RuangApi" [ref=f16e208] [cursor=pointer]
+                              - listitem [ref=f16e214]:
+                                    - generic [ref=f16e215]:
+                                          - link "SiswaApi" [ref=f16e216] [cursor=pointer]:
+                                                - /url: '#tag/siswaapi'
+                                          - button "Open Group - SiswaApi" [ref=f16e219] [cursor=pointer]
+                              - listitem [ref=f16e225]:
+                                    - generic [ref=f16e226]:
+                                          - link "TahunAjaranApi" [ref=f16e227] [cursor=pointer]:
+                                                - /url: '#tag/tahunajaranapi'
+                                          - button "Open Group - TahunAjaranApi" [ref=f16e230] [cursor=pointer]
+                              - listitem [ref=f16e236]:
+                                    - generic [ref=f16e237]:
+                                          - link "UnitApi" [ref=f16e238] [cursor=pointer]:
+                                                - /url: '#tag/unitapi'
+                                          - button "Open Group - UnitApi" [ref=f16e241] [cursor=pointer]
+                              - listitem [ref=f16e247]:
+                                    - generic [ref=f16e248]:
+                                          - link "UserApi" [ref=f16e249] [cursor=pointer]:
+                                                - /url: '#tag/userapi'
+                                          - button "Open Group - UserApi" [ref=f16e252] [cursor=pointer]
+                              - listitem [ref=f16e258]:
+                                    - generic [ref=f16e259]:
+                                          - link "VendorApi" [ref=f16e260] [cursor=pointer]:
+                                                - /url: '#tag/vendorapi'
+                                          - button "Open Group - VendorApi" [ref=f16e263] [cursor=pointer]
+                              - listitem [ref=f16e269]:
+                                    - generic [ref=f16e270]:
+                                          - link "Models" [ref=f16e271] [cursor=pointer]:
+                                                - /url: '#models'
+                                          - button "Open Group - Models" [ref=f16e274] [cursor=pointer]
+                        - link "Powered by Scalar" [ref=f16e283] [cursor=pointer]:
+                              - /url: https://scalar.com/?utm_source=powered-by&utm_medium=api-reference
+                  - main "API documentation for REST API Docs — Yayasan Pendidikan Putra Harapan" [ref=f16e284]:
+                        - generic [ref=f16e285]:
+                              - region "Introduction" [ref=f16e287]:
+                                    - generic [ref=f16e288]:
+                                          - generic [ref=f16e289]:
+                                                - generic [ref=f16e290]: 1.0.0
+                                                - generic [ref=f16e291]: OpenAPI 3.1.0
+                                          - heading "REST API Docs — Yayasan Pendidikan Putra Harapan" [level=1] [ref=f16e294]
+                                          - generic [ref=f16e295]:
+                                                - generic [ref=f16e296]:
+                                                      - generic [ref=f16e297]:
+                                                            - button "Download OpenAPI Document as JSON" [ref=f16e298] [cursor=pointer]:
+                                                                  - generic [ref=f16e299]: Download OpenAPI Document
+                                                            - button "Download OpenAPI Document as YAML" [ref=f16e300] [cursor=pointer]:
+                                                                  - generic [ref=f16e301]: Download OpenAPI Document
+                                                      - generic [ref=f16e302]:
+                                                            - paragraph [ref=f16e305]:
+                                                                  - text: Dokumentasi resmi RESTful API Layanan
+                                                                  - strong [ref=f16e306]: Master Data Management (MDM)
+                                                                  - text: Yayasan Pendidikan Putra Harapan Purwokerto.
+                                                            - heading "Panduan Autentikasi" [level=3] [ref=f16e309]
+                                                            - generic [ref=f16e311]:
+                                                                  - paragraph [ref=f16e312]:
+                                                                        - text: Seluruh endpoint terproteksi menggunakan
+                                                                        - strong [ref=f16e313]: Laravel Sanctum Bearer Token
+                                                                        - text: ':'
+                                                                  - list [ref=f16e314]:
+                                                                        - listitem [ref=f16e315]:
+                                                                              - text: Terbitkan token melalui menu
+                                                                              - strong [ref=f16e316]: Akses API Token
+                                                                              - text: (
+                                                                              - code [ref=f16e317]: /api-tokens
+                                                                              - text: ) atau login via
+                                                                              - code [ref=f16e318]: POST /api/v1/auth/login
+                                                                              - text: .
+                                                                        - listitem [ref=f16e319]:
+                                                                              - text: 'Sertakan header pada setiap permintaan:'
+                                                                              - list [ref=f16e320]:
+                                                                                    - listitem [ref=f16e321]:
+                                                                                          - code [ref=f16e322]: 'Authorization: Bearer sk-yayasan-ph-...'
+                                                                                    - listitem [ref=f16e323]:
+                                                                                          - code [ref=f16e324]: 'Accept: application/json'
+                                                                  - paragraph [ref=f16e325]: Mencakup 10 entitas data master (Satuan Unit, Siswa, Orang Tua, Karyawan, Tahun Ajaran, Rombel Kelas, Bangunan, Ruangan, Mata Pelajaran, dan Vendor) serta endpoint Audit Kualitas Data.
+                                                - generic [ref=f16e328]:
+                                                      - generic [ref=f16e329]:
+                                                            - generic [ref=f16e330]: Server
+                                                            - generic [ref=f16e332]:
+                                                                  - generic [ref=f16e333]: 'Server:'
+                                                                  - generic [ref=f16e334]: https://mdm.putraharapan.my.id/api
+                                                      - group "Authentication Required" [ref=f16e337]:
+                                                            - button "Authentication Required" [disabled] [expanded] [ref=f16e339]:
+                                                                  - generic [ref=f16e342]:
+                                                                        - generic [ref=f16e343]: Authentication
+                                                                        - generic [ref=f16e344]: Required
+                                                            - generic [ref=f16e347]:
+                                                                  - generic [ref=f16e348]:
+                                                                        - generic [ref=f16e349]: Bearer Token
+                                                                        - text: ':'
+                                                                  - textbox "Bearer Token" [ref=f16e351]:
+                                                                        - /placeholder: Token
+                                                      - generic [ref=f16e353]:
+                                                            - generic [ref=f16e354]: Client Libraries
+                                                            - generic [ref=f16e355]:
+                                                                  - tablist "Client Libraries" [ref=f16e356]:
+                                                                        - tab "Shell" [selected] [ref=f16e357] [cursor=pointer]
+                                                                        - tab "Ruby" [ref=f16e362] [cursor=pointer]
+                                                                        - tab "Node.js" [ref=f16e367] [cursor=pointer]
+                                                                        - tab "PHP" [ref=f16e373] [cursor=pointer]
+                                                                        - tab "Python" [ref=f16e378] [cursor=pointer]
+                                                                  - button "More Select from all clients" [ref=f16e385] [cursor=pointer]:
+                                                                        - generic [ref=f16e389]: More
+                                                                        - generic [ref=f16e390]: Select from all clients
+                                                            - tabpanel "Shell" [ref=f16e393]: Shell Curl
+                              - region "AnggotaKelasApi" [ref=f16e395]:
+                                    - generic [ref=f16e398]:
+                                          - heading "AnggotaKelasApi" [level=2] [ref=f16e400]
+                                          - button "Copy link" [ref=f16e401] [cursor=pointer]
+                                    - group "AnggotaKelasApi Operations" [ref=f16e410]:
+                                          - generic [ref=f16e412]:
+                                                - generic [ref=f16e413]: AnggotaKelasApi
+                                                - text: Operations
+                                          - list "AnggotaKelasApi endpoints" [ref=f16e415]:
+                                                - listitem [ref=f16e416]:
+                                                      - 'link "get /v1/kelas/{kelas}/siswa" [ref=f16e417] [cursor=pointer]':
+                                                            - /url: '#tag/anggotakelasapi/GET/v1/kelas/{kelas}/siswa'
+                                                            - generic [ref=f16e418]: get
+                                                            - generic [ref=f16e419]: '/v1/kelas/{kelas}/siswa'
+                                                - listitem [ref=f16e420]:
+                                                      - 'link "post /v1/kelas/{kelas}/siswa" [ref=f16e421] [cursor=pointer]':
+                                                            - /url: '#tag/anggotakelasapi/POST/v1/kelas/{kelas}/siswa'
+                                                            - generic [ref=f16e422]: post
+                                                            - generic [ref=f16e423]: '/v1/kelas/{kelas}/siswa'
+                                                - listitem [ref=f16e424]:
+                                                      - 'link "delete /v1/kelas/{kelas}/siswa/{siswa}" [ref=f16e425] [cursor=pointer]':
+                                                            - /url: '#tag/anggotakelasapi/DELETE/v1/kelas/{kelas}/siswa/{siswa}'
+                                                            - generic [ref=f16e426]: delete
+                                                            - generic [ref=f16e427]: '/v1/kelas/{kelas}/siswa/{siswa}'
+                                                - listitem [ref=f16e428]:
+                                                      - 'link "post /v1/kelas/{kelas}/transfer" [ref=f16e429] [cursor=pointer]':
+                                                            - /url: '#tag/anggotakelasapi/POST/v1/kelas/{kelas}/transfer'
+                                                            - generic [ref=f16e430]: post
+                                                            - generic [ref=f16e431]: '/v1/kelas/{kelas}/transfer'
+                                    - 'region "/v1/kelas/{kelas}/siswa" [ref=f16e434]':
+                                          - generic [ref=f16e436]:
+                                                - generic [ref=f16e438]:
+                                                      - 'heading "/v1/kelas/{kelas}/siswa" [level=3] [ref=f16e440]'
+                                                      - button "Copy link" [ref=f16e441] [cursor=pointer]
+                                                - generic [ref=f16e446]:
+                                                      - button "Auth Required" [ref=f16e449] [cursor=pointer]
+                                                      - button "Copy as Markdown" [ref=f16e454] [cursor=pointer]
+                                                - generic:
+                                                      - group "Description"
+                                                - generic [ref=f16e460]:
+                                                      - generic [ref=f16e461]:
+                                                            - heading "Path Parameters" [level=4] [ref=f16e462]
+                                                            - list "Path Parameters" [ref=f16e463]:
+                                                                  - listitem [ref=f16e464]:
+                                                                        - generic [ref=f16e466]:
+                                                                              - generic [ref=f16e467]:
+                                                                                    - generic [ref=f16e468]: kelas
+                                                                                    - generic [ref=f16e472]:
+                                                                                          - generic [ref=f16e473]: 'Type:'
+                                                                                          - generic [ref=f16e474]: integer
+                                                                                    - generic [ref=f16e475]: required
+                                                                                    - button "Copy link to kelas" [ref=f16e476] [cursor=pointer]
+                                                                              - paragraph [ref=f16e483]: The kelas ID
+                                                      - generic [ref=f16e484]:
+                                                            - heading "Responses" [level=4] [ref=f16e485]
+                                                            - list "Responses" [ref=f16e486]:
+                                                                  - listitem [ref=f16e487]:
+                                                                        - button "200 Paginated set of AnggotaKelasResource" [ref=f16e488] [cursor=pointer]:
+                                                                              - generic [ref=f16e489]: '200'
+                                                                              - generic [ref=f16e495]: Paginated set of AnggotaKelasResource
+                                                                        - group "Selected Content Type" [ref=f16e497]:
+                                                                              - generic [ref=f16e498]: application/json
+                                                                  - listitem [ref=f16e499]:
+                                                                        - button "401 Unauthenticated" [ref=f16e500] [cursor=pointer]:
+                                                                              - generic [ref=f16e501]: '401'
+                                                                              - generic [ref=f16e507]: Unauthenticated
+                                                                        - group "Selected Content Type" [ref=f16e509]:
+                                                                              - generic [ref=f16e510]: application/json
+                                                                  - listitem [ref=f16e511]:
+                                                                        - button "404 Not found" [ref=f16e512] [cursor=pointer]:
+                                                                              - generic [ref=f16e513]: '404'
+                                                                              - generic [ref=f16e519]: Not found
+                                                                        - group "Selected Content Type" [ref=f16e521]:
+                                                                              - generic [ref=f16e522]: application/json
+                                                - generic [ref=f16e523]:
+                                                      - 'group "Request Example for get/v1/kelas/{kelas}/siswa" [ref=f16e524]':
+                                                            - generic [ref=f16e525]:
+                                                                  - generic [ref=f16e526]:
+                                                                        - generic [ref=f16e527]: Request Example for
+                                                                        - generic [ref=f16e528]: get
+                                                                        - generic [ref=f16e529]:
+                                                                              - text: /v1/kelas/
+                                                                              - emphasis [ref=f16e530]: '{kelas}'
+                                                                              - text: /siswa
+                                                                  - 'button "Change code sample language: Shell Curl" [ref=f16e533] [cursor=pointer]': Shell Curl
+                                                            - generic [ref=f16e539]:
+                                                                  - 'group "Code sample: Shell Curl" [ref=f16e540]':
+                                                                        - code [ref=f16e542]:
+                                                                              - generic [ref=f16e543]: curl https://mdm.putraharapan.my.id/api/v1/kelas/1/siswa \
+                                                                              - generic [ref=f16e544]: "--header 'Authorization: Bearer YOUR_SECRET_TOKEN'"
+                                                                  - button "Copy cURL code" [ref=f16e545] [cursor=pointer]
+                                                            - 'button "Test Request (get /v1/kelas/{kelas}/siswa)" [ref=f16e556] [cursor=pointer]':
+                                                                  - generic [ref=f16e560]: Test Request
+                                                                  - generic [ref=f16e561]: '(get /v1/kelas/{kelas}/siswa)'
+                                                      - 'region "Status: 200 Paginated set of AnggotaKelasResource Status: 401 Unauthenticated Status: 404 Not found" [ref=f16e562]':
+                                                            - generic [ref=f16e563]:
+                                                                  - tablist [ref=f16e565]:
+                                                                        - 'tab "Status: 200 Paginated set of AnggotaKelasResource" [selected] [ref=f16e566] [cursor=pointer]':
+                                                                              - generic [ref=f16e567]:
+                                                                                    - generic [ref=f16e568]: 'Status:'
+                                                                                    - text: '200'
+                                                                                    - generic [ref=f16e569]: Paginated set of AnggotaKelasResource
+                                                                        - 'tab "Status: 401 Unauthenticated" [ref=f16e570] [cursor=pointer]':
+                                                                              - generic [ref=f16e571]:
+                                                                                    - generic [ref=f16e572]: 'Status:'
+                                                                                    - text: '401'
+                                                                                    - generic [ref=f16e573]: Unauthenticated
+                                                                        - 'tab "Status: 404 Not found" [ref=f16e574] [cursor=pointer]':
+                                                                              - generic [ref=f16e575]:
+                                                                                    - generic [ref=f16e576]: 'Status:'
+                                                                                    - text: '404'
+                                                                                    - generic [ref=f16e577]: Not found
+                                                                  - generic [ref=f16e579] [cursor=pointer]:
+                                                                        - text: Show Schema
+                                                                        - checkbox "Show Schema"
+                                                            - generic [ref=f16e583]:
+                                                                  - group "Code sample" [ref=f16e584]:
+                                                                        - code [ref=f16e586]:
+                                                                              - generic [ref=f16e587]: '{'
+                                                                              - generic [ref=f16e590]: '"data": ['
+                                                                              - generic [ref=f16e593]: '{'
+                                                                              - generic [ref=f16e596]: '"id": 1,'
+                                                                              - generic [ref=f16e599]: '"siswa_id": 1,'
+                                                                              - generic [ref=f16e602]: '"siswa": {'
+                                                                              - generic [ref=f16e605]: '"id": 1,'
+                                                                              - generic [ref=f16e608]: '"nisn": "string",'
+                                                                              - generic [ref=f16e611]: '"nis": null,'
+                                                                              - generic [ref=f16e614]: '"nik": null,'
+                                                                              - generic [ref=f16e617]: '"nama_lengkap": "string",'
+                                                                              - generic [ref=f16e620]: '"nama_panggilan": null,'
+                                                                              - generic [ref=f16e623]: '"jenis_kelamin": "string",'
+                                                                              - generic [ref=f16e626]: '"tempat_lahir": "string",'
+                                                                              - generic [ref=f16e629]: '"tanggal_lahir": "string",'
+                                                                              - generic [ref=f16e632]: '"agama": "string",'
+                                                                              - generic [ref=f16e635]: '"unit_id": 1,'
+                                                                              - generic [ref=f16e638]: '"unit": {'
+                                                                              - generic [ref=f16e641]: '"id": 1,'
+                                                                              - generic [ref=f16e644]: '"kode_unit": "string",'
+                                                                              - generic [ref=f16e647]: '"nama_unit": "string",'
+                                                                              - generic [ref=f16e650]: '"jenjang": "string",'
+                                                                              - generic [ref=f16e653]: '"alamat": null,'
+                                                                              - generic [ref=f16e656]: '"telepon": null,'
+                                                                              - generic [ref=f16e659]: '"email": null,'
+                                                                              - generic [ref=f16e662]: '"kepala_sekolah": null,'
+                                                                              - generic [ref=f16e665]: '"is_aktif": true,'
+                                                                              - generic [ref=f16e668]: '"total_siswa": 1,'
+                                                                              - generic [ref=f16e671]: '"total_karyawan": 1,'
+                                                                  - button "Copy JSON code" [ref=f16e674] [cursor=pointer]
+                                                            - paragraph [ref=f16e686]:
+                                                                  - text: Paginated set of
+                                                                  - code [ref=f16e687]: AnggotaKelasResource
+            - generic:
+                  - region "Notifications alt+T":
+                        - list

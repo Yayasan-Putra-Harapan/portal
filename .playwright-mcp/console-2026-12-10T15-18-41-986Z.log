@@ -1,0 +1,9 @@
+[     666ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/:180
+[    7007ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://portal.localhost:8001/:267
+[   76640ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  969745ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/:180
+[  969897ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://portal.localhost:8001/:267
+[  990474ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/:180
+[  990483ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://portal.localhost:8001/:267
+[ 1184507ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/:180
+[ 1191982ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://portal.localhost:8001/:267

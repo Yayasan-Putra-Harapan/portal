@@ -1,0 +1,132 @@
+- generic [ref=f13e2]:
+      - generic [ref=f13e3]:
+            - generic [ref=f13e7]:
+                  - list [ref=f13e9]:
+                        - listitem [ref=f13e10]:
+                              - link "Putra Harapan" [ref=f13e11] [cursor=pointer]:
+                                    - /url: /admin/news
+                  - generic [ref=f13e18]:
+                        - generic [ref=f13e19]: Platform
+                        - list [ref=f13e20]:
+                              - listitem [ref=f13e21]:
+                                    - link "Berita" [ref=f13e22] [cursor=pointer]:
+                                          - /url: /admin/news
+                              - listitem [ref=f13e27]:
+                                    - link "Pengumuman" [ref=f13e28] [cursor=pointer]:
+                                          - /url: /admin/announcements
+                              - listitem [ref=f13e33]:
+                                    - link "Agenda" [ref=f13e34] [cursor=pointer]:
+                                          - /url: /admin/agenda
+                              - listitem [ref=f13e38]:
+                                    - link "Program" [ref=f13e39] [cursor=pointer]:
+                                          - /url: /admin/programs
+                              - listitem [ref=f13e44]:
+                                    - link "Profil" [ref=f13e45] [cursor=pointer]:
+                                          - /url: /admin/profile
+                              - listitem [ref=f13e49]:
+                                    - link "Galeri" [ref=f13e50] [cursor=pointer]:
+                                          - /url: /admin/gallery
+                  - generic [ref=f13e57]:
+                        - list [ref=f13e60]:
+                              - listitem [ref=f13e61]:
+                                    - link "Lihat portal publik" [ref=f13e62] [cursor=pointer]:
+                                          - /url: /
+                        - list [ref=f13e68]:
+                              - listitem [ref=f13e69]:
+                                    - button "TU Test User" [ref=f13e70]:
+                                          - generic [ref=f13e71]: TU
+                                          - generic [ref=f13e73]: Test User
+            - main [ref=f13e78]:
+                  - generic [ref=f13e80]:
+                        - button "Toggle sidebar" [ref=f13e81]
+                        - navigation "breadcrumb" [ref=f13e83]:
+                              - list [ref=f13e84]:
+                                    - listitem [ref=f13e85]:
+                                          - link "Galeri" [disabled] [ref=f13e137]
+                  - generic [ref=f13e138]:
+                        - generic [ref=f13e139]:
+                              - generic [ref=f13e140]:
+                                    - heading "Kelola Galeri" [level=1] [ref=f13e141]
+                                    - paragraph [ref=f13e142]: 6 item · foto dan video untuk beranda.
+                              - link "Tambah Item" [ref=f13e143] [cursor=pointer]:
+                                    - /url: /admin/gallery/create
+                        - generic [ref=f13e144]:
+                              - textbox "Cari judul…" [ref=f13e146]
+                              - combobox [ref=f13e147]:
+                                    - option "Semua jenis" [selected]
+                                    - option "Foto"
+                                    - option "Video"
+                        - list [ref=f13e148]:
+                              - listitem [ref=f13e149]:
+                                    - generic [ref=f13e150]:
+                                          - img "svd" [ref=f13e151]
+                                          - generic [ref=f13e152]: Foto
+                                    - generic [ref=f13e154]:
+                                          - paragraph [ref=f13e155]: svd
+                                          - paragraph [ref=f13e156]: Urutan 0
+                                          - generic [ref=f13e157]:
+                                                - link "Edit" [ref=f13e158] [cursor=pointer]:
+                                                      - /url: /admin/gallery/6/edit
+                                                - button "Hapus" [ref=f13e159]
+                              - listitem [ref=f13e161]:
+                                    - generic [ref=f13e162]:
+                                          - img "Profil singkat Yayasan Putra Harapan" [ref=f13e163]
+                                          - generic [ref=f13e168]: Video
+                                    - generic [ref=f13e170]:
+                                          - paragraph [ref=f13e171]: Profil singkat Yayasan Putra Harapan
+                                          - paragraph [ref=f13e172]: Urutan 1
+                                          - generic [ref=f13e173]:
+                                                - link "Edit" [ref=f13e174] [cursor=pointer]:
+                                                      - /url: /admin/gallery/1/edit
+                                                - button "Hapus" [ref=f13e175]
+                              - listitem [ref=f13e177]:
+                                    - generic [ref=f13e178]:
+                                          - img "Kegiatan belajar siswa SD Terpadu Putra Harapan" [ref=f13e179]
+                                          - generic [ref=f13e180]: Foto
+                                    - generic [ref=f13e182]:
+                                          - paragraph [ref=f13e183]: Kegiatan belajar siswa SD Terpadu Putra Harapan
+                                          - paragraph [ref=f13e184]: Urutan 2
+                                          - generic [ref=f13e185]:
+                                                - link "Edit" [ref=f13e186] [cursor=pointer]:
+                                                      - /url: /admin/gallery/2/edit
+                                                - button "Hapus" [ref=f13e187]
+                              - listitem [ref=f13e189]:
+                                    - generic [ref=f13e190]:
+                                          - img "Siswa SMP Boarding School belajar di FMIPA UNSOED" [ref=f13e191]
+                                          - generic [ref=f13e192]: Foto
+                                    - generic [ref=f13e194]:
+                                          - paragraph [ref=f13e195]: Siswa SMP Boarding School belajar di FMIPA UNSOED
+                                          - paragraph [ref=f13e196]: Urutan 3
+                                          - generic [ref=f13e197]:
+                                                - link "Edit" [ref=f13e198] [cursor=pointer]:
+                                                      - /url: /admin/gallery/3/edit
+                                                - button "Hapus" [ref=f13e199]
+                              - listitem [ref=f13e201]:
+                                    - generic [ref=f13e202]:
+                                          - img "Khotmil Qur’an angkatan XI SMA Boarding School" [ref=f13e203]
+                                          - generic [ref=f13e204]: Foto
+                                    - generic [ref=f13e206]:
+                                          - paragraph [ref=f13e207]: Khotmil Qur’an angkatan XI SMA Boarding School
+                                          - paragraph [ref=f13e208]: Urutan 4
+                                          - generic [ref=f13e209]:
+                                                - link "Edit" [ref=f13e210] [cursor=pointer]:
+                                                      - /url: /admin/gallery/4/edit
+                                                - button "Hapus" [ref=f13e211]
+                              - listitem [ref=f13e213]:
+                                    - generic [ref=f13e214]:
+                                          - img "Siswa SD Putra Harapan memegang piala dan trofi" [ref=f13e215]
+                                          - generic [ref=f13e216]: Foto
+                                    - generic [ref=f13e218]:
+                                          - paragraph [ref=f13e219]: Siswa SD Putra Harapan memegang piala dan trofi
+                                          - paragraph [ref=f13e220]: Urutan 5
+                                          - generic [ref=f13e221]:
+                                                - link "Edit" [ref=f13e222] [cursor=pointer]:
+                                                      - /url: /admin/gallery/5/edit
+                                                - button "Hapus" [ref=f13e223]
+                        - generic [ref=f13e225]: 1–6 dari 6
+      - region "Notifications alt+T":
+            - list:
+                  - listitem [ref=f13e227]:
+                        - generic [ref=f13e231]: Item galeri diperbarui.
+                  - listitem [ref=f13e233]:
+                        - generic [ref=f13e237]: Item galeri diperbarui.

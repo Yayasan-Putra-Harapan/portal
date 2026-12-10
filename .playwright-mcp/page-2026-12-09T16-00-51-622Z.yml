@@ -1,0 +1,257 @@
+- generic [ref=f13e3]:
+      - complementary [ref=f13e4]:
+            - generic [ref=f13e5]:
+                  - img "Logo Yayasan Putra Harapan" [ref=f13e7]
+                  - generic [ref=f13e8]:
+                        - heading "Yayasan MDM" [level=1] [ref=f13e9]
+                        - paragraph [ref=f13e10]: Putra Harapan
+            - navigation [ref=f13e11]:
+                  - generic [ref=f13e12]:
+                        - generic [ref=f13e13]: Entitas Inti (Core)
+                        - link "Dashboard" [ref=f13e14] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/dashboard
+                        - link "Unit Pendidikan" [ref=f13e21] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/units
+                        - link "Data Siswa" [ref=f13e28] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/siswa
+                        - link "Data Guru" [ref=f13e33] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/guru
+                        - link "Data Karyawan" [ref=f13e39] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/karyawan
+                        - link "Orang Tua / Wali" [ref=f13e46] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/orang-tua
+                  - generic [ref=f13e51]:
+                        - generic [ref=f13e52]: Akademik & Logistik
+                        - link "Tahun Ajaran" [ref=f13e53] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/tahun-ajaran
+                        - link "Rombel / Kelas" [ref=f13e57] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/kelas
+                        - link "Bangunan Gedung" [ref=f13e63] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bangunan
+                        - link "Ruangan Fasilitas" [ref=f13e68] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/ruang
+                        - link "Mata Pelajaran" [ref=f13e73] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/mata-pelajaran
+                        - link "Ekstrakurikuler" [ref=f13e77] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/ekstrakurikuler
+                        - link "Rekanan & Vendor" [ref=f13e85] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/vendor
+                  - generic [ref=f13e92]:
+                        - generic [ref=f13e93]: Business Intelligence
+                        - link "Ringkasan Eksekutif" [ref=f13e94] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bi
+                        - link "Akademik & Rombel" [ref=f13e98] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bi/akademik
+                        - link "SDM & Rasio Guru" [ref=f13e103] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bi/sdm
+                        - link "Sarpras & Vendor" [ref=f13e108] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bi/sarpras
+                        - link "Kualitas Data MDM" [ref=f13e114] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/data-quality
+                  - generic [ref=f13e119]:
+                        - generic [ref=f13e120]: Pengembang & API
+                        - link "Akses API Token" [ref=f13e121] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/api-tokens
+                        - link "Kelola Pengguna" [ref=f13e126] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/users
+                        - link "Log Aktivitas Data" [ref=f13e140] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/activity-logs
+            - generic [ref=f13e146]:
+                  - link "REST API Docs" [ref=f13e147] [cursor=pointer]:
+                        - /url: /docs/api
+                  - generic [ref=f13e158]:
+                        - generic [ref=f13e159]:
+                              - generic [ref=f13e160]: Superadmin Yayasan
+                              - generic [ref=f13e161]: Global
+                        - paragraph [ref=f13e162]: Otoritas Seluruh Unit
+      - generic [ref=f13e163]:
+            - banner [ref=f13e164]:
+                  - heading "Dashboard Ikhtisar MDM (12 Entitas)" [level=2] [ref=f13e168]
+                  - generic [ref=f13e169]:
+                        - button "Toggle theme" [ref=f13e170]
+                        - button "Administrator Yayasan Admin" [ref=f13e172]:
+                              - generic [ref=f13e173]: Administrator Yayasan
+                              - generic [ref=f13e174]: Admin
+            - main [ref=f13e175]:
+                  - generic [ref=f13e176]:
+                        - generic [ref=f13e177]:
+                              - heading "Entitas Utama (Core)" [level=3] [ref=f13e178]
+                              - generic [ref=f13e179]:
+                                    - generic [ref=f13e180]:
+                                          - generic [ref=f13e181]: Satuan Unit
+                                          - generic [ref=f13e189]:
+                                                - generic [ref=f13e190]: '7'
+                                                - generic [ref=f13e191]:
+                                                      - paragraph [ref=f13e192]: Jenjang TPA hingga Boarding
+                                                      - link "Kelola" [ref=f13e193] [cursor=pointer]:
+                                                            - /url: https://mdm.putraharapan.my.id/units
+                                    - generic [ref=f13e196]:
+                                          - generic [ref=f13e197]: Siswa Aktif
+                                          - generic [ref=f13e203]:
+                                                - generic [ref=f13e204]: '63'
+                                                - generic [ref=f13e205]:
+                                                      - paragraph [ref=f13e206]: Buku induk terpusat
+                                                      - link "Kelola" [ref=f13e207] [cursor=pointer]:
+                                                            - /url: https://mdm.putraharapan.my.id/siswa
+                                    - generic [ref=f13e210]:
+                                          - generic [ref=f13e211]: Data Guru
+                                          - generic [ref=f13e218]:
+                                                - generic [ref=f13e219]: '7'
+                                                - generic [ref=f13e220]:
+                                                      - paragraph [ref=f13e221]: Tenaga pendidik
+                                                      - link "Kelola" [ref=f13e222] [cursor=pointer]:
+                                                            - /url: https://mdm.putraharapan.my.id/guru
+                                    - generic [ref=f13e225]:
+                                          - generic [ref=f13e226]: Data Karyawan
+                                          - generic [ref=f13e234]:
+                                                - generic [ref=f13e235]: '15'
+                                                - generic [ref=f13e236]:
+                                                      - paragraph [ref=f13e237]: Pustakawan, musyrif, & tendik
+                                                      - link "Kelola" [ref=f13e238] [cursor=pointer]:
+                                                            - /url: https://mdm.putraharapan.my.id/karyawan
+                                    - generic [ref=f13e241]:
+                                          - generic [ref=f13e242]: Orang Tua / Wali
+                                          - generic [ref=f13e249]:
+                                                - generic [ref=f13e250]: '25'
+                                                - generic [ref=f13e251]:
+                                                      - paragraph [ref=f13e252]: Data kontak keluarga
+                                                      - link "Kelola" [ref=f13e253] [cursor=pointer]:
+                                                            - /url: https://mdm.putraharapan.my.id/orang-tua
+                        - generic [ref=f13e256]:
+                              - heading "Akademik, Fasilitas & Logistik" [level=3] [ref=f13e257]
+                              - generic [ref=f13e258]:
+                                    - link "Tahun Ajaran 6" [ref=f13e259] [cursor=pointer]:
+                                          - /url: https://mdm.putraharapan.my.id/tahun-ajaran
+                                          - generic [ref=f13e261]:
+                                                - generic [ref=f13e262]: Tahun Ajaran
+                                                - generic [ref=f13e266]: '6'
+                                    - link "Rombel / Kelas 144" [ref=f13e267] [cursor=pointer]:
+                                          - /url: https://mdm.putraharapan.my.id/kelas
+                                          - generic [ref=f13e269]:
+                                                - generic [ref=f13e270]: Rombel / Kelas
+                                                - generic [ref=f13e276]: '144'
+                                    - link "Gedung Bangunan 8" [ref=f13e277] [cursor=pointer]:
+                                          - /url: https://mdm.putraharapan.my.id/bangunan
+                                          - generic [ref=f13e279]:
+                                                - generic [ref=f13e280]: Gedung Bangunan
+                                                - generic [ref=f13e285]: '8'
+                                    - link "Ruangan Fasilitas 32" [ref=f13e286] [cursor=pointer]:
+                                          - /url: https://mdm.putraharapan.my.id/ruang
+                                          - generic [ref=f13e288]:
+                                                - generic [ref=f13e289]: Ruangan Fasilitas
+                                                - generic [ref=f13e294]: '32'
+                                    - link "Mata Pelajaran 48" [ref=f13e295] [cursor=pointer]:
+                                          - /url: https://mdm.putraharapan.my.id/mata-pelajaran
+                                          - generic [ref=f13e297]:
+                                                - generic [ref=f13e298]: Mata Pelajaran
+                                                - generic [ref=f13e302]: '48'
+                                    - link "Ekstrakurikuler 38" [ref=f13e303] [cursor=pointer]:
+                                          - /url: https://mdm.putraharapan.my.id/ekstrakurikuler
+                                          - generic [ref=f13e305]:
+                                                - generic [ref=f13e306]: Ekstrakurikuler
+                                                - generic [ref=f13e314]: '38'
+                                    - link "Mitra & Vendor 27" [ref=f13e315] [cursor=pointer]:
+                                          - /url: https://mdm.putraharapan.my.id/vendor
+                                          - generic [ref=f13e317]:
+                                                - generic [ref=f13e318]: Mitra & Vendor
+                                                - generic [ref=f13e325]: '27'
+                        - generic [ref=f13e326]:
+                              - generic [ref=f13e327]:
+                                    - generic [ref=f13e328]:
+                                          - generic [ref=f13e329]: Distribusi Data per Satuan Unit Pendidikan
+                                          - generic [ref=f13e330]: Rekapitulasi entitas siswa, karyawan, rombel kelas, gedung, dan kurikulum per unit
+                                    - link [ref=f13e331] [cursor=pointer]:
+                                          - /url: https://mdm.putraharapan.my.id/units
+                                          - button "Kelola Unit" [ref=f13e332]
+                              - table [ref=f13e336]:
+                                    - rowgroup [ref=f13e337]:
+                                          - row [ref=f13e338]:
+                                                - columnheader "Kode" [ref=f13e339]
+                                                - columnheader "Nama Unit Pendidikan" [ref=f13e340]
+                                                - columnheader "Jenjang" [ref=f13e341]
+                                                - columnheader "Siswa" [ref=f13e342]
+                                                - columnheader "Guru" [ref=f13e343]
+                                                - columnheader "Karyawan" [ref=f13e344]
+                                                - columnheader "Rombel" [ref=f13e345]
+                                                - columnheader "Gedung" [ref=f13e346]
+                                                - columnheader "Mapel" [ref=f13e347]
+                                                - columnheader "Ekskul" [ref=f13e348]
+                                    - rowgroup [ref=f13e349]:
+                                          - row [ref=f13e350]:
+                                                - cell "PG" [ref=f13e351]
+                                                - cell "Playgroup Putra Harapan" [ref=f13e352]
+                                                - cell "PG" [ref=f13e353]
+                                                - cell "10" [ref=f13e355]
+                                                - cell "1" [ref=f13e356]
+                                                - cell "3" [ref=f13e357]
+                                                - cell "8" [ref=f13e358]
+                                                - cell "1" [ref=f13e359]
+                                                - cell "8" [ref=f13e360]
+                                                - cell "3" [ref=f13e361]
+                                          - row [ref=f13e362]:
+                                                - cell "TK" [ref=f13e363]
+                                                - cell "TK Putra Harapan" [ref=f13e364]
+                                                - cell "TK" [ref=f13e365]
+                                                - cell "10" [ref=f13e367]
+                                                - cell "1" [ref=f13e368]
+                                                - cell "2" [ref=f13e369]
+                                                - cell "16" [ref=f13e370]
+                                                - cell "1" [ref=f13e371]
+                                                - cell "8" [ref=f13e372]
+                                                - cell "3" [ref=f13e373]
+                                          - row [ref=f13e374]:
+                                                - cell "SD" [ref=f13e375]
+                                                - cell "SD Putra Harapan" [ref=f13e376]
+                                                - cell "SD" [ref=f13e377]
+                                                - cell "10" [ref=f13e379]
+                                                - cell "0" [ref=f13e380]
+                                                - cell "5" [ref=f13e381]
+                                                - cell "48" [ref=f13e382]
+                                                - cell "2" [ref=f13e383]
+                                                - cell "8" [ref=f13e384]
+                                                - cell "6" [ref=f13e385]
+                                          - row [ref=f13e386]:
+                                                - cell "SMP" [ref=f13e387]
+                                                - cell "SMP Putra Harapan" [ref=f13e388]
+                                                - cell "SMP" [ref=f13e389]
+                                                - cell "10" [ref=f13e391]
+                                                - cell "2" [ref=f13e392]
+                                                - cell "1" [ref=f13e393]
+                                                - cell "24" [ref=f13e394]
+                                                - cell "1" [ref=f13e395]
+                                                - cell "8" [ref=f13e396]
+                                                - cell "9" [ref=f13e397]
+                                          - row [ref=f13e398]:
+                                                - cell "SMA" [ref=f13e399]
+                                                - cell "SMA Putra Harapan" [ref=f13e400]
+                                                - cell "SMA" [ref=f13e401]
+                                                - cell "12" [ref=f13e403]
+                                                - cell "2" [ref=f13e404]
+                                                - cell "2" [ref=f13e405]
+                                                - cell "24" [ref=f13e406]
+                                                - cell "1" [ref=f13e407]
+                                                - cell "8" [ref=f13e408]
+                                                - cell "9" [ref=f13e409]
+                                          - row [ref=f13e410]:
+                                                - cell "BOARDING" [ref=f13e411]
+                                                - cell "Boarding School Putra Harapan" [ref=f13e412]
+                                                - cell "BOARDING" [ref=f13e413]
+                                                - cell "11" [ref=f13e415]
+                                                - cell "1" [ref=f13e416]
+                                                - cell "2" [ref=f13e417]
+                                                - cell "24" [ref=f13e418]
+                                                - cell "2" [ref=f13e419]
+                                                - cell "8" [ref=f13e420]
+                                                - cell "5" [ref=f13e421]
+                                          - row [ref=f13e422]:
+                                                - cell "TPA" [ref=f13e423]
+                                                - cell "Taman Penitipan Anak" [ref=f13e424]
+                                                - cell "TPA" [ref=f13e425]
+                                                - cell "0" [ref=f13e427]
+                                                - cell "0" [ref=f13e428]
+                                                - cell "0" [ref=f13e429]
+                                                - cell "0" [ref=f13e430]
+                                                - cell "0" [ref=f13e431]
+                                                - cell "0" [ref=f13e432]
+                                                - cell "3" [ref=f13e433]
+      - region "Notifications alt+T"

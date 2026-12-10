@@ -1,0 +1,121 @@
+- generic [ref=f39e2]:
+      - generic [ref=f39e3]:
+            - link "Lompat ke konten" [ref=f39e4] [cursor=pointer]:
+                  - /url: '#konten-utama'
+            - banner [ref=f39e5]:
+                  - generic [ref=f39e6]:
+                        - link "PH Putra Harapan Yayasan Pendidikan Islam · Purwokerto" [ref=f39e7] [cursor=pointer]:
+                              - /url: /
+                              - generic [ref=f39e8]: PH
+                              - generic [ref=f39e9]:
+                                    - generic [ref=f39e10]: Putra Harapan
+                                    - generic [ref=f39e11]: Yayasan Pendidikan Islam · Purwokerto
+                        - navigation "Navigasi utama" [ref=f39e12]:
+                              - link "Profil" [ref=f39e13] [cursor=pointer]:
+                                    - /url: /profil
+                              - link "Jenjang" [ref=f39e14] [cursor=pointer]:
+                                    - /url: /unit-pendidikan
+                              - link "Program" [ref=f39e15] [cursor=pointer]:
+                                    - /url: /program
+                              - link "Berita" [ref=f39e16] [cursor=pointer]:
+                                    - /url: /berita
+                              - link "Agenda" [ref=f39e17] [cursor=pointer]:
+                                    - /url: /agenda
+                              - link "Kontak" [ref=f39e18] [cursor=pointer]:
+                                    - /url: /kontak
+                        - generic [ref=f39e19]:
+                              - link "0877-1870-7000" [ref=f39e20] [cursor=pointer]:
+                                    - /url: tel:087718707000
+                              - link "Daftar PPDB" [ref=f39e23] [cursor=pointer]:
+                                    - /url: /ppdb
+            - main [ref=f39e24]:
+                  - article [ref=f39e25]:
+                        - link "Semua berita" [ref=f39e26] [cursor=pointer]:
+                              - /url: /berita
+                        - generic [ref=f39e29]:
+                              - paragraph [ref=f39e30]: SMP Boarding School · 24 Oktober 2026
+                              - heading "Workshop Literasi Numerasi dan Refleksi Guru" [level=1] [ref=f39e31]
+                              - paragraph [ref=f39e32]: Guru SMP Boarding School mengikuti workshop untuk menguatkan pembelajaran literasi numerasi dan refleksi praktik kelas.
+                        - figure [ref=f39e33]:
+                              - img "Guru-guru mengikuti workshop literasi numerasi di ruang kelas" [ref=f39e34]
+                        - generic [ref=f39e35]:
+                              - generic [ref=f39e36]:
+                                    - paragraph [ref=f39e37]: Guru SMP Boarding School Putra Harapan mengikuti workshop bertema peningkatan kemampuan literasi numerasi dan refleksi guru. Kegiatan berlangsung di ruang pertemuan sekolah dengan pendampingan fasilitator.
+                                    - paragraph [ref=f39e38]: Peserta membedah contoh soal kontekstual, menyusun rencana pembelajaran, dan mendiskusikan cara menilai pemahaman siswa. Refleksi dilakukan berpasangan agar umpan baliknya konkret.
+                                    - paragraph [ref=f39e39]: Hasil workshop akan dicoba di kelas masing-masing dan dievaluasi pada pertemuan berikutnya. Sekolah menargetkan perbaikan bertahap, bukan perubahan yang tergesa-gesa.
+                              - complementary [ref=f39e40]:
+                                    - paragraph [ref=f39e41]: Informasi lain
+                                    - list [ref=f39e42]:
+                                          - listitem [ref=f39e43]:
+                                                - link "20 Jun 2026 Haflah Akhirussanah dan Khotmil Qur’an 2026" [ref=f39e44] [cursor=pointer]:
+                                                      - /url: /berita/haflah-akhirussanah-2026
+                                                      - generic [ref=f39e45]: 20 Jun 2026
+                                                      - generic [ref=f39e46]: Haflah Akhirussanah dan Khotmil Qur’an 2026
+                                          - listitem [ref=f39e47]:
+                                                - 'link "14 Okt 2026 Outdoor Learning Experience: Belajar Sains di FMIPA UNSOED" [ref=f39e48] [cursor=pointer]':
+                                                      - /url: /berita/outdoor-learning-fmipa-unsoed
+                                                      - generic [ref=f39e49]: 14 Okt 2026
+                                                      - generic [ref=f39e50]: 'Outdoor Learning Experience: Belajar Sains di FMIPA UNSOED'
+                                    - link "Semua berita" [ref=f39e51] [cursor=pointer]:
+                                          - /url: /berita
+            - contentinfo [ref=f39e54]:
+                  - generic [ref=f39e55]:
+                        - generic [ref=f39e56]:
+                              - generic [ref=f39e57]:
+                                    - paragraph [ref=f39e58]: Putra Harapan
+                                    - paragraph [ref=f39e59]: 'Satu yayasan yang menaungi PAUD, SD, SMP, dan SMA Boarding School. Anak bertumbuh dalam satu lingkaran pendidikan yang utuh: iman, ilmu, amal, dan akhlak.'
+                                    - link "Penerimaan Murid Baru 2027/2028" [ref=f39e60] [cursor=pointer]:
+                                          - /url: /ppdb
+                              - generic [ref=f39e64]:
+                                    - generic [ref=f39e65]:
+                                          - paragraph [ref=f39e66]: Jenjang
+                                          - list [ref=f39e67]:
+                                                - listitem [ref=f39e68]:
+                                                      - link "PAUD" [ref=f39e69] [cursor=pointer]:
+                                                            - /url: https://paud.putra-harapan.sch.id
+                                                - listitem [ref=f39e73]:
+                                                      - link "SD" [ref=f39e74] [cursor=pointer]:
+                                                            - /url: https://sd.putra-harapan.sch.id
+                                                - listitem [ref=f39e78]:
+                                                      - link "SMP" [ref=f39e79] [cursor=pointer]:
+                                                            - /url: https://smp.putra-harapan.sch.id
+                                                - listitem [ref=f39e83]:
+                                                      - link "SMA" [ref=f39e84] [cursor=pointer]:
+                                                            - /url: https://sma.putra-harapan.sch.id
+                                    - generic [ref=f39e88]:
+                                          - paragraph [ref=f39e89]: Jelajahi
+                                          - list [ref=f39e90]:
+                                                - listitem [ref=f39e91]:
+                                                      - link "Profil yayasan" [ref=f39e92] [cursor=pointer]:
+                                                            - /url: /profil
+                                                - listitem [ref=f39e93]:
+                                                      - link "Unit pendidikan" [ref=f39e94] [cursor=pointer]:
+                                                            - /url: /unit-pendidikan
+                                                - listitem [ref=f39e95]:
+                                                      - link "Program" [ref=f39e96] [cursor=pointer]:
+                                                            - /url: /program
+                                                - listitem [ref=f39e97]:
+                                                      - link "Berita" [ref=f39e98] [cursor=pointer]:
+                                                            - /url: /berita
+                                                - listitem [ref=f39e99]:
+                                                      - link "Agenda" [ref=f39e100] [cursor=pointer]:
+                                                            - /url: /agenda
+                                                - listitem [ref=f39e101]:
+                                                      - link "Kontak" [ref=f39e102] [cursor=pointer]:
+                                                            - /url: /kontak
+                                    - generic [ref=f39e103]:
+                                          - paragraph [ref=f39e104]: Kantor yayasan
+                                          - generic [ref=f39e105]:
+                                                - paragraph [ref=f39e106]: Jl. Ks. Tubun No. 77, Rejasari, Purwokerto Barat, Banyumas, Jawa Tengah
+                                                - paragraph [ref=f39e107]:
+                                                      - link "0877-1870-7000" [ref=f39e108] [cursor=pointer]:
+                                                            - /url: tel:087718707000
+                                                      - generic [ref=f39e109]: Panitia PPDB
+                                                - paragraph [ref=f39e110]:
+                                                      - link "lpaputraharapanpurwokerto@gmail.com" [ref=f39e111] [cursor=pointer]:
+                                                            - /url: mailto:lpaputraharapanpurwokerto@gmail.com
+                        - generic [ref=f39e112]:
+                              - paragraph [ref=f39e113]: © 2026 Yayasan Pendidikan Islam Putra Harapan
+                              - paragraph [ref=f39e114]: Purwokerto Barat, Banyumas, Jawa Tengah
+            - button "Buka asisten virtual" [ref=f39e115]
+      - region "Notifications alt+T"

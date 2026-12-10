@@ -1,0 +1,43 @@
+- generic [ref=e1]:
+      - link "Langsung ke formulir" [ref=e2] [cursor=pointer]:
+            - /url: '#form'
+      - generic [ref=e3]:
+            - region "Tentang SSO" [ref=e4]:
+                  - generic [ref=e17]:
+                        - img "Logo Yayasan Putra Harapan" [ref=e18]
+                        - generic [ref=e19]:
+                              - strong [ref=e20]: Yayasan Putra Harapan
+                              - text: Single Sign-On
+                  - generic [ref=e21]:
+                        - heading [level=1] [ref=e22]:
+                              - text: Satu akun, untuk
+                              - emphasis [ref=e23]: seluruh
+                              - text: sistem yayasan.
+                        - paragraph [ref=e24]: Masuk sekali di sini untuk mengakses Master Data, Akademik, LMS, Perpustakaan, Keuangan, dan lainnya.
+                  - generic [ref=e25]:
+                        - generic [ref=e26]: Aman & terverifikasi
+                        - generic [ref=e30]: Data dari Master Data
+            - generic [ref=e35]:
+                  - generic [ref=e36]: Portal SSO
+                  - heading "Masuk ke akun Anda" [level=2] [ref=e37]
+                  - paragraph [ref=e38]: Gunakan email atau username yayasan yang terdaftar di Master Data.
+                  - generic [ref=e39]:
+                        - generic [ref=e40]:
+                              - generic [ref=e41]: Email atau Username
+                              - textbox "Email atau Username" [active] [ref=e42]:
+                                    - /placeholder: nama@yayasan.ac.id
+                        - generic [ref=e43]:
+                              - generic [ref=e44]:
+                                    - generic [ref=e45]: Kata Sandi
+                                    - link "Lupa kata sandi?" [ref=e46] [cursor=pointer]:
+                                          - /url: https://mdm.putraharapan.my.id/forgot-password
+                              - textbox "Kata Sandi" [ref=e47]:
+                                    - /placeholder: Masukkan kata sandi
+                        - generic [ref=e48] [cursor=pointer]:
+                              - checkbox "Ingat saya di perangkat ini" [ref=e49]
+                              - text: Ingat saya di perangkat ini
+                        - button "Masuk ke Portal" [ref=e50] [cursor=pointer]
+                  - generic [ref=e51]:
+                        - text: Akun dikelola oleh
+                        - link "Master Data" [ref=e55] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id

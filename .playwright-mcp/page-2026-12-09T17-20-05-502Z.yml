@@ -1,0 +1,220 @@
+- generic [ref=f23e2]:
+      - generic [ref=f23e3]:
+            - link "Lompat ke konten" [ref=f23e4] [cursor=pointer]:
+                  - /url: '#konten-utama'
+            - banner [ref=f23e5]:
+                  - generic [ref=f23e6]:
+                        - link "PH Putra Harapan Yayasan Pendidikan Islam · Purwokerto" [ref=f23e7] [cursor=pointer]:
+                              - /url: /
+                              - generic [ref=f23e8]: PH
+                              - generic [ref=f23e9]:
+                                    - generic [ref=f23e10]: Putra Harapan
+                                    - generic [ref=f23e11]: Yayasan Pendidikan Islam · Purwokerto
+                        - navigation "Navigasi utama" [ref=f23e12]:
+                              - link "Profil" [ref=f23e13] [cursor=pointer]:
+                                    - /url: /profil
+                              - link "Jenjang" [ref=f23e14] [cursor=pointer]:
+                                    - /url: /unit-pendidikan
+                              - link "Program" [ref=f23e15] [cursor=pointer]:
+                                    - /url: /program
+                              - link "Berita" [ref=f23e16] [cursor=pointer]:
+                                    - /url: /berita
+                              - link "Agenda" [ref=f23e17] [cursor=pointer]:
+                                    - /url: /agenda
+                              - link "Kontak" [ref=f23e18] [cursor=pointer]:
+                                    - /url: /kontak
+                        - generic [ref=f23e19]:
+                              - link "0877-1870-7000" [ref=f23e20] [cursor=pointer]:
+                                    - /url: tel:087718707000
+                              - link "Daftar PPDB" [ref=f23e23] [cursor=pointer]:
+                                    - /url: /ppdb
+            - main [ref=f23e24]:
+                  - generic [ref=f23e25]:
+                        - generic [ref=f23e27]:
+                              - heading "Program yang dirawat lintas jenjang." [level=1] [ref=f23e28]
+                              - paragraph [ref=f23e29]: 'Sebagian program dimulai sejak PAUD dan berlanjut sampai SMA. Sebagian lain baru relevan ketika anak masuk asrama. Semuanya bertujuan sama: pembiasaan yang bertahan.'
+                              - navigation "Daftar program" [ref=f23e31]:
+                                    - link "Tahfidz dan Qur’an" [ref=f23e32] [cursor=pointer]:
+                                          - /url: '#tahfidz-quran'
+                                    - link "Boarding School" [ref=f23e33] [cursor=pointer]:
+                                          - /url: '#boarding-school'
+                                    - link "Karakter dan Kepemimpinan" [ref=f23e34] [cursor=pointer]:
+                                          - /url: '#karakter-kepemimpinan'
+                                    - link "Literasi dan Numerasi" [ref=f23e35] [cursor=pointer]:
+                                          - /url: '#literasi-numerasi'
+                                    - link "Sains, Coding, dan Robotik" [ref=f23e36] [cursor=pointer]:
+                                          - /url: '#sains-teknologi'
+                                    - link "Beasiswa dan Kaderisasi" [ref=f23e37] [cursor=pointer]:
+                                          - /url: '#beasiswa-kaderisasi'
+                        - generic [ref=f23e39]:
+                              - article [ref=f23e40]:
+                                    - generic [ref=f23e41]:
+                                          - heading "Tahfidz dan Qur’an" [level=2] [ref=f23e42]
+                                          - paragraph [ref=f23e43]: PAUD · SD · SMP · SMA
+                                          - paragraph [ref=f23e44]: Hafalan bertahap dengan setoran rutin dan pendampingan mutaba’ah harian.
+                                    - generic [ref=f23e45]:
+                                          - paragraph [ref=f23e46]: Setiap jenjang memiliki target hafalan yang disesuaikan dengan usia. PAUD dan SD memulai dari surat-surat pendek, lalu berlanjut ke juz 30 dan juz-juz pilihan di SMP dan SMA.
+                                          - paragraph [ref=f23e47]: Setoran dibaca setiap hari dengan pendampingan guru. Orang tua menerima catatan mutaba’ah agar latihan di rumah tetap sejalan dengan pembiasaan di sekolah.
+                              - article [ref=f23e48]:
+                                    - generic [ref=f23e49]:
+                                          - heading "Boarding School" [level=2] [ref=f23e50]
+                                          - paragraph [ref=f23e51]: SMP · SMA
+                                          - paragraph [ref=f23e52]: Asrama terarah untuk SMP dan SMA dengan ritme belajar, ibadah, dan kemandirian.
+                                    - generic [ref=f23e53]:
+                                          - paragraph [ref=f23e54]: Asrama Putra Harapan mengatur waktu belajar, ibadah, makan, dan istirahat dalam ritme yang jelas. Pendamping asrama tinggal bersama siswa dan berkoordinasi dengan wali kelas serta orang tua.
+                                          - paragraph [ref=f23e55]: Kemandirian dibangun lewat tugas harian, kebersihan kamar, dan kegiatan bersama. Setiap pekan ada ruang evaluasi untuk mendengar dan memperbaiki.
+                              - article [ref=f23e56]:
+                                    - generic [ref=f23e57]:
+                                          - heading "Karakter dan Kepemimpinan" [level=2] [ref=f23e58]
+                                          - paragraph [ref=f23e59]: SD · SMP · SMA
+                                          - paragraph [ref=f23e60]: Adab, tanggung jawab, dan keberanian memimpin dilatih melalui kegiatan nyata.
+                                    - generic [ref=f23e61]:
+                                          - paragraph [ref=f23e62]: Kepemimpinan tidak hanya dipelajari di ruang kelas. Siswa mengambil peran dalam organisasi, kepanitiaan, dan kegiatan sosial di lingkungan sekolah.
+                                          - paragraph [ref=f23e63]: 'Pembiasaan adab berjalan bersama: senyum, sapa, salam, antre, menjaga kebersihan, dan menghormati yang lebih tua.'
+                              - article [ref=f23e64]:
+                                    - generic [ref=f23e65]:
+                                          - heading "Literasi dan Numerasi" [level=2] [ref=f23e66]
+                                          - paragraph [ref=f23e67]: SD · SMP · SMA
+                                          - paragraph [ref=f23e68]: Membaca, menulis, dan bernalar angka menjadi kebiasaan lintas mata pelajaran.
+                                    - generic [ref=f23e69]:
+                                          - paragraph [ref=f23e70]: Sekolah menjalankan program literasi harian dengan bacaan yang dipilih sesuai jenjang. Guru mata pelajaran ikut mengaitkan bacaan dengan materi yang sedang dipelajari.
+                                          - paragraph [ref=f23e71]: Numerasi dilatih lewat soal kontekstual dan proyek sederhana, bukan hanya latihan rumus. Hasilnya dipantau untuk menentukan pendampingan berikutnya.
+                              - article [ref=f23e72]:
+                                    - generic [ref=f23e73]:
+                                          - heading "Sains, Coding, dan Robotik" [level=2] [ref=f23e74]
+                                          - paragraph [ref=f23e75]: SMP · SMA
+                                          - paragraph [ref=f23e76]: Belajar sains dengan praktik, lalu merangkainya lewat coding dan proyek teknologi.
+                                    - generic [ref=f23e77]:
+                                          - paragraph [ref=f23e78]: Siswa mengunjungi laboratorium dan kampus untuk melihat sains bekerja. Pengalaman itu dibawa kembali ke kelas menjadi proyek, laporan, dan diskusi.
+                                          - paragraph [ref=f23e79]: Kelas coding dan robotik tersedia sebagai ekstrakurikuler di SMP dan SMA. Fokusnya pada logika, kerja tim, dan keberanian mencoba.
+                              - article [ref=f23e80]:
+                                    - generic [ref=f23e81]:
+                                          - heading "Beasiswa dan Kaderisasi" [level=2] [ref=f23e82]
+                                          - paragraph [ref=f23e83]: SD · SMP · SMA
+                                          - paragraph [ref=f23e84]: Dukungan bagi siswa berprestasi dan kader yang siap melayani lingkungannya.
+                                    - generic [ref=f23e85]:
+                                          - paragraph [ref=f23e86]: Beasiswa diberikan kepada siswa berprestasi dan keluarga yang membutuhkan. Penilaian dilakukan bersama oleh sekolah dan yayasan dengan mempertimbangkan prestasi, sikap, dan kebutuhan.
+                                          - paragraph [ref=f23e87]: Kaderisasi berjalan lewat kegiatan kepemimpinan, pengabdian, dan pendampingan alumni yang kembali berbagi pengalaman.
+                        - generic [ref=f23e89]:
+                              - generic [ref=f23e90]:
+                                    - generic [ref=f23e91]:
+                                          - heading "38 kegiatan, dari tahfidz sampai robotika." [level=2] [ref=f23e92]
+                                          - paragraph [ref=f23e93]: Setiap unit punya daftar kegiatannya sendiri. Pilih jenjang untuk melihat apa saja yang bisa diikuti siswa di luar jam belajar.
+                                    - generic [ref=f23e94]:
+                                          - button "Semua unit" [ref=f23e95]
+                                          - button "Playgroup" [ref=f23e96]
+                                          - button "TK" [ref=f23e97]
+                                          - button "SD" [active] [pressed] [ref=f23e98]
+                                          - button "SMP" [ref=f23e99]
+                                          - button "SMA" [ref=f23e100]
+                                          - button "Boarding" [ref=f23e101]
+                              - generic [ref=f23e102]:
+                                    - generic [ref=f23e103]:
+                                          - heading "Keagamaan" [level=3] [ref=f23e104]
+                                          - list [ref=f23e105]:
+                                                - listitem [ref=f23e130]:
+                                                      - generic [ref=f23e132]:
+                                                            - paragraph [ref=f23e133]: Hadroh & Rebana
+                                                            - paragraph [ref=f23e134]: Seni musik islami dan sholawat
+                                    - generic [ref=f23e148]:
+                                          - heading "Akademik & ilmiah" [level=3] [ref=f23e149]
+                                          - list [ref=f23e150]:
+                                                - listitem [ref=f23e193]:
+                                                      - generic [ref=f23e195]:
+                                                            - paragraph [ref=f23e196]: Robotika & Coding Dasar
+                                                            - paragraph [ref=f23e197]: Pengenalan logika pemrograman visual dan robotika
+                                    - generic [ref=f23e256]:
+                                          - heading "Olahraga" [level=3] [ref=f23e257]
+                                          - list [ref=f23e258]:
+                                                - listitem [ref=f23e289]:
+                                                      - generic [ref=f23e291]:
+                                                            - paragraph [ref=f23e292]: Pencak Silat
+                                                            - paragraph [ref=f23e293]: Pembinaan bela diri tradisional dan ketangkasan
+                                                - listitem [ref=f23e295]:
+                                                      - generic [ref=f23e297]:
+                                                            - paragraph [ref=f23e298]: Futsal
+                                                            - paragraph [ref=f23e299]: Latihan teknik dasar dan kerja sama tim futsal
+                                    - generic [ref=f23e301]:
+                                          - heading "Wajib" [level=3] [ref=f23e302]
+                                          - list [ref=f23e303]:
+                                                - listitem [ref=f23e322]:
+                                                      - generic [ref=f23e324]:
+                                                            - paragraph [ref=f23e325]: Pramuka Siaga & Penggalang
+                                                            - paragraph [ref=f23e326]: Kegiatan kepramukaan wajib siswa sekolah dasar
+                                    - generic [ref=f23e328]:
+                                          - heading "Pilihan" [level=3] [ref=f23e329]
+                                          - list [ref=f23e330]:
+                                                - listitem [ref=f23e343]:
+                                                      - generic [ref=f23e345]:
+                                                            - paragraph [ref=f23e346]: Dokter Kecil (UKS)
+                                                            - paragraph [ref=f23e347]: Edukasi kesehatan sekolah dan pertolongan pertama
+                        - generic [ref=f23e350]:
+                              - generic [ref=f23e351]:
+                                    - heading "Lihat program di tiap jenjang." [level=2] [ref=f23e352]
+                                    - paragraph [ref=f23e353]: Setiap unit menjalankan program bersama dengan penekanan dan pendampingan sesuai usia siswa.
+                              - generic [ref=f23e354]:
+                                    - link "Unit pendidikan" [ref=f23e355] [cursor=pointer]:
+                                          - /url: /unit-pendidikan
+                                    - link "Daftar PPDB" [ref=f23e356] [cursor=pointer]:
+                                          - /url: /ppdb
+            - contentinfo [ref=f23e359]:
+                  - generic [ref=f23e360]:
+                        - generic [ref=f23e361]:
+                              - generic [ref=f23e362]:
+                                    - paragraph [ref=f23e363]: Putra Harapan
+                                    - paragraph [ref=f23e364]: 'Satu yayasan yang menaungi PAUD, SD, SMP, dan SMA Boarding School. Anak bertumbuh dalam satu lingkaran pendidikan yang utuh: iman, ilmu, amal, dan akhlak.'
+                                    - link "Penerimaan Murid Baru 2027/2028" [ref=f23e365] [cursor=pointer]:
+                                          - /url: /ppdb
+                              - generic [ref=f23e369]:
+                                    - generic [ref=f23e370]:
+                                          - paragraph [ref=f23e371]: Jenjang
+                                          - list [ref=f23e372]:
+                                                - listitem [ref=f23e373]:
+                                                      - link "PAUD" [ref=f23e374] [cursor=pointer]:
+                                                            - /url: https://paud.putra-harapan.sch.id
+                                                - listitem [ref=f23e378]:
+                                                      - link "SD" [ref=f23e379] [cursor=pointer]:
+                                                            - /url: https://sd.putra-harapan.sch.id
+                                                - listitem [ref=f23e383]:
+                                                      - link "SMP" [ref=f23e384] [cursor=pointer]:
+                                                            - /url: https://smp.putra-harapan.sch.id
+                                                - listitem [ref=f23e388]:
+                                                      - link "SMA" [ref=f23e389] [cursor=pointer]:
+                                                            - /url: https://sma.putra-harapan.sch.id
+                                    - generic [ref=f23e393]:
+                                          - paragraph [ref=f23e394]: Jelajahi
+                                          - list [ref=f23e395]:
+                                                - listitem [ref=f23e396]:
+                                                      - link "Profil yayasan" [ref=f23e397] [cursor=pointer]:
+                                                            - /url: /profil
+                                                - listitem [ref=f23e398]:
+                                                      - link "Unit pendidikan" [ref=f23e399] [cursor=pointer]:
+                                                            - /url: /unit-pendidikan
+                                                - listitem [ref=f23e400]:
+                                                      - link "Program" [ref=f23e401] [cursor=pointer]:
+                                                            - /url: /program
+                                                - listitem [ref=f23e402]:
+                                                      - link "Berita" [ref=f23e403] [cursor=pointer]:
+                                                            - /url: /berita
+                                                - listitem [ref=f23e404]:
+                                                      - link "Agenda" [ref=f23e405] [cursor=pointer]:
+                                                            - /url: /agenda
+                                                - listitem [ref=f23e406]:
+                                                      - link "Kontak" [ref=f23e407] [cursor=pointer]:
+                                                            - /url: /kontak
+                                    - generic [ref=f23e408]:
+                                          - paragraph [ref=f23e409]: Kantor yayasan
+                                          - generic [ref=f23e410]:
+                                                - paragraph [ref=f23e411]: Jl. Ks. Tubun No. 77, Rejasari, Purwokerto Barat, Banyumas, Jawa Tengah
+                                                - paragraph [ref=f23e412]:
+                                                      - link "0877-1870-7000" [ref=f23e413] [cursor=pointer]:
+                                                            - /url: tel:087718707000
+                                                      - generic [ref=f23e414]: Panitia PPDB
+                                                - paragraph [ref=f23e415]:
+                                                      - link "lpaputraharapanpurwokerto@gmail.com" [ref=f23e416] [cursor=pointer]:
+                                                            - /url: mailto:lpaputraharapanpurwokerto@gmail.com
+                        - generic [ref=f23e417]:
+                              - paragraph [ref=f23e418]: © 2026 Yayasan Pendidikan Islam Putra Harapan
+                              - paragraph [ref=f23e419]: Purwokerto Barat, Banyumas, Jawa Tengah
+            - button "Buka asisten virtual" [ref=f23e420]
+      - region "Notifications alt+T"

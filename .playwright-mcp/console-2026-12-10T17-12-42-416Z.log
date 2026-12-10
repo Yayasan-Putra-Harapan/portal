@@ -1,0 +1,5 @@
+[    1481ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://portal.localhost:8001/_boost/browser-logs @ http://portal.localhost:8001/:180
+[    3141ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://portal.localhost:8001/:267
+[ 1406070ms] [ERROR] [vite] ReferenceError: latestPosts is not defined
+    at http://localhost:5173/resources/js/pages/public/home.tsx?t=1796924160680:14:23 @ http://portal.localhost:8001/:267
+[ 1406071ms] [ERROR] [vite] Failed to reload /var/www/html/resources/js/pages/public/home.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://portal.localhost:8001/:267

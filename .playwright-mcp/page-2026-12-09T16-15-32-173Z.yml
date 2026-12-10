@@ -1,0 +1,247 @@
+- generic [ref=f18e3]:
+      - complementary [ref=f18e4]:
+            - generic [ref=f18e5]:
+                  - img "Logo Yayasan Putra Harapan" [ref=f18e7]
+                  - generic [ref=f18e8]:
+                        - heading "Yayasan MDM" [level=1] [ref=f18e9]
+                        - paragraph [ref=f18e10]: Putra Harapan
+            - navigation [ref=f18e11]:
+                  - generic [ref=f18e12]:
+                        - generic [ref=f18e13]: Entitas Inti (Core)
+                        - link "Dashboard" [ref=f18e14] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/dashboard
+                        - link "Unit Pendidikan" [ref=f18e21] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/units
+                        - link "Data Siswa" [ref=f18e28] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/siswa
+                        - link "Data Guru" [ref=f18e33] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/guru
+                        - link "Data Karyawan" [ref=f18e39] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/karyawan
+                        - link "Orang Tua / Wali" [ref=f18e46] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/orang-tua
+                  - generic [ref=f18e51]:
+                        - generic [ref=f18e52]: Akademik & Logistik
+                        - link "Tahun Ajaran" [ref=f18e53] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/tahun-ajaran
+                        - link "Rombel / Kelas" [ref=f18e57] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/kelas
+                        - link "Bangunan Gedung" [ref=f18e63] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bangunan
+                        - link "Ruangan Fasilitas" [ref=f18e68] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/ruang
+                        - link "Mata Pelajaran" [ref=f18e73] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/mata-pelajaran
+                        - link "Ekstrakurikuler" [ref=f18e77] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/ekstrakurikuler
+                        - link "Rekanan & Vendor" [ref=f18e85] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/vendor
+                  - generic [ref=f18e92]:
+                        - generic [ref=f18e93]: Business Intelligence
+                        - link "Ringkasan Eksekutif" [ref=f18e94] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bi
+                        - link "Akademik & Rombel" [ref=f18e98] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bi/akademik
+                        - link "SDM & Rasio Guru" [ref=f18e103] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bi/sdm
+                        - link "Sarpras & Vendor" [ref=f18e108] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bi/sarpras
+                        - link "Kualitas Data MDM" [ref=f18e114] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/data-quality
+                  - generic [ref=f18e119]:
+                        - generic [ref=f18e120]: Pengembang & API
+                        - link "Akses API Token" [ref=f18e121] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/api-tokens
+                        - link "Kelola Pengguna" [ref=f18e126] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/users
+                        - link "Log Aktivitas Data" [ref=f18e140] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/activity-logs
+            - generic [ref=f18e146]:
+                  - link "REST API Docs" [ref=f18e147] [cursor=pointer]:
+                        - /url: /docs/api
+                  - generic [ref=f18e158]:
+                        - generic [ref=f18e159]:
+                              - generic [ref=f18e160]: Superadmin Yayasan
+                              - generic [ref=f18e161]: Global
+                        - paragraph [ref=f18e162]: Otoritas Seluruh Unit
+      - generic [ref=f18e163]:
+            - banner [ref=f18e164]:
+                  - heading "Master Data Ekstrakurikuler" [level=2] [ref=f18e174]
+                  - generic [ref=f18e175]:
+                        - button "Toggle theme" [ref=f18e176]
+                        - button "Administrator Yayasan Admin" [ref=f18e178]:
+                              - generic [ref=f18e179]: Administrator Yayasan
+                              - generic [ref=f18e180]: Admin
+            - main [ref=f18e181]:
+                  - generic [ref=f18e183]:
+                        - generic [ref=f18e184]:
+                              - generic [ref=f18e185]:
+                                    - generic [ref=f18e186]: Daftar Referensi Ekstrakurikuler
+                                    - paragraph [ref=f18e187]: Master jenis kegiatan ekstrakurikuler per unit satuan pendidikan untuk referensi SIA dan PPDB
+                              - generic [ref=f18e188]:
+                                    - button "Ekspor CSV" [ref=f18e189]
+                                    - button "Impor Masal" [ref=f18e190]
+                                    - button "Tambah Ekstrakurikuler" [ref=f18e191]
+                        - generic [ref=f18e192]:
+                              - generic [ref=f18e193]:
+                                    - textbox "Cari kode atau nama ekstrakurikuler..." [ref=f18e198]
+                                    - combobox [ref=f18e200]:
+                                          - generic: Semua Unit
+                                    - combobox [ref=f18e202]:
+                                          - generic: Semua Kategori
+                                    - combobox [ref=f18e204]:
+                                          - generic: Semua Status
+                                    - combobox [ref=f18e206]:
+                                          - generic: 10 Baris
+                              - table [ref=f18e209]:
+                                    - rowgroup [ref=f18e210]:
+                                          - row [ref=f18e211]:
+                                                - columnheader "Kode" [ref=f18e212]
+                                                - columnheader "Nama Ekstrakurikuler" [ref=f18e213]
+                                                - columnheader "Unit" [ref=f18e214]
+                                                - columnheader "Kategori" [ref=f18e215]
+                                                - columnheader "Kuota Default" [ref=f18e216]
+                                                - columnheader "Status" [ref=f18e217]
+                                                - columnheader "Deskripsi" [ref=f18e218]
+                                                - columnheader "Aksi" [ref=f18e219]
+                                    - rowgroup [ref=f18e220]:
+                                          - row [ref=f18e221]:
+                                                - cell "HFZ-TPA" [ref=f18e222]
+                                                - cell "Tahfidz Juz Amma Cilik" [ref=f18e223]
+                                                - cell "TPA" [ref=f18e224]
+                                                - cell "Keagamaan" [ref=f18e226]
+                                                - cell "25 Siswa" [ref=f18e228]
+                                                - cell "Aktif" [ref=f18e229]
+                                                - cell "Pembiasaan hafalan surat pendek dan doa harian" [ref=f18e231]
+                                                - cell [ref=f18e232]:
+                                                      - generic [ref=f18e233]:
+                                                            - button [ref=f18e234]
+                                                            - button [ref=f18e235]
+                                          - row [ref=f18e236]:
+                                                - cell "TRI-TPA" [ref=f18e237]
+                                                - cell "Tari Kreasi Anak" [ref=f18e238]
+                                                - cell "TPA" [ref=f18e239]
+                                                - cell "Seni & Budaya" [ref=f18e241]
+                                                - cell "20 Siswa" [ref=f18e243]
+                                                - cell "Aktif" [ref=f18e244]
+                                                - cell "Pelatihan gerak, irama, dan motorik anak" [ref=f18e246]
+                                                - cell [ref=f18e247]:
+                                                      - generic [ref=f18e248]:
+                                                            - button [ref=f18e249]
+                                                            - button [ref=f18e250]
+                                          - row [ref=f18e251]:
+                                                - cell "MRW-TPA" [ref=f18e252]
+                                                - cell "Mewarnai & Melukis" [ref=f18e253]
+                                                - cell "TPA" [ref=f18e254]
+                                                - cell "Seni & Budaya" [ref=f18e256]
+                                                - cell "20 Siswa" [ref=f18e258]
+                                                - cell "Aktif" [ref=f18e259]
+                                                - cell "Pengembangan kreativitas seni rupa anak usia dini" [ref=f18e261]
+                                                - cell [ref=f18e262]:
+                                                      - generic [ref=f18e263]:
+                                                            - button [ref=f18e264]
+                                                            - button [ref=f18e265]
+                                          - row [ref=f18e266]:
+                                                - cell "MHD-BOARDING" [ref=f18e267]
+                                                - cell "Muhadhoroh 3 Bahasa" [ref=f18e268]
+                                                - cell "BOARDING" [ref=f18e269]
+                                                - cell "Akademik & Ilmiah" [ref=f18e271]
+                                                - cell "40 Siswa" [ref=f18e273]
+                                                - cell "Aktif" [ref=f18e274]
+                                                - cell "Latihan pidato Bahasa Arab, Inggris, dan Indonesia" [ref=f18e276]
+                                                - cell [ref=f18e277]:
+                                                      - generic [ref=f18e278]:
+                                                            - button [ref=f18e279]
+                                                            - button [ref=f18e280]
+                                          - row [ref=f18e281]:
+                                                - cell "PAN-BOARDING" [ref=f18e282]
+                                                - cell "Panahan (Archery)" [ref=f18e283]
+                                                - cell "BOARDING" [ref=f18e284]
+                                                - cell "Olahraga" [ref=f18e286]
+                                                - cell "20 Siswa" [ref=f18e288]
+                                                - cell "Aktif" [ref=f18e289]
+                                                - cell "Olahraga sunnah memanah fokus dan ketenangan" [ref=f18e291]
+                                                - cell [ref=f18e292]:
+                                                      - generic [ref=f18e293]:
+                                                            - button [ref=f18e294]
+                                                            - button [ref=f18e295]
+                                          - row [ref=f18e296]:
+                                                - cell "KHT-BOARDING" [ref=f18e297]
+                                                - cell "Kaligrafi & Khot Arab" [ref=f18e298]
+                                                - cell "BOARDING" [ref=f18e299]
+                                                - cell "Seni & Budaya" [ref=f18e301]
+                                                - cell "25 Siswa" [ref=f18e303]
+                                                - cell "Aktif" [ref=f18e304]
+                                                - cell "Seni menulis indah huruf Arab" [ref=f18e306]
+                                                - cell [ref=f18e307]:
+                                                      - generic [ref=f18e308]:
+                                                            - button [ref=f18e309]
+                                                            - button [ref=f18e310]
+                                          - row [ref=f18e311]:
+                                                - cell "QIR-BOARDING" [ref=f18e312]
+                                                - cell "Qiroatul Qur'an & Tilawah" [ref=f18e313]
+                                                - cell "BOARDING" [ref=f18e314]
+                                                - cell "Keagamaan" [ref=f18e316]
+                                                - cell "30 Siswa" [ref=f18e318]
+                                                - cell "Aktif" [ref=f18e319]
+                                                - cell "Pendalaman seni baca Al-Qur'an dan tahsin" [ref=f18e321]
+                                                - cell [ref=f18e322]:
+                                                      - generic [ref=f18e323]:
+                                                            - button [ref=f18e324]
+                                                            - button [ref=f18e325]
+                                          - row [ref=f18e326]:
+                                                - cell "PRM-BOARDING" [ref=f18e327]
+                                                - cell "Pramuka Santri" [ref=f18e328]
+                                                - cell "BOARDING" [ref=f18e329]
+                                                - cell "Wajib" [ref=f18e331]
+                                                - cell "50 Siswa" [ref=f18e333]
+                                                - cell "Aktif" [ref=f18e334]
+                                                - cell "Kepramukaan dan kedisiplinan santri asrama" [ref=f18e336]
+                                                - cell [ref=f18e337]:
+                                                      - generic [ref=f18e338]:
+                                                            - button [ref=f18e339]
+                                                            - button [ref=f18e340]
+                                          - row [ref=f18e341]:
+                                                - cell "PAD-SMA" [ref=f18e342]
+                                                - cell "Paduan Suara & Musik" [ref=f18e343]
+                                                - cell "SMA" [ref=f18e344]
+                                                - cell "Seni & Budaya" [ref=f18e346]
+                                                - cell "30 Siswa" [ref=f18e348]
+                                                - cell "Aktif" [ref=f18e349]
+                                                - cell "Olahan vokal dan ansambel musik sekolah" [ref=f18e351]
+                                                - cell [ref=f18e352]:
+                                                      - generic [ref=f18e353]:
+                                                            - button [ref=f18e354]
+                                                            - button [ref=f18e355]
+                                          - row [ref=f18e356]:
+                                                - cell "HDR-SMA" [ref=f18e357]
+                                                - cell "Hadroh & Marawis" [ref=f18e358]
+                                                - cell "SMA" [ref=f18e359]
+                                                - cell "Keagamaan" [ref=f18e361]
+                                                - cell "25 Siswa" [ref=f18e363]
+                                                - cell "Aktif" [ref=f18e364]
+                                                - cell "Seni musik islami dan syiar" [ref=f18e366]
+                                                - cell [ref=f18e367]:
+                                                      - generic [ref=f18e368]:
+                                                            - button [ref=f18e369]
+                                                            - button [ref=f18e370]
+                              - generic [ref=f18e371]:
+                                    - generic [ref=f18e372]: Menampilkan 1 - 10 dari 38 data
+                                    - generic [ref=f18e374]:
+                                          - button "Sebelumnya" [disabled]
+                                          - link [ref=f18e375] [cursor=pointer]:
+                                                - /url: https://mdm.putraharapan.my.id/ekstrakurikuler?page=1
+                                                - button "1" [ref=f18e376]
+                                          - link [ref=f18e377] [cursor=pointer]:
+                                                - /url: https://mdm.putraharapan.my.id/ekstrakurikuler?page=2
+                                                - button "2" [ref=f18e378]
+                                          - link [ref=f18e379] [cursor=pointer]:
+                                                - /url: https://mdm.putraharapan.my.id/ekstrakurikuler?page=3
+                                                - button "3" [ref=f18e380]
+                                          - link [ref=f18e381] [cursor=pointer]:
+                                                - /url: https://mdm.putraharapan.my.id/ekstrakurikuler?page=4
+                                                - button "4" [ref=f18e382]
+                                          - link [ref=f18e383] [cursor=pointer]:
+                                                - /url: https://mdm.putraharapan.my.id/ekstrakurikuler?page=2
+                                                - button "Selanjutnya" [ref=f18e384]
+      - region "Notifications alt+T"

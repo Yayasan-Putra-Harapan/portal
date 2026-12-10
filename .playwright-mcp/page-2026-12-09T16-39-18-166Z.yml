@@ -1,0 +1,197 @@
+- generic [ref=f22e3]:
+      - complementary [ref=f22e4]:
+            - generic [ref=f22e5]:
+                  - img "Logo Yayasan Putra Harapan" [ref=f22e7]
+                  - generic [ref=f22e8]:
+                        - heading "Yayasan MDM" [level=1] [ref=f22e9]
+                        - paragraph [ref=f22e10]: Putra Harapan
+            - navigation [ref=f22e11]:
+                  - generic [ref=f22e12]:
+                        - generic [ref=f22e13]: Entitas Inti (Core)
+                        - link "Dashboard" [ref=f22e14] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/dashboard
+                        - link "Unit Pendidikan" [ref=f22e21] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/units
+                        - link "Data Siswa" [ref=f22e28] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/siswa
+                        - link "Data Guru" [ref=f22e33] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/guru
+                        - link "Data Karyawan" [ref=f22e39] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/karyawan
+                        - link "Orang Tua / Wali" [ref=f22e46] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/orang-tua
+                  - generic [ref=f22e51]:
+                        - generic [ref=f22e52]: Akademik & Logistik
+                        - link "Tahun Ajaran" [ref=f22e53] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/tahun-ajaran
+                        - link "Rombel / Kelas" [ref=f22e57] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/kelas
+                        - link "Bangunan Gedung" [ref=f22e63] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bangunan
+                        - link "Ruangan Fasilitas" [ref=f22e68] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/ruang
+                        - link "Mata Pelajaran" [ref=f22e73] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/mata-pelajaran
+                        - link "Ekstrakurikuler" [ref=f22e77] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/ekstrakurikuler
+                        - link "Rekanan & Vendor" [ref=f22e85] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/vendor
+                  - generic [ref=f22e92]:
+                        - generic [ref=f22e93]: Business Intelligence
+                        - link "Ringkasan Eksekutif" [ref=f22e94] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bi
+                        - link "Akademik & Rombel" [ref=f22e98] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bi/akademik
+                        - link "SDM & Rasio Guru" [ref=f22e103] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bi/sdm
+                        - link "Sarpras & Vendor" [ref=f22e108] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/bi/sarpras
+                        - link "Kualitas Data MDM" [ref=f22e114] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/data-quality
+                  - generic [ref=f22e119]:
+                        - generic [ref=f22e120]: Pengembang & API
+                        - link "Akses API Token" [ref=f22e121] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/api-tokens
+                        - link "Kelola Pengguna" [ref=f22e126] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/users
+                        - link "Log Aktivitas Data" [ref=f22e140] [cursor=pointer]:
+                              - /url: https://mdm.putraharapan.my.id/activity-logs
+            - generic [ref=f22e146]:
+                  - link "REST API Docs" [ref=f22e147] [cursor=pointer]:
+                        - /url: /docs/api
+                  - generic [ref=f22e158]:
+                        - generic [ref=f22e159]:
+                              - generic [ref=f22e160]: Superadmin Yayasan
+                              - generic [ref=f22e161]: Global
+                        - paragraph [ref=f22e162]: Otoritas Seluruh Unit
+      - generic [ref=f22e163]:
+            - banner [ref=f22e164]:
+                  - heading "Manajemen Akses & API Token (Sanctum)" [level=2] [ref=f22e171]
+                  - generic [ref=f22e172]:
+                        - button "Toggle theme" [ref=f22e173]
+                        - button "Administrator Yayasan Admin" [ref=f22e175]:
+                              - generic [ref=f22e176]: Administrator Yayasan
+                              - generic [ref=f22e177]: Admin
+            - main [ref=f22e178]:
+                  - generic [ref=f22e179]:
+                        - generic [ref=f22e180]:
+                              - generic [ref=f22e182]:
+                                    - generic [ref=f22e183]: Akses REST API Terproteksi
+                                    - link "Buka Dokumentasi Interaktif (Swagger UI)" [ref=f22e189] [cursor=pointer]:
+                                          - /url: /docs/api
+                              - paragraph [ref=f22e195]:
+                                    - text: Semua endpoint
+                                    - code [ref=f22e196]: /api/v1/*
+                                    - text: wajib menyertakan header
+                                    - code [ref=f22e197]: 'Authorization: Bearer sk-yayasan-ph-...'
+                                    - text: . Terbitkan secret key untuk setiap rekan tim Anda di bawah ini dan bagikan secara aman.
+                        - generic [ref=f22e198]:
+                              - generic [ref=f22e199]:
+                                    - generic [ref=f22e200]:
+                                          - generic [ref=f22e201]: Daftar Token Aktif
+                                          - generic [ref=f22e202]: Token yang memiliki izin mengakses seluruh REST API data master yayasan
+                                    - button "Terbitkan Token Baru" [ref=f22e203] [cursor=pointer]
+                              - generic [ref=f22e204]:
+                                    - generic [ref=f22e205]:
+                                          - textbox "Cari nama token..." [ref=f22e210]
+                                          - combobox [ref=f22e212]:
+                                                - generic: 10 Baris
+                                    - table [ref=f22e215]:
+                                          - rowgroup [ref=f22e216]:
+                                                - row [ref=f22e217]:
+                                                      - columnheader "Nama / Keterangan Rekan" [ref=f22e218]
+                                                      - columnheader "Terakhir Digunakan" [ref=f22e219]
+                                                      - columnheader "Tanggal Dibuat" [ref=f22e220]
+                                                      - columnheader "Status" [ref=f22e221]
+                                                      - columnheader "Aksi" [ref=f22e222]
+                                          - rowgroup [ref=f22e223]:
+                                                - row [ref=f22e224]:
+                                                      - cell "SSO Putra Harapan" [ref=f22e225]
+                                                      - cell "Belum pernah" [ref=f22e231]
+                                                      - cell "09 Des 2026, 22:59 WIB" [ref=f22e232]
+                                                      - cell "Aktif" [ref=f22e233]
+                                                      - cell [ref=f22e235]:
+                                                            - button "Cabut Akses" [ref=f22e236]
+                                                - row [ref=f22e238]:
+                                                      - cell "SSO Putra Harapan" [ref=f22e239]
+                                                      - cell "Belum pernah" [ref=f22e245]
+                                                      - cell "09 Des 2026, 22:58 WIB" [ref=f22e246]
+                                                      - cell "Aktif" [ref=f22e247]
+                                                      - cell [ref=f22e249]:
+                                                            - button "Cabut Akses" [ref=f22e250]
+                                                - row [ref=f22e252]:
+                                                      - cell "SSO Putra Harapan" [ref=f22e253]
+                                                      - cell "Belum pernah" [ref=f22e259]
+                                                      - cell "09 Des 2026, 22:49 WIB" [ref=f22e260]
+                                                      - cell "Aktif" [ref=f22e261]
+                                                      - cell [ref=f22e263]:
+                                                            - button "Cabut Akses" [ref=f22e264]
+                                                - row [ref=f22e266]:
+                                                      - cell "SSO Putra Harapan" [ref=f22e267]
+                                                      - cell "Belum pernah" [ref=f22e273]
+                                                      - cell "09 Des 2026, 22:46 WIB" [ref=f22e274]
+                                                      - cell "Aktif" [ref=f22e275]
+                                                      - cell [ref=f22e277]:
+                                                            - button "Cabut Akses" [ref=f22e278]
+                                                - row [ref=f22e280]:
+                                                      - cell "external_client" [ref=f22e281]
+                                                      - cell "Belum pernah" [ref=f22e287]
+                                                      - cell "09 Des 2026, 22:30 WIB" [ref=f22e288]
+                                                      - cell "Aktif" [ref=f22e289]
+                                                      - cell [ref=f22e291]:
+                                                            - button "Cabut Akses" [ref=f22e292]
+                                                - row [ref=f22e294]:
+                                                      - cell "SSO Putra Harapan" [ref=f22e295]
+                                                      - cell "Belum pernah" [ref=f22e301]
+                                                      - cell "09 Des 2026, 22:29 WIB" [ref=f22e302]
+                                                      - cell "Aktif" [ref=f22e303]
+                                                      - cell [ref=f22e305]:
+                                                            - button "Cabut Akses" [ref=f22e306]
+                                                - row [ref=f22e308]:
+                                                      - cell "SSO Putra Harapan" [ref=f22e309]
+                                                      - cell "Belum pernah" [ref=f22e315]
+                                                      - cell "09 Des 2026, 22:29 WIB" [ref=f22e316]
+                                                      - cell "Aktif" [ref=f22e317]
+                                                      - cell [ref=f22e319]:
+                                                            - button "Cabut Akses" [ref=f22e320]
+                                                - row [ref=f22e322]:
+                                                      - cell "Athaya/sipus" [ref=f22e323]
+                                                      - cell "1 jam yang lalu" [ref=f22e329]
+                                                      - cell "09 Des 2026, 22:01 WIB" [ref=f22e330]
+                                                      - cell "Aktif" [ref=f22e331]
+                                                      - cell [ref=f22e333]:
+                                                            - button "Cabut Akses" [ref=f22e334]
+                                                - row [ref=f22e336]:
+                                                      - cell "SSO Putra Harapan" [ref=f22e337]
+                                                      - cell "Belum pernah" [ref=f22e343]
+                                                      - cell "09 Des 2026, 22:01 WIB" [ref=f22e344]
+                                                      - cell "Aktif" [ref=f22e345]
+                                                      - cell [ref=f22e347]:
+                                                            - button "Cabut Akses" [ref=f22e348]
+                                                - row [ref=f22e350]:
+                                                      - cell "SSO Putra Harapan" [ref=f22e351]
+                                                      - cell "Belum pernah" [ref=f22e357]
+                                                      - cell "09 Des 2026, 21:36 WIB" [ref=f22e358]
+                                                      - cell "Aktif" [ref=f22e359]
+                                                      - cell [ref=f22e361]:
+                                                            - button "Cabut Akses" [ref=f22e362]
+                                    - generic [ref=f22e364]:
+                                          - generic [ref=f22e365]: Menampilkan 1 - 10 dari 32 data
+                                          - generic [ref=f22e367]:
+                                                - button "Sebelumnya" [disabled]
+                                                - link [ref=f22e368] [cursor=pointer]:
+                                                      - /url: https://mdm.putraharapan.my.id/api-tokens?page=1
+                                                      - button "1" [ref=f22e369]
+                                                - link [ref=f22e370] [cursor=pointer]:
+                                                      - /url: https://mdm.putraharapan.my.id/api-tokens?page=2
+                                                      - button "2" [ref=f22e371]
+                                                - link [ref=f22e372] [cursor=pointer]:
+                                                      - /url: https://mdm.putraharapan.my.id/api-tokens?page=3
+                                                      - button "3" [ref=f22e373]
+                                                - link [ref=f22e374] [cursor=pointer]:
+                                                      - /url: https://mdm.putraharapan.my.id/api-tokens?page=4
+                                                      - button "4" [ref=f22e375]
+                                                - link [ref=f22e376] [cursor=pointer]:
+                                                      - /url: https://mdm.putraharapan.my.id/api-tokens?page=2
+                                                      - button "Selanjutnya" [ref=f22e377]
+      - region "Notifications alt+T"

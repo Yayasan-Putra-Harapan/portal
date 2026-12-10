@@ -1,0 +1,102 @@
+name: portal
+
+services:
+    mysql:
+        image: mysql:8.4
+        restart: unless-stopped
+        environment:
+            MYSQL_DATABASE: ${DB_DATABASE:-portal}
+            MYSQL_USER: ${DB_USERNAME:-portal}
+            MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
+            MYSQL_ROOT_PASSWORD: root
+        ports:
+            - '3306:3306'
+        volumes:
+            - mysql_data:/var/lib/mysql
+        healthcheck:
+            test:
+                [
+                    'CMD',
+                    'mysqladmin',
+                    'ping',
+                    '-h',
+                    'localhost',
+                    '-uroot',
+                    '-proot',
+                ]
+            interval: 5s
+            timeout: 5s
+            retries: 12
+            start_period: 30s
+
+    qdrant:
+        image: qdrant/qdrant:latest
+        restart: unless-stopped
+        ports:
+            - '6333:6333'
+            - '6334:6334'
+        volumes:
+            - qdrant_data:/qdrant/storage
+
+    app:
+        build: ./docker/php
+        restart: unless-stopped
+        working_dir: /var/www/html
+        extra_hosts:
+            - 'sso.localhost:host-gateway'
+        volumes:
+            - .:/var/www/html
+            - ./vendor:/vendor-seed
+            - ./storage:/storage-seed
+            - app_vendor:/var/www/html/vendor
+            - app_storage:/var/www/html/storage
+        ports:
+            - '8001:8000'
+        depends_on:
+            mysql:
+                condition: service_healthy
+            qdrant:
+                condition: service_started
+        command: >
+            sh -c "if [ ! -f /var/www/html/vendor/autoload.php ]; then cp -a /vendor-seed/. /var/www/html/vendor/; fi;
+                   if [ ! -d /var/www/html/storage/framework ]; then cp -a /storage-seed/. /var/www/html/storage/; fi;
+                   php artisan migrate --force &&
+                   php artisan serve --host=0.0.0.0 --port=8000"
+
+    queue:
+        build: ./docker/php
+        restart: unless-stopped
+        working_dir: /var/www/html
+        volumes:
+            - .:/var/www/html
+            - ./vendor:/vendor-seed
+            - ./storage:/storage-seed
+            - app_vendor:/var/www/html/vendor
+            - app_storage:/var/www/html/storage
+        depends_on:
+            - app
+        command: >
+            sh -c "if [ ! -f /var/www/html/vendor/autoload.php ]; then cp -a /vendor-seed/. /var/www/html/vendor/; fi;
+                   if [ ! -d /var/www/html/storage/framework ]; then cp -a /storage-seed/. /var/www/html/storage/; fi;
+                   php artisan queue:work --sleep=1 --tries=3"
+
+    node:
+        image: node:22
+        restart: unless-stopped
+        working_dir: /var/www/html
+        environment:
+            LARAVEL_SAIL: '1'
+            CHOKIDAR_USEPOLLING: 'true'
+        volumes:
+            - .:/var/www/html
+            - node_modules:/var/www/html/node_modules
+        ports:
+            - '5173:5173'
+        command: sh -c "npm install && npm run dev"
+
+volumes:
+    mysql_data:
+    qdrant_data:
+    node_modules:
+    app_vendor:
+    app_storage:

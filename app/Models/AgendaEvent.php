@@ -1,0 +1,89 @@
+<?php
+
+namespace App\Models;
+
+use App\ContentType;
+use App\IndexingStatus;
+use App\Models\Concerns\HasIndexableContent;
+use App\Models\Concerns\IndexableContent;
+use Database\Factories\AgendaEventFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
+
+/**
+ * @property int $id
+ * @property string $title
+ * @property string $slug
+ * @property string|null $excerpt
+ * @property string|null $unit
+ * @property string $body
+ * @property Carbon $event_starts_at
+ * @property Carbon|null $event_ends_at
+ * @property string|null $event_location
+ * @property bool $is_published
+ * @property Carbon|null $published_at
+ * @property IndexingStatus $indexing_status
+ * @property Carbon|null $last_indexed_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ */
+#[Fillable([
+    'title',
+    'slug',
+    'excerpt',
+    'unit',
+    'body',
+    'event_starts_at',
+    'event_ends_at',
+    'event_location',
+    'is_published',
+    'published_at',
+    'indexing_status',
+    'last_indexed_at',
+])]
+class AgendaEvent extends Model implements IndexableContent
+{
+    /** @use HasFactory<AgendaEventFactory> */
+    use HasFactory;
+
+    use HasIndexableContent;
+
+    protected $table = 'agenda_events';
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'indexing_status' => IndexingStatus::class,
+            'is_published' => 'boolean',
+            'event_starts_at' => 'datetime',
+            'event_ends_at' => 'datetime',
+            'published_at' => 'datetime',
+            'last_indexed_at' => 'datetime',
+        ];
+    }
+
+    public function ragCategory(): string
+    {
+        return ContentType::Agenda->value;
+    }
+
+    public function ragTitle(): string
+    {
+        return $this->title;
+    }
+
+    public function ragBody(): string
+    {
+        return $this->body;
+    }
+
+    public function contentLabel(): string
+    {
+        return ContentType::Agenda->label();
+    }
+}

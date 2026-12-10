@@ -1,0 +1,92 @@
+- generic [ref=f9e2]:
+      - generic [ref=f9e3]:
+            - generic [ref=f9e7]:
+                  - list [ref=f9e9]:
+                        - listitem [ref=f9e10]:
+                              - link "Putra Harapan" [ref=f9e11] [cursor=pointer]:
+                                    - /url: /admin/news
+                  - generic [ref=f9e18]:
+                        - generic [ref=f9e19]: Platform
+                        - list [ref=f9e20]:
+                              - listitem [ref=f9e21]:
+                                    - link "Berita" [ref=f9e22] [cursor=pointer]:
+                                          - /url: /admin/news
+                              - listitem [ref=f9e27]:
+                                    - link "Pengumuman" [ref=f9e28] [cursor=pointer]:
+                                          - /url: /admin/announcements
+                              - listitem [ref=f9e33]:
+                                    - link "Agenda" [ref=f9e34] [cursor=pointer]:
+                                          - /url: /admin/agenda
+                              - listitem [ref=f9e38]:
+                                    - link "Program" [ref=f9e39] [cursor=pointer]:
+                                          - /url: /admin/programs
+                              - listitem [ref=f9e44]:
+                                    - link "Profil" [ref=f9e45] [cursor=pointer]:
+                                          - /url: /admin/profile
+                              - listitem [ref=f9e49]:
+                                    - link "Galeri" [ref=f9e50] [cursor=pointer]:
+                                          - /url: /admin/gallery
+                  - generic [ref=f9e57]:
+                        - list [ref=f9e60]:
+                              - listitem [ref=f9e61]:
+                                    - link "Lihat portal publik" [ref=f9e62] [cursor=pointer]:
+                                          - /url: /
+                        - list [ref=f9e68]:
+                              - listitem [ref=f9e69]:
+                                    - button "TU Test User" [ref=f9e70]:
+                                          - generic [ref=f9e71]: TU
+                                          - generic [ref=f9e73]: Test User
+            - main [ref=f9e78]:
+                  - button "Toggle sidebar" [ref=f9e81]
+                  - generic [ref=f9e83]:
+                        - generic [ref=f9e84]:
+                              - generic [ref=f9e85]:
+                                    - heading "Kelola Berita" [level=1] [ref=f9e86]
+                                    - paragraph [ref=f9e87]: 3 entri.
+                              - link "Tambah Berita" [ref=f9e88] [cursor=pointer]:
+                                    - /url: /admin/news/create
+                        - generic [ref=f9e89]:
+                              - textbox "Cari judul atau slug…" [ref=f9e91]
+                              - combobox [ref=f9e92]:
+                                    - option "Semua status" [selected]
+                                    - option "Terbit"
+                                    - option "Draf"
+                        - list [ref=f9e94]:
+                              - listitem [ref=f9e95]:
+                                    - generic [ref=f9e104]:
+                                          - link "Haflah Akhirussanah dan Khotmil Qur’an 2026" [ref=f9e105] [cursor=pointer]:
+                                                - /url: /admin/news/1/edit
+                                          - paragraph [ref=f9e106]: /haflah-akhirussanah-2026 · SD Putra Harapan
+                                    - generic [ref=f9e107]:
+                                          - generic [ref=f9e108]: Menunggu indeks
+                                          - generic [ref=f9e109]: 10 Des 2026
+                                    - generic [ref=f9e110]:
+                                          - link "Edit" [ref=f9e111] [cursor=pointer]:
+                                                - /url: /admin/news/1/edit
+                                          - button "Hapus" [ref=f9e112]
+                              - listitem [ref=f9e114]:
+                                    - generic [ref=f9e123]:
+                                          - 'link "Outdoor Learning Experience: Belajar Sains di FMIPA UNSOED" [ref=f9e124] [cursor=pointer]':
+                                                - /url: /admin/news/2/edit
+                                          - paragraph [ref=f9e125]: /outdoor-learning-fmipa-unsoed · SMP Boarding School
+                                    - generic [ref=f9e126]:
+                                          - generic [ref=f9e127]: Menunggu indeks
+                                          - generic [ref=f9e128]: 10 Des 2026
+                                    - generic [ref=f9e129]:
+                                          - link "Edit" [ref=f9e130] [cursor=pointer]:
+                                                - /url: /admin/news/2/edit
+                                          - button "Hapus" [ref=f9e131]
+                              - listitem [ref=f9e133]:
+                                    - generic [ref=f9e142]:
+                                          - 'link "Semangat Juara: Siswa SD Putra Harapan Raih Prestasi" [ref=f9e143] [cursor=pointer]':
+                                                - /url: /admin/news/3/edit
+                                          - paragraph [ref=f9e144]: /prestasi-siswa-sd · SD Putra Harapan
+                                    - generic [ref=f9e145]:
+                                          - generic [ref=f9e146]: Menunggu indeks
+                                          - generic [ref=f9e147]: 10 Des 2026
+                                    - generic [ref=f9e148]:
+                                          - link "Edit" [ref=f9e149] [cursor=pointer]:
+                                                - /url: /admin/news/3/edit
+                                          - button "Hapus" [ref=f9e150]
+                        - generic [ref=f9e152]: 1–3 dari 3
+      - region "Notifications alt+T"
