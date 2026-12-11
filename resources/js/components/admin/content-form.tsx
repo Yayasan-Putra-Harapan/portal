@@ -189,7 +189,7 @@ export function ContentForm({
             </div>
 
             <aside className="space-y-6">
-                <div className="space-y-4 rounded-xl border border-line bg-paper p-5">
+                <div className="space-y-4 rounded-xl border border-hairline bg-surface p-5">
                     {extras.map((field) => (
                         <FieldInput
                             key={field.name}
@@ -220,8 +220,8 @@ export function ContentForm({
                 </div>
 
                 {hasCover && (
-                    <div className="space-y-3 rounded-xl border border-line bg-paper p-5">
-                        <p className="text-sm font-medium text-ink">
+                    <div className="space-y-3 rounded-xl border border-hairline bg-surface p-5">
+                        <p className="text-sm font-medium text-heading">
                             Gambar sampul
                         </p>
                         <ThumbnailUploader
@@ -248,8 +248,8 @@ export function ContentForm({
                     </div>
                 )}
 
-                <div className="space-y-3 rounded-xl border border-line bg-paper p-5">
-                    <p className="text-sm font-medium text-ink">Status</p>
+                <div className="space-y-3 rounded-xl border border-hairline bg-surface p-5">
+                    <p className="text-sm font-medium text-heading">Status</p>
                     <label className="flex items-start gap-3 text-sm">
                         <input
                             type="checkbox"

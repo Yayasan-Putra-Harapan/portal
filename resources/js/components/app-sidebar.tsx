@@ -1,16 +1,18 @@
 import { Link } from '@inertiajs/react';
 import {
+    ArrowUpRight,
     CalendarDays,
-    ExternalLink,
     GraduationCap,
     Images,
     Info,
+    LayoutDashboard,
     Megaphone,
     Newspaper,
+    Sparkles,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
-import { NavMain } from '@/components/nav-main';
+import { NavMain, type NavGroup } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
     Sidebar,
@@ -23,42 +25,40 @@ import {
 } from '@/components/ui/sidebar';
 import { index as agendaIndex } from '@/routes/admin/agenda';
 import { index as announcementsIndex } from '@/routes/admin/announcements';
+import { dashboard } from '@/routes/admin';
 import { index as galleryIndex } from '@/routes/admin/gallery';
 import { index as newsIndex } from '@/routes/admin/news';
 import { index as profileIndex } from '@/routes/admin/profile';
 import { index as programsIndex } from '@/routes/admin/programs';
+import { index as ragIndex } from '@/routes/admin/rag';
 import type { NavItem } from '@/types';
 
-const mainNavItems: NavItem[] = [
+const groups: NavGroup[] = [
     {
-        title: 'Berita',
-        href: newsIndex(),
-        icon: Newspaper,
+        label: 'Ringkasan',
+        items: [{ title: 'Dasbor', href: dashboard(), icon: LayoutDashboard }],
     },
     {
-        title: 'Pengumuman',
-        href: announcementsIndex(),
-        icon: Megaphone,
+        label: 'Konten',
+        items: [
+            { title: 'Berita', href: newsIndex(), icon: Newspaper },
+            {
+                title: 'Pengumuman',
+                href: announcementsIndex(),
+                icon: Megaphone,
+            },
+            { title: 'Agenda', href: agendaIndex(), icon: CalendarDays },
+            { title: 'Program', href: programsIndex(), icon: GraduationCap },
+            { title: 'Profil', href: profileIndex(), icon: Info },
+        ],
     },
     {
-        title: 'Agenda',
-        href: agendaIndex(),
-        icon: CalendarDays,
+        label: 'Media',
+        items: [{ title: 'Galeri', href: galleryIndex(), icon: Images }],
     },
     {
-        title: 'Program',
-        href: programsIndex(),
-        icon: GraduationCap,
-    },
-    {
-        title: 'Profil',
-        href: profileIndex(),
-        icon: Info,
-    },
-    {
-        title: 'Galeri',
-        href: galleryIndex(),
-        icon: Images,
+        label: 'Kecerdasan Buatan',
+        items: [{ title: 'RAG & Indeks', href: ragIndex(), icon: Sparkles }],
     },
 ];
 
@@ -66,7 +66,7 @@ const footerNavItems: NavItem[] = [
     {
         title: 'Lihat portal publik',
         href: '/',
-        icon: ExternalLink,
+        icon: ArrowUpRight,
     },
 ];
 
@@ -77,7 +77,7 @@ export function AppSidebar() {
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
-                            <Link href={newsIndex()} prefetch>
+                            <Link href={dashboard()} prefetch>
                                 <AppLogo />
                             </Link>
                         </SidebarMenuButton>
@@ -86,7 +86,7 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={mainNavItems} />
+                <NavMain groups={groups} />
             </SidebarContent>
 
             <SidebarFooter>

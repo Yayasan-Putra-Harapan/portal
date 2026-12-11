@@ -19,6 +19,7 @@ class ChatController extends Controller
         return response()->json([
             'answer' => $result['answer'],
             'sources' => $result['sources'],
+            'refused' => $result['refused'],
         ]);
     }
 }

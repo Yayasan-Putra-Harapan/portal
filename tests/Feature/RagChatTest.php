@@ -26,6 +26,22 @@ class RagChatTest extends TestCase
                         'chunk_text' => 'Visi yayasan adalah mencetak generasi yang berakhlak mulia.',
                     ],
                 ],
+                [
+                    'id' => '0b8f0a4e-2222-4222-8333-944455556666',
+                    'score' => 0.61,
+                    'payload' => [
+                        'deterministic_key' => 'profil_1_chunk_1',
+                        'chunk_text' => 'Misi yayasan mencakup penyediaan fasilitas belajar.',
+                    ],
+                ],
+                [
+                    'id' => '0b8f0a4e-3333-4222-8333-944455556666',
+                    'score' => 0.48,
+                    'payload' => [
+                        'deterministic_key' => 'profil_1_chunk_2',
+                        'chunk_text' => 'Pengembangan karakter melalui ekstrakurikuler.',
+                    ],
+                ],
             ]], 200),
         ]);
         Embeddings::fake();
@@ -35,14 +51,14 @@ class RagChatTest extends TestCase
             ->assertOk()
             ->assertJson([
                 'answer' => 'Visi yayasan adalah mencetak generasi yang berakhlak mulia.',
-                'sources' => ['profil_1_chunk_0'],
+                'sources' => ['profil_1_chunk_0', 'profil_1_chunk_1', 'profil_1_chunk_2'],
             ]);
 
         $telemetry = RagTelemetryLog::query()->sole();
 
         $this->assertSame('chat_query', $telemetry->operation_type);
         $this->assertSame(3, $telemetry->top_k_config);
-        $this->assertSame(['profil_1_chunk_0'], $telemetry->retrieved_keys);
+        $this->assertSame(['profil_1_chunk_0', 'profil_1_chunk_1', 'profil_1_chunk_2'], $telemetry->retrieved_keys);
         $this->assertNotNull($telemetry->embedding_ms);
         $this->assertNotNull($telemetry->llm_generation_ms);
     }

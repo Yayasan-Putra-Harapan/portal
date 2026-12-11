@@ -1,14 +1,14 @@
 {
-    "description": "Dataset 30 pertanyaan uji chatbot RAG (24 in-scope + 6 out-of-scope) beserta ground truth. Diperuntukkan eksperimen Hit Rate@K (via expected_content), latensi, dan evaluasi RAGAS (faithfulness & answer relevancy). Konten acuan: hasil ContentSeeder.",
-    "generated_at": "2026-11-15",
-    "note": "expected_content = slug dari tabel contents. Jika data basis pengetahuan diganti dengan data yayasan asli, perbarui dataset ini dan ContentSeeder agar tetap sinkron.",
+    "description": "Dataset 30 pertanyaan uji chatbot RAG (24 in-scope + 6 out-of-scope) beserta ground truth untuk Hit Rate@K, latensi, dan evaluasi RAGAS (faithfulness & answer relevancy). Konten acuan: database/seeders/PortalContentSeeder.php.",
+    "generated_at": "2026-12-11",
+    "note": "expected_content = slug model di tabel konten. Semua slug WAJIB ada di PortalContentSeeder dan setiap ground_truth WAJIB muncul pada body konten tersebut; divalidasi oleh `php artisan rag:validate-dataset`.",
     "questions": [
         {
             "id": "Q01",
             "type": "in-scope",
             "category": "profil",
-            "question": "Apa visi dari yayasan ini?",
-            "expected_content": "profil-yayasan",
+            "question": "Apa visi dari Yayasan Pendidikan Islam Putra Harapan Purwokerto?",
+            "expected_content": "profil-visi-misi",
             "ground_truth": "Visi yayasan adalah mencetak generasi yang berakhlak mulia dan berprestasi."
         },
         {
@@ -16,27 +16,19 @@
             "type": "in-scope",
             "category": "profil",
             "question": "Sebutkan misi yayasan pendidikan ini.",
-            "expected_content": "profil-yayasan",
-            "ground_truth": "Misi yayasan mencakup penyediaan fasilitas belajar yang layak, pemberian beasiswa bagi siswa berprestasi dari keluarga kurang mampu, serta pengembangan karakter melalui kegiatan ekstrakurikuler."
+            "expected_content": "profil-visi-misi",
+            "ground_truth": "Misi mencakup penyediaan fasilitas belajar yang layak, beasiswa, serta pengembangan karakter melalui ekstrakurikuler."
         },
         {
             "id": "Q03",
             "type": "in-scope",
             "category": "profil",
-            "question": "Kapan jam pelayanan administrasi yayasan dibuka?",
-            "expected_content": "profil-yayasan",
-            "ground_truth": "Pelayanan administrasi yayasan dibuka setiap hari kerja pukul 08.00 sampai 15.00 WIB di kantor pusat."
+            "question": "Sejak kapan yayasan ini berdiri dan untuk tujuan apa didirikan?",
+            "expected_content": "profil-sejarah",
+            "ground_truth": "Yayasan Pendidikan Islam Putra Harapan Purwokerto didirikan untuk menyelenggarakan pendidikan formal dan non-formal yang terjangkau bagi masyarakat."
         },
         {
             "id": "Q04",
-            "type": "in-scope",
-            "category": "profil",
-            "question": "Jenis pendidikan apa saja yang diselenggarakan yayasan?",
-            "expected_content": "profil-yayasan",
-            "ground_truth": "Yayasan menyelenggarakan pendidikan formal dan non-formal yang terjangkau bagi masyarakat."
-        },
-        {
-            "id": "Q05",
             "type": "in-scope",
             "category": "program",
             "question": "Program PAUD melayani anak usia berapa tahun?",
@@ -44,55 +36,31 @@
             "ground_truth": "Program PAUD melayani anak usia 4 sampai 6 tahun."
         },
         {
-            "id": "Q06",
+            "id": "Q05",
             "type": "in-scope",
             "category": "program",
             "question": "Kapan kegiatan belajar program PAUD berlangsung?",
             "expected_content": "program-paud",
-            "ground_truth": "Kegiatan PAUD berlangsung setiap hari Senin sampai Jumat pukul 07.30 sampai 10.30 WIB."
+            "ground_truth": "Kegiatan berlangsung Senin sampai Jumat pukul 07.30 sampai 10.30 WIB."
+        },
+        {
+            "id": "Q06",
+            "type": "in-scope",
+            "category": "program",
+            "question": "Berapa rata-rata nilai rapor minimal untuk mendapatkan beasiswa prestasi?",
+            "expected_content": "program-beasiswa-prestasi",
+            "ground_truth": "Beasiswa diberikan kepada siswa dengan rata-rata nilai rapor minimal 85 dan penghasilan orang tua di bawah UMR."
         },
         {
             "id": "Q07",
             "type": "in-scope",
             "category": "program",
-            "question": "Berapa iuran bulanan program PAUD dan apa saja yang tercakup di dalamnya?",
-            "expected_content": "program-paud",
-            "ground_truth": "Iuran bulanan PAUD sebesar Rp150.000 yang mencakup buku aktivitas dan makanan ringan."
-        },
-        {
-            "id": "Q08",
-            "type": "in-scope",
-            "category": "program",
-            "question": "Dokumen apa saja yang diperlukan untuk mendaftar program PAUD?",
-            "expected_content": "program-paud",
-            "ground_truth": "Pendaftaran PAUD dilakukan di sekretariat dengan membawa akta kelahiran, kartu keluarga, dan pas foto 2x3 sebanyak dua lembar."
-        },
-        {
-            "id": "Q09",
-            "type": "in-scope",
-            "category": "program",
-            "question": "Di mana pendaftaran program PAUD dilakukan?",
-            "expected_content": "program-paud",
-            "ground_truth": "Pendaftaran program PAUD dilakukan langsung ke sekretariat yayasan."
-        },
-        {
-            "id": "Q10",
-            "type": "in-scope",
-            "category": "program",
-            "question": "Berapa rata-rata nilai rapor minimal untuk mendapatkan beasiswa prestasi?",
-            "expected_content": "program-beasiswa-prestasi",
-            "ground_truth": "Rata-rata nilai rapor minimal untuk menerima beasiswa prestasi adalah 85."
-        },
-        {
-            "id": "Q11",
-            "type": "in-scope",
-            "category": "program",
-            "question": "Siapa saja yang dapat mendaftar program beasiswa prestasi?",
+            "question": "Siapa saja yang berhak menerima beasiswa prestasi?",
             "expected_content": "program-beasiswa-prestasi",
             "ground_truth": "Beasiswa diberikan kepada siswa dengan rata-rata nilai rapor minimal 85 dan penghasilan orang tua di bawah UMR."
         },
         {
-            "id": "Q12",
+            "id": "Q08",
             "type": "in-scope",
             "category": "program",
             "question": "Apa saja yang ditanggung oleh beasiswa prestasi?",
@@ -100,100 +68,132 @@
             "ground_truth": "Beasiswa menanggung biaya SPP selama satu tahun ajaran."
         },
         {
-            "id": "Q13",
+            "id": "Q09",
             "type": "in-scope",
             "category": "program",
-            "question": "Sampai kapan batas pengisian formulir beasiswa prestasi?",
-            "expected_content": "program-beasiswa-prestasi",
-            "ground_truth": "Calon penerima mengisi formulir di sekretariat paling lambat akhir bulan Juli."
+            "question": "Apa itu Program Tahfidz Qur'an dan bagaimana pendampingannya?",
+            "expected_content": "program-tahfidz",
+            "ground_truth": "Pembinaan hafalan Qur’an berjenjang dengan pendampingan musyrif asrama dan setoran rutin harian."
+        },
+        {
+            "id": "Q10",
+            "type": "in-scope",
+            "category": "berita",
+            "question": "Apa yang dilakukan PAUD Putra Harapan pada pekan kegiatan bermain dan belajar?",
+            "expected_content": "bermain-belajar-paud",
+            "ground_truth": "PAUD Putra Harapan menggelar pekan kegiatan bermain sambil belajar. Anak-anak mengeksplorasi aktivitas sensori, bercerita, dan bernyanyi bersama guru."
+        },
+        {
+            "id": "Q11",
+            "type": "in-scope",
+            "category": "berita",
+            "question": "Prestasi apa yang diraih siswa SD Putra Harapan pada lomba antar sekolah?",
+            "expected_content": "prestasi-siswa-sd",
+            "ground_truth": "Siswa SD Terpadu Putra Harapan mengikuti sejumlah lomba antar sekolah di Purwokerto dan membawa pulang piala."
+        },
+        {
+            "id": "Q12",
+            "type": "in-scope",
+            "category": "berita",
+            "question": "Kegiatan outdoor learning ke mana siswa SMP Boarding School pergi?",
+            "expected_content": "outdoor-learning-fmipa-unsoed",
+            "ground_truth": "Siswa SMP Boarding School Putra Harapan mengikuti Outdoor Learning Experience ke Fakultas Matematika dan Ilmu Pengetahuan Alam UNSOED."
+        },
+        {
+            "id": "Q13",
+            "type": "in-scope",
+            "category": "berita",
+            "question": "Di aula mana dan bersama siapa Haflah Akhirussanah SD Terpadu Putra Harapan digelar?",
+            "expected_content": "haflah-akhirussanah-2026",
+            "ground_truth": "Haflah Akhirussanah SD Terpadu Putra Harapan digelar di aula sekolah bersama orang tua dan wali siswa."
         },
         {
             "id": "Q14",
             "type": "in-scope",
-            "category": "program",
-            "question": "Kapan pengumuman hasil seleksi beasiswa disampaikan?",
-            "expected_content": "program-beasiswa-prestasi",
-            "ground_truth": "Pengumuman hasil seleksi disampaikan pada minggu kedua bulan Agustus melalui papan pengumuman dan WhatsApp resmi yayasan."
+            "category": "berita",
+            "question": "Bagaimana SMA Boarding School menutup semester ganjil?",
+            "expected_content": "sma-khidmat-akhir-semester",
+            "ground_truth": "SMA Boarding School Putra Harapan menutup semester ganjil dengan rangkaian kegiatan penguatan karakter dan evaluasi belajar."
         },
         {
             "id": "Q15",
             "type": "in-scope",
-            "category": "berita",
-            "question": "Kegiatan apa yang dilakukan yayasan pada bulan Ramadan?",
-            "expected_content": "berita-bakti-sosial-ramadan",
-            "ground_truth": "Yayasan mengadakan bakti sosial berbagi sembako kepada 200 keluarga di sekitar lingkungan sekolah setiap bulan Ramadan."
+            "category": "pengumuman",
+            "question": "Jenjang apa saja yang dibuka pada Penerimaan Murid Baru 2027/2028?",
+            "expected_content": "penerimaan-murid-baru-2027-2028",
+            "ground_truth": "Penerimaan Murid Baru (PMB) tahun ajaran 2027/2028 dibuka untuk empat jenjang: PAUD, SD, SMP, dan SMA Boarding School Putra Harapan."
         },
         {
             "id": "Q16",
             "type": "in-scope",
-            "category": "berita",
-            "question": "Berapa keluarga yang menerima bantuan sembako pada bakti sosial?",
-            "expected_content": "berita-bakti-sosial-ramadan",
-            "ground_truth": "Bakti sosial membagikan sembako kepada 200 keluarga di sekitar lingkungan sekolah."
+            "category": "pengumuman",
+            "question": "Kapan jadwal Penilaian Akhir Semester Ganjil 2026/2027 dilaksanakan?",
+            "expected_content": "jadwal-pas-ganjil-2026-2027",
+            "ground_truth": "Penilaian Akhir Semester (PAS) Ganjil tahun ajaran 2026/2027 dilaksanakan pada 1–12 Desember 2026."
         },
         {
             "id": "Q17",
             "type": "in-scope",
-            "category": "berita",
-            "question": "Siapa saja yang terlibat dalam kegiatan bakti sosial?",
-            "expected_content": "berita-bakti-sosial-ramadan",
-            "ground_truth": "Kegiatan bakti sosial melibatkan siswa, orang tua, dan relawan."
+            "category": "pengumuman",
+            "question": "Kapan libur semester ganjil berlangsung?",
+            "expected_content": "libur-semester-ganjil",
+            "ground_truth": "Libur semester ganjil berlangsung 21 Desember 2026 sampai 2 Januari 2027."
         },
         {
             "id": "Q18",
             "type": "in-scope",
-            "category": "berita",
-            "question": "Fasilitas apa saja yang dimiliki ruang kelas baru?",
-            "expected_content": "berita-pembangunan-ruang-kelas",
-            "ground_truth": "Ruang kelas baru dilengkapi dengan AC, proyektor, dan perpustakaan mini."
+            "category": "pengumuman",
+            "question": "Kapan kegiatan belajar semester genap dimulai?",
+            "expected_content": "libur-semester-ganjil",
+            "ground_truth": "Kegiatan belajar semester genap dimulai 4 Januari 2027."
         },
         {
             "id": "Q19",
             "type": "in-scope",
-            "category": "berita",
-            "question": "Berapa ruang kelas baru yang sedang dibangun yayasan?",
-            "expected_content": "berita-pembangunan-ruang-kelas",
-            "ground_truth": "Pembangunan dua ruang kelas baru telah dimulai dan ditargetkan selesai pada awal tahun ajaran baru."
+            "category": "agenda",
+            "question": "Apa saja agenda kegiatan Open House PAUD dan SD?",
+            "expected_content": "agenda-1-open-house-paud-dan-sd",
+            "ground_truth": "Kunjungan kelas, perkenalan guru, dan tanya jawab bersama orang tua."
         },
         {
             "id": "Q20",
             "type": "in-scope",
-            "category": "berita",
-            "question": "Dari mana dana pembangunan ruang kelas baru berasal?",
-            "expected_content": "berita-pembangunan-ruang-kelas",
-            "ground_truth": "Proyek pembangunan ruang kelas didanai dari donasi orang tua dan dana sosial yayasan."
+            "category": "agenda",
+            "question": "Di mana Open House PAUD dan SD dilaksanakan?",
+            "expected_content": "agenda-1-open-house-paud-dan-sd",
+            "ground_truth": "Lokasi: Kompleks Yayasan Putra Harapan"
         },
         {
             "id": "Q21",
             "type": "in-scope",
-            "category": "pengumuman",
-            "question": "Kapan libur semester ganjil dimulai?",
-            "expected_content": "pengumuman-libur-semester-ganjil",
-            "ground_truth": "Libur semester ganjil dimulai tanggal 23 Desember."
+            "category": "agenda",
+            "question": "Apa itu Trial Class SMP Boarding School?",
+            "expected_content": "agenda-2-trial-class-smp-boarding-school",
+            "ground_truth": "Siswa kelas VI mencoba satu sesi belajar dan melihat kehidupan asrama."
         },
         {
             "id": "Q22",
             "type": "in-scope",
-            "category": "pengumuman",
-            "question": "Sampai tanggal berapa libur semester ganjil berlangsung?",
-            "expected_content": "pengumuman-libur-semester-ganjil",
-            "ground_truth": "Libur semester ganjil berlangsung dari tanggal 23 Desember sampai dengan 5 Januari."
+            "category": "agenda",
+            "question": "Apa tujuan kegiatan Mabit dan Muhasabah Akhir Semester?",
+            "expected_content": "agenda-3-mabit-dan-muhasabah-akhir-semester",
+            "ground_truth": "Malam bina iman dan taqwa untuk menutup semester ganjil."
         },
         {
             "id": "Q23",
             "type": "in-scope",
-            "category": "pengumuman",
-            "question": "Kapan kegiatan belajar mengajar dilanjutkan kembali setelah libur?",
-            "expected_content": "pengumuman-libur-semester-ganjil",
-            "ground_truth": "Kegiatan belajar mengajar dilanjutkan kembali pada tanggal 6 Januari."
+            "category": "agenda",
+            "question": "Di mana kegiatan Mabit dan Muhasabah Akhir Semester berlangsung?",
+            "expected_content": "agenda-3-mabit-dan-muhasabah-akhir-semester",
+            "ground_truth": "Lokasi: Asrama Putra Harapan"
         },
         {
             "id": "Q24",
             "type": "in-scope",
-            "category": "pengumuman",
-            "question": "Apakah kantor yayasan tetap melayani administrasi selama libur semester?",
-            "expected_content": "pengumuman-libur-semester-ganjil",
-            "ground_truth": "Selama libur, kantor yayasan tetap melayani administrasi pada hari kerja."
+            "category": "gabungan",
+            "question": "Apakah beasiswa prestasi menanggung biaya SPP, dan untuk jenjang apa Penerimaan Murid Baru 2027/2028 dibuka?",
+            "expected_content": "program-beasiswa-prestasi",
+            "ground_truth": "Beasiswa menanggung biaya SPP selama satu tahun ajaran."
         },
         {
             "id": "Q25",

@@ -6,6 +6,7 @@ use App\ContentType;
 use App\IndexingStatus;
 use App\Models\Concerns\HasIndexableContent;
 use App\Models\Concerns\IndexableContent;
+use Carbon\CarbonInterface;
 use Database\Factories\AgendaEventFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -79,7 +80,17 @@ class AgendaEvent extends Model implements IndexableContent
 
     public function ragBody(): string
     {
-        return $this->body;
+        $format = fn (CarbonInterface $date): string => $date->locale('id')->translatedFormat('l, d F Y, H.i');
+
+        $schedule = 'Jadwal: '.$format($this->event_starts_at).' WIB';
+
+        if ($this->event_ends_at !== null) {
+            $schedule .= ' sampai '.$format($this->event_ends_at).' WIB';
+        }
+
+        $location = $this->event_location !== null ? "Lokasi: {$this->event_location}" : null;
+
+        return implode("\n", array_filter([$this->body, $schedule, $location]));
     }
 
     public function contentLabel(): string

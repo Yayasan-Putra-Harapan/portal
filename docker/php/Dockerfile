@@ -8,7 +8,11 @@ RUN apt-get update \
         libicu-dev \
         libonig-dev \
         libzip-dev \
-    && docker-php-ext-install pdo_mysql mbstring intl zip pcntl \
+        libpng-dev \
+        libjpeg62-turbo-dev \
+        libfreetype6-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install pdo_mysql mbstring intl zip pcntl gd \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 

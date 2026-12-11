@@ -52,10 +52,13 @@ type RouteKit = {
 };
 
 const indexingStyles: Record<string, string> = {
-    pending: 'border-amber-300 bg-amber-50 text-amber-700',
-    processing: 'border-sky-300 bg-sky-50 text-sky-700',
-    indexed: 'border-emerald-300 bg-emerald-50 text-emerald-700',
-    failed: 'border-red-300 bg-red-50 text-red-700',
+    pending:
+        'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400',
+    processing:
+        'border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-400',
+    indexed:
+        'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
+    failed: 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400',
 };
 
 const indexingLabels: Record<string, string> = {
@@ -135,11 +138,13 @@ export function ContentIndexPage({
             <div className="mx-auto w-full max-w-6xl space-y-6 p-4 md:p-6">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div className="space-y-1">
-                        <h1 className="font-display text-2xl tracking-tight text-ink">
+                        <h1 className="font-display text-3xl tracking-tight text-heading">
                             Kelola {label}
                         </h1>
-                        <p className="text-sm text-ink/60">
-                            {rows.total} entri.
+                        <p className="text-sm text-subtle">
+                            {rows.total} entri ·{' '}
+                            {rows.data.filter((row) => row.is_published).length}{' '}
+                            terbit di halaman ini
                         </p>
                     </div>
 
@@ -151,7 +156,7 @@ export function ContentIndexPage({
                     </Button>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-paper p-3">
+                <div className="flex flex-wrap items-center gap-3 rounded-xl border border-hairline bg-surface p-3">
                     <form
                         className="relative flex-1 md:max-w-xs"
                         onSubmit={(event) => {
@@ -159,12 +164,12 @@ export function ContentIndexPage({
                             applyFilters({ q: search });
                         }}
                     >
-                        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink/40" />
+                        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-subtle" />
                         <input
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
                             placeholder="Cari judul atau slug…"
-                            className="h-9 w-full rounded-md border border-line bg-bone/40 pr-3 pl-9 text-sm text-ink outline-none focus:border-forest/60"
+                            className="h-9 w-full rounded-md border border-hairline bg-surface-muted pr-3 pl-9 text-sm text-heading transition-colors outline-none focus:border-primary focus:ring-[3px] focus:ring-ring/30"
                         />
                     </form>
 
@@ -173,7 +178,7 @@ export function ContentIndexPage({
                         onChange={(event) =>
                             applyFilters({ status: event.target.value || null })
                         }
-                        className="h-9 rounded-md border border-line bg-bone/40 px-3 text-sm text-ink outline-none focus:border-forest/60"
+                        className="h-9 rounded-md border border-hairline bg-surface-muted px-3 text-sm text-heading transition-colors outline-none focus:border-primary focus:ring-[3px] focus:ring-ring/30"
                     >
                         <option value="">Semua status</option>
                         <option value="published">Terbit</option>
@@ -191,7 +196,7 @@ export function ContentIndexPage({
                                     { preserveState: true, replace: true },
                                 );
                             }}
-                            className="text-sm text-forest underline underline-offset-4"
+                            className="text-sm text-primary underline underline-offset-4"
                         >
                             Bersihkan filter
                         </button>
@@ -199,11 +204,11 @@ export function ContentIndexPage({
                 </div>
 
                 {rows.data.length === 0 ? (
-                    <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-line bg-paper px-6 py-16 text-center">
-                        <span className="flex size-12 items-center justify-center rounded-full bg-bone text-forest">
+                    <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-hairline bg-surface px-6 py-16 text-center">
+                        <span className="flex size-12 items-center justify-center rounded-full bg-surface-muted text-primary">
                             <FileText className="size-6" />
                         </span>
-                        <p className="text-base font-medium text-ink">
+                        <p className="text-base font-medium text-heading">
                             {hasFilters
                                 ? 'Tidak ada yang cocok.'
                                 : `Belum ada ${label.toLowerCase()}.`}
@@ -218,15 +223,15 @@ export function ContentIndexPage({
                         )}
                     </div>
                 ) : (
-                    <div className="overflow-hidden rounded-xl border border-line">
-                        <ul className="divide-y divide-line bg-paper">
+                    <div className="overflow-hidden rounded-xl border border-hairline">
+                        <ul className="divide-y divide-hairline bg-surface">
                             {rows.data.map((row) => (
                                 <li
                                     key={row.id}
-                                    className="flex flex-col gap-4 p-4 transition-colors hover:bg-bone/40 md:flex-row md:items-center"
+                                    className="flex flex-col gap-4 p-4 transition-colors hover:bg-surface-muted md:flex-row md:items-center"
                                 >
                                     {hasCover && (
-                                        <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-bone ring-1 ring-line">
+                                        <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-muted ring-1 ring-hairline">
                                             {row.cover_url ? (
                                                 <img
                                                     src={
@@ -236,7 +241,7 @@ export function ContentIndexPage({
                                                     className="size-full object-cover"
                                                 />
                                             ) : (
-                                                <ImageOff className="size-5 text-ink/30" />
+                                                <ImageOff className="size-5 text-subtle" />
                                             )}
                                         </div>
                                     )}
@@ -246,13 +251,13 @@ export function ContentIndexPage({
                                             {!row.is_published && (
                                                 <Badge
                                                     variant="outline"
-                                                    className="border-amber-300 bg-amber-50 text-amber-700"
+                                                    className="border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400"
                                                 >
                                                     Draf
                                                 </Badge>
                                             )}
                                             {Boolean(row.is_pinned) && (
-                                                <span className="inline-flex items-center gap-1 text-xs font-medium text-forest">
+                                                <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">
                                                     <Pin className="size-3" />
                                                     Disematkan
                                                 </span>
@@ -260,11 +265,11 @@ export function ContentIndexPage({
                                         </div>
                                         <Link
                                             href={routes.editUrl(row.id)}
-                                            className="mt-1.5 block truncate font-medium text-ink hover:text-forest"
+                                            className="mt-1.5 block truncate font-medium text-heading hover:text-primary"
                                         >
                                             {row.title}
                                         </Link>
-                                        <p className="truncate text-sm text-ink/55">
+                                        <p className="truncate text-sm text-subtle">
                                             /{row.slug}
                                             {subtitleColumn?.(row)
                                                 ? ` · ${subtitleColumn(row)}`
@@ -279,7 +284,7 @@ export function ContentIndexPage({
                                                     'rounded-full border px-2 py-0.5 text-xs font-medium ' +
                                                     (indexingStyles[
                                                         row.indexing_status
-                                                    ] ?? 'border-line')
+                                                    ] ?? 'border-hairline')
                                                 }
                                             >
                                                 {indexingLabels[
@@ -287,7 +292,7 @@ export function ContentIndexPage({
                                                 ] ?? row.indexing_status}
                                             </span>
                                         )}
-                                        <span className="text-xs text-ink/45">
+                                        <span className="text-xs text-subtle">
                                             {formatDate(row.updated_at)}
                                         </span>
                                     </div>
@@ -324,7 +329,7 @@ export function ContentIndexPage({
                     </div>
                 )}
 
-                <div className="flex items-center justify-between text-sm text-ink/60">
+                <div className="flex items-center justify-between text-sm text-subtle">
                     <span>
                         {rows.from ?? 0}–{rows.to ?? 0} dari {rows.total}
                     </span>
@@ -369,12 +374,12 @@ export function ContentCreatePage({
                 <div className="space-y-2">
                     <a
                         href={routes.indexUrl()}
-                        className="inline-flex items-center gap-1.5 text-sm text-ink/60 transition-colors hover:text-ink"
+                        className="inline-flex items-center gap-1.5 text-sm text-subtle transition-colors hover:text-heading"
                     >
                         <ArrowLeft className="size-4" />
                         Kembali
                     </a>
-                    <h1 className="font-display text-2xl tracking-tight text-ink">
+                    <h1 className="font-display text-3xl tracking-tight text-heading">
                         Tambah {label}
                     </h1>
                 </div>
@@ -426,12 +431,12 @@ export function ContentEditPage({
                     <div className="space-y-2">
                         <a
                             href={routes.indexUrl()}
-                            className="inline-flex items-center gap-1.5 text-sm text-ink/60 transition-colors hover:text-ink"
+                            className="inline-flex items-center gap-1.5 text-sm text-subtle transition-colors hover:text-heading"
                         >
                             <ArrowLeft className="size-4" />
                             Kembali
                         </a>
-                        <h1 className="font-display text-2xl tracking-tight text-ink">
+                        <h1 className="font-display text-3xl tracking-tight text-heading">
                             Edit {label}
                         </h1>
                     </div>

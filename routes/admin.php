@@ -2,14 +2,20 @@
 
 use App\Http\Controllers\Admin\AgendaController;
 use App\Http\Controllers\Admin\AnnouncementController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ProgramController;
+use App\Http\Controllers\Admin\RagController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::redirect('/', '/admin/news');
+    Route::get('/', DashboardController::class)->name('dashboard');
+
+    Route::get('rag', [RagController::class, 'index'])->name('rag.index');
+    Route::post('rag/reindex', [RagController::class, 'reindex'])->name('rag.reindex');
+    Route::post('rag/reindex/{contentType}/{record}', [RagController::class, 'reindexRecord'])->name('rag.reindex.record');
 
     Route::resource('news', NewsController::class)
         ->except(['show'])

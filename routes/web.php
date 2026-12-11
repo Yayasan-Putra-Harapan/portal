@@ -34,7 +34,7 @@ Route::post('/chatbot', ChatController::class)
 // required. `/dashboard` is kept only as an alias so stale links and the SSO
 // redirect target still land somewhere useful.
 Route::middleware('auth')->group(function () {
-    Route::redirect('dashboard', '/admin/news')->name('dashboard');
+    Route::redirect('dashboard', '/admin');
 });
 
 require __DIR__.'/settings.php';

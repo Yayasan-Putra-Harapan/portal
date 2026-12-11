@@ -49,10 +49,10 @@ export default function AdminGalleryIndex({
             <div className="mx-auto w-full max-w-6xl space-y-6 p-4 md:p-6">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div className="space-y-1">
-                        <h1 className="font-display text-2xl tracking-tight text-ink">
+                        <h1 className="font-display text-2xl tracking-tight text-heading">
                             Kelola Galeri
                         </h1>
-                        <p className="text-sm text-ink/60">
+                        <p className="text-sm text-subtle">
                             {items.total} item · foto dan video untuk beranda.
                         </p>
                     </div>
@@ -64,7 +64,7 @@ export default function AdminGalleryIndex({
                     </Button>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-paper p-3">
+                <div className="flex flex-wrap items-center gap-3 rounded-xl border border-hairline bg-surface p-3">
                     <form
                         className="relative flex-1 md:max-w-xs"
                         onSubmit={(event) => {
@@ -72,12 +72,12 @@ export default function AdminGalleryIndex({
                             applyFilters({ q: search });
                         }}
                     >
-                        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink/40" />
+                        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-subtle" />
                         <input
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
                             placeholder="Cari judul…"
-                            className="h-9 w-full rounded-md border border-line bg-bone/40 pr-3 pl-9 text-sm text-ink outline-none focus:border-forest/60"
+                            className="h-9 w-full rounded-md border border-hairline bg-surface-muted pr-3 pl-9 text-sm text-heading outline-none focus:border-primary/60"
                         />
                     </form>
 
@@ -86,7 +86,7 @@ export default function AdminGalleryIndex({
                         onChange={(event) =>
                             applyFilters({ type: event.target.value || null })
                         }
-                        className="h-9 rounded-md border border-line bg-bone/40 px-3 text-sm text-ink outline-none focus:border-forest/60"
+                        className="h-9 rounded-md border border-hairline bg-surface-muted px-3 text-sm text-heading outline-none focus:border-primary/60"
                     >
                         <option value="">Semua jenis</option>
                         <option value="image">Foto</option>
@@ -95,11 +95,11 @@ export default function AdminGalleryIndex({
                 </div>
 
                 {items.data.length === 0 ? (
-                    <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-line bg-paper px-6 py-16 text-center">
-                        <span className="flex size-12 items-center justify-center rounded-full bg-bone text-forest">
+                    <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-hairline bg-surface px-6 py-16 text-center">
+                        <span className="flex size-12 items-center justify-center rounded-full bg-surface-muted text-primary">
                             <ImageOff className="size-6" />
                         </span>
-                        <p className="text-base font-medium text-ink">
+                        <p className="text-base font-medium text-heading">
                             Belum ada item galeri.
                         </p>
                         <Button asChild className="mt-2">
@@ -114,9 +114,9 @@ export default function AdminGalleryIndex({
                         {items.data.map((item) => (
                             <li
                                 key={item.id}
-                                className="group overflow-hidden rounded-xl border border-line bg-paper"
+                                className="group overflow-hidden rounded-xl border border-hairline bg-surface"
                             >
-                                <div className="relative aspect-[4/3] bg-bone">
+                                <div className="relative aspect-[4/3] bg-surface-muted">
                                     {item.thumbnail ? (
                                         <img
                                             src={item.thumbnail}
@@ -124,13 +124,13 @@ export default function AdminGalleryIndex({
                                             className="size-full object-cover"
                                         />
                                     ) : (
-                                        <div className="grid size-full place-items-center text-ink/30">
+                                        <div className="grid size-full place-items-center text-subtle">
                                             <ImageOff className="size-6" />
                                         </div>
                                     )}
                                     {item.type === 'video' && (
                                         <span className="absolute inset-0 grid place-items-center">
-                                            <span className="grid size-10 place-items-center rounded-full bg-ink/70 text-bone">
+                                            <span className="grid size-10 place-items-center rounded-full bg-black/60 text-white">
                                                 <Play className="size-4 translate-x-0.5 fill-current" />
                                             </span>
                                         </span>
@@ -138,7 +138,7 @@ export default function AdminGalleryIndex({
                                     <div className="absolute top-2 left-2 flex gap-1">
                                         <Badge
                                             variant="outline"
-                                            className="border-line bg-white/90 text-ink/70"
+                                            className="border-hairline bg-surface/90 text-body/70"
                                         >
                                             {item.type === 'video'
                                                 ? 'Video'
@@ -147,7 +147,7 @@ export default function AdminGalleryIndex({
                                         {!item.is_published && (
                                             <Badge
                                                 variant="outline"
-                                                className="border-amber-300 bg-amber-50 text-amber-700"
+                                                className="border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400"
                                             >
                                                 Draf
                                             </Badge>
@@ -155,10 +155,10 @@ export default function AdminGalleryIndex({
                                     </div>
                                 </div>
                                 <div className="space-y-2 p-3">
-                                    <p className="truncate text-sm font-medium text-ink">
+                                    <p className="truncate text-sm font-medium text-heading">
                                         {item.title}
                                     </p>
-                                    <p className="text-xs text-ink/50">
+                                    <p className="text-xs text-heading/50">
                                         Urutan {item.sort_order}
                                     </p>
                                     <div className="flex gap-2">
@@ -191,7 +191,7 @@ export default function AdminGalleryIndex({
                     </ul>
                 )}
 
-                <div className="flex items-center justify-between text-sm text-ink/60">
+                <div className="flex items-center justify-between text-sm text-subtle">
                     <span>
                         {items.from ?? 0}–{items.to ?? 0} dari {items.total}
                     </span>

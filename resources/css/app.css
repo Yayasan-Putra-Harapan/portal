@@ -76,75 +76,78 @@
     --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Panel admin memakai identitas "biru muda" yang sama dengan portal publik:
+   latar putih dingin, aksen azure-forest, sidebar bernuansa langit. Nilai
+   diturunkan dari palet #155a9e / #57b8ef agar kedua area terasa satu brand. */
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
+    --background: oklch(0.985 0.006 240);
+    --foreground: oklch(0.27 0.05 253);
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
+    --card-foreground: oklch(0.27 0.05 253);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.27 0.05 253);
+    --primary: oklch(0.47 0.13 253);
+    --primary-foreground: oklch(0.99 0.005 240);
+    --secondary: oklch(0.955 0.015 237);
+    --secondary-foreground: oklch(0.34 0.07 253);
+    --muted: oklch(0.962 0.011 240);
+    --muted-foreground: oklch(0.52 0.035 250);
+    --accent: oklch(0.94 0.03 237);
+    --accent-foreground: oklch(0.34 0.09 253);
     --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.87 0 0);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.87 0 0);
+    --destructive-foreground: oklch(0.99 0.005 240);
+    --border: oklch(0.9 0.02 240);
+    --input: oklch(0.9 0.02 240);
+    --ring: oklch(0.68 0.11 243);
+    --chart-1: oklch(0.6 0.15 250);
+    --chart-2: oklch(0.7 0.12 210);
+    --chart-3: oklch(0.52 0.11 253);
+    --chart-4: oklch(0.78 0.13 195);
+    --chart-5: oklch(0.66 0.16 265);
+    --radius: 0.75rem;
+    --sidebar: oklch(0.985 0.008 240);
+    --sidebar-foreground: oklch(0.34 0.06 253);
+    --sidebar-primary: oklch(0.47 0.13 253);
+    --sidebar-primary-foreground: oklch(0.99 0.005 240);
+    --sidebar-accent: oklch(0.93 0.035 237);
+    --sidebar-accent-foreground: oklch(0.35 0.1 253);
+    --sidebar-border: oklch(0.9 0.02 240);
+    --sidebar-ring: oklch(0.68 0.11 243);
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.145 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.145 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.396 0.141 25.723);
-    --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: oklch(0.269 0 0);
-    --input: oklch(0.269 0 0);
-    --ring: oklch(0.439 0 0);
-    --chart-1: oklch(0.488 0.243 264.376);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.985 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.269 0 0);
-    --sidebar-ring: oklch(0.439 0 0);
+    --background: oklch(0.22 0.035 255);
+    --foreground: oklch(0.96 0.012 235);
+    --card: oklch(0.26 0.038 255);
+    --card-foreground: oklch(0.96 0.012 235);
+    --popover: oklch(0.26 0.038 255);
+    --popover-foreground: oklch(0.96 0.012 235);
+    --primary: oklch(0.72 0.13 240);
+    --primary-foreground: oklch(0.2 0.04 255);
+    --secondary: oklch(0.31 0.04 255);
+    --secondary-foreground: oklch(0.96 0.012 235);
+    --muted: oklch(0.31 0.04 255);
+    --muted-foreground: oklch(0.72 0.03 240);
+    --accent: oklch(0.35 0.055 250);
+    --accent-foreground: oklch(0.96 0.012 235);
+    --destructive: oklch(0.65 0.19 25);
+    --destructive-foreground: oklch(0.98 0.01 235);
+    --border: oklch(0.37 0.04 255 / 70%);
+    --input: oklch(0.37 0.04 255 / 70%);
+    --ring: oklch(0.6 0.12 243);
+    --chart-1: oklch(0.68 0.16 250);
+    --chart-2: oklch(0.74 0.13 210);
+    --chart-3: oklch(0.62 0.13 253);
+    --chart-4: oklch(0.8 0.14 195);
+    --chart-5: oklch(0.7 0.17 265);
+    --sidebar: oklch(0.2 0.035 255);
+    --sidebar-foreground: oklch(0.9 0.02 240);
+    --sidebar-primary: oklch(0.72 0.13 240);
+    --sidebar-primary-foreground: oklch(0.2 0.04 255);
+    --sidebar-accent: oklch(0.3 0.05 253);
+    --sidebar-accent-foreground: oklch(0.96 0.012 235);
+    --sidebar-border: oklch(0.33 0.04 255 / 70%);
+    --sidebar-ring: oklch(0.6 0.12 243);
 }
 
 @layer base {
@@ -155,6 +158,47 @@
     body {
         @apply bg-background text-foreground;
     }
+
+    /* Transisi halus saat berganti terang/gelap tanpa membuat layout "geser". */
+    html:not([data-theme-switching]) * {
+        transition:
+            background-color 180ms ease,
+            border-color 180ms ease;
+    }
+}
+
+/* ── Token permukaan panel admin ─────────────────────────────────────────
+   Halaman admin dulu memakai token portal publik (ink/paper/bone/line) yang
+   hanya cocok untuk mode terang. Token di bawah ini dipetakan ke variabel
+   tema sehingga kartu, header tabel, dan teks tetap terbaca di kedua mode. */
+@theme inline {
+    --color-surface: var(--surface);
+    --color-surface-muted: var(--surface-muted);
+    --color-surface-strong: var(--surface-strong);
+    --color-hairline: var(--hairline);
+    --color-heading: var(--heading);
+    --color-body: var(--body);
+    --color-subtle: var(--subtle);
+}
+
+:root {
+    --surface: oklch(1 0 0);
+    --surface-muted: oklch(0.968 0.01 240);
+    --surface-strong: oklch(0.945 0.02 237);
+    --hairline: oklch(0.9 0.02 240);
+    --heading: oklch(0.27 0.05 253);
+    --body: oklch(0.36 0.04 253);
+    --subtle: oklch(0.55 0.03 250);
+}
+
+.dark {
+    --surface: oklch(0.26 0.038 255);
+    --surface-muted: oklch(0.3 0.04 255);
+    --surface-strong: oklch(0.34 0.045 255);
+    --hairline: oklch(0.38 0.04 255 / 65%);
+    --heading: oklch(0.97 0.012 235);
+    --body: oklch(0.9 0.02 240);
+    --subtle: oklch(0.72 0.03 240);
 }
 
 @layer base {
@@ -392,7 +436,38 @@
     float: left;
     height: 0;
     pointer-events: none;
-    color: color-mix(in oklab, var(--color-ink) 35%, transparent);
+    color: var(--color-subtle);
+}
+
+/* Editor memakai token permukaan agar sama di terang dan gelap. */
+.tiptap-editor .ProseMirror {
+    color: var(--color-body);
+}
+
+.tiptap-editor .ProseMirror h1,
+.tiptap-editor .ProseMirror h2,
+.tiptap-editor .ProseMirror h3,
+.tiptap-editor .ProseMirror h4 {
+    color: var(--color-heading);
+}
+
+.tiptap-editor .ProseMirror a {
+    color: var(--color-primary);
+}
+
+.tiptap-editor .ProseMirror blockquote {
+    border-left: 3px solid var(--color-primary);
+    padding-left: 1rem;
+    color: var(--color-subtle);
+}
+
+.tiptap-editor .ProseMirror code {
+    background: var(--color-surface-strong);
+    color: var(--color-heading);
+}
+
+.tiptap-editor .ProseMirror ::selection {
+    background: color-mix(in oklab, var(--color-primary) 30%, transparent);
 }
 
 .tiptap-editor .ProseMirror table {

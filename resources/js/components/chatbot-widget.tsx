@@ -8,10 +8,19 @@ import { ask } from '@/routes/chatbot';
 type ChatMessage = {
     role: 'user' | 'assistant';
     text: string;
+    refused?: boolean;
+    sources?: number;
 };
 
 const greeting =
     'Halo! Saya asisten virtual yayasan. Silakan tanyakan informasi seputar profil, program, berita, atau pengumuman.';
+
+function stripMarkdown(text: string): string {
+    return text
+        .replace(/\*\*(.+?)\*\*/g, '$1')
+        .replace(/__(.+?)__/g, '$1')
+        .replace(/`([^`]+)`/g, '$1');
+}
 
 export default function ChatbotWidget() {
     const [open, setOpen] = useState(false);
@@ -88,8 +97,12 @@ export default function ChatbotWidget() {
                 {
                     role: 'assistant',
                     text: response.ok
-                        ? data.answer
+                        ? stripMarkdown(data.answer)
                         : 'Maaf, terjadi kendala saat memproses pertanyaan. Silakan coba lagi.',
+                    refused: response.ok ? Boolean(data.refused) : false,
+                    sources: response.ok
+                        ? (data.sources as string[] | undefined)?.length
+                        : undefined,
                 },
             ]);
         } catch {
@@ -148,6 +161,16 @@ export default function ChatbotWidget() {
                                 }
                             >
                                 {chatMessage.text}
+                                {chatMessage.role === 'assistant' &&
+                                    chatMessage.sources !== undefined &&
+                                    chatMessage.sources > 0 &&
+                                    !chatMessage.refused && (
+                                        <p className="mt-1.5 flex items-center gap-1 text-[0.7rem] text-forest/70">
+                                            <span className="inline-block size-1.5 rounded-full bg-moss" />
+                                            Bersumber dari {chatMessage.sources}{' '}
+                                            potongan basis data yayasan
+                                        </p>
+                                    )}
                             </div>
                         ))}
 

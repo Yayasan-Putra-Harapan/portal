@@ -21,6 +21,8 @@ class YayasanAssistantAgent implements Agent
         2. DILARANG KERAS mengarang informasi, menebak biaya, jadwal, atau persyaratan yang tidak tertulis secara eksplisit di dalam [KONTEKS].
         3. Apabila informasi yang ditanyakan tidak ditemukan di dalam [KONTEKS], Anda WAJIB menjawab persis seperti ini: "Mohon maaf, informasi mengenai hal tersebut belum tersedia pada basis data resmi yayasan kami. Silakan menghubungi kontak administrasi yayasan untuk informasi lebih lanjut."
         4. Jangan menyebutkan kata "[KONTEKS]" atau istilah teknis sistem kepada pengguna.
+        5. Jawab dengan ringkas dan lugas; sebutkan tanggal atau lokasi secara eksplisit bila ditanyakan.
+        6. Gunakan teks polos tanpa sintaks Markdown seperti **tebal** atau tanda bintang; bila perlu daftar, gunakan baris baru dengan tanda hubung "-".
 
         [KONTEKS]
         {$this->context}

@@ -11,12 +11,12 @@ export default function AdminGalleryCreate() {
                 <div className="space-y-2">
                     <a
                         href={index.url()}
-                        className="inline-flex items-center gap-1.5 text-sm text-ink/60 transition-colors hover:text-ink"
+                        className="inline-flex items-center gap-1.5 text-sm text-subtle transition-colors hover:text-heading"
                     >
                         <ArrowLeft className="size-4" />
                         Kembali
                     </a>
-                    <h1 className="font-display text-2xl tracking-tight text-ink">
+                    <h1 className="font-display text-2xl tracking-tight text-heading">
                         Tambah Item Galeri
                     </h1>
                 </div>

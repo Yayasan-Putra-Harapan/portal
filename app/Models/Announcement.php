@@ -77,7 +77,11 @@ class Announcement extends Model implements IndexableContent
 
     public function ragBody(): string
     {
-        return $this->body;
+        $date = $this->published_at !== null
+            ? 'Tanggal pengumuman: '.$this->published_at->locale('id')->translatedFormat('d F Y')
+            : null;
+
+        return implode("\n", array_filter([$this->body, $date]));
     }
 
     public function contentLabel(): string

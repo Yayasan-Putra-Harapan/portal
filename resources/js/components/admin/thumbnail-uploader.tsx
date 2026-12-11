@@ -57,17 +57,17 @@ export function ThumbnailUploader({
             />
 
             {preview ? (
-                <div className="group relative overflow-hidden rounded-xl border border-line bg-paper">
+                <div className="group relative overflow-hidden rounded-xl border border-hairline bg-surface">
                     <img
                         src={preview}
                         alt="Pratinjau sampul"
                         className="aspect-[16/10] w-full object-cover"
                     />
-                    <div className="absolute inset-x-0 bottom-0 flex justify-between gap-2 bg-ink/70 p-2 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                    <div className="absolute inset-x-0 bottom-0 flex justify-between gap-2 bg-black/60 p-2 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
                         <button
                             type="button"
                             onClick={() => inputRef.current?.click()}
-                            className="inline-flex items-center gap-1.5 rounded-md bg-white/90 px-2.5 py-1 text-xs font-medium text-ink"
+                            className="inline-flex items-center gap-1.5 rounded-md bg-surface/90 px-2.5 py-1 text-xs font-medium text-heading"
                         >
                             <UploadCloud className="size-3.5" />
                             Ganti
@@ -75,7 +75,7 @@ export function ThumbnailUploader({
                         <button
                             type="button"
                             onClick={clear}
-                            className="inline-flex items-center gap-1.5 rounded-md bg-white/90 px-2.5 py-1 text-xs font-medium text-destructive"
+                            className="inline-flex items-center gap-1.5 rounded-md bg-surface/90 px-2.5 py-1 text-xs font-medium text-destructive"
                         >
                             <Trash2 className="size-3.5" />
                             Hapus
@@ -100,16 +100,16 @@ export function ThumbnailUploader({
                         'flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed px-4 py-10 text-center transition-colors ' +
                         (dragging
                             ? 'border-forest bg-forest/5'
-                            : 'border-line bg-bone/50 hover:border-forest/60 hover:bg-bone')
+                            : 'border-hairline bg-surface-muted hover:border-primary/60 hover:bg-surface-muted')
                     }
                 >
-                    <span className="flex size-10 items-center justify-center rounded-full bg-paper text-forest ring-1 ring-line">
+                    <span className="flex size-10 items-center justify-center rounded-full bg-surface text-primary ring-1 ring-hairline">
                         <ImageIcon className="size-5" />
                     </span>
-                    <span className="text-sm font-medium text-ink">
+                    <span className="text-sm font-medium text-heading">
                         Unggah gambar sampul
                     </span>
-                    <span className="text-xs text-ink/55">
+                    <span className="text-xs text-subtle">
                         Tarik ke sini atau klik · JPG, PNG, WEBP · maks 4 MB ·
                         minimal 400×300
                     </span>

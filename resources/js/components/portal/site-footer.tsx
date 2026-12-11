@@ -28,36 +28,45 @@ const informasiLinks = [
     { label: 'Galeri', href: galeri() },
 ];
 
+const collagePhotos = [
+    'sma-1.jpg',
+    'smp-3.jpeg',
+    'sd-5.jpg',
+    'sd-1.jpg',
+    'smp-1.jpeg',
+    'sd-3.jpg',
+];
+
 function Watermark() {
     return (
-        <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden"
-        >
-            <svg
-                className="absolute -top-16 -right-24 size-[28rem] text-brass/10"
-                viewBox="0 0 200 200"
-                fill="none"
-            >
-                <pattern
-                    id="footer-motif"
-                    width="40"
-                    height="40"
-                    patternUnits="userSpaceOnUse"
-                    patternTransform="rotate(45)"
-                >
-                    <path
-                        d="M20 0 L40 20 L20 40 L0 20 Z"
-                        stroke="currentColor"
-                        strokeWidth="1"
-                    />
-                    <circle cx="20" cy="20" r="3" fill="currentColor" />
-                </pattern>
-                <rect width="200" height="200" fill="url(#footer-motif)" />
-            </svg>
-            <div className="absolute -bottom-32 -left-32 size-[34rem] rounded-full border border-bone/10" />
-            <div className="absolute -bottom-20 -left-20 size-[24rem] rounded-full border border-bone/[0.06]" />
-            <div className="absolute top-0 right-0 h-full w-px bg-gradient-to-b from-transparent via-bone/10 to-transparent" />
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+            {/* Foto-foto sekolah sebagai mosaic samar di sisi kanan */}
+            <div className="absolute top-0 right-0 hidden h-full w-[26rem] lg:block">
+                <div className="grid h-full grid-cols-2 gap-3 opacity-[0.14]">
+                    {collagePhotos.slice(0, 4).map((photo) => (
+                        <div
+                            key={photo}
+                            className="overflow-hidden bg-bone grayscale"
+                        >
+                            <img
+                                src={`/images/portal/${photo}`}
+                                alt=""
+                                loading="lazy"
+                                className="size-full object-cover"
+                            />
+                        </div>
+                    ))}
+                </div>
+                {/* Fade tepi supaya menyatu ke latar, kiri dan atas */}
+                <div className="absolute inset-0 bg-gradient-to-r from-forest-deep via-forest-deep/80 to-forest-deep/20" />
+                <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-forest-deep to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-forest-deep to-transparent" />
+            </div>
+
+            {/* Cahaya lembut */}
+            <div className="absolute -top-40 -left-20 size-[32rem] rounded-full bg-brass/[0.07] blur-3xl" />
+            <div className="absolute -bottom-48 left-1/3 size-[28rem] rounded-full bg-moss/20 blur-3xl" />
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brass/25 to-transparent" />
         </div>
     );
 }

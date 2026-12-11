@@ -98,6 +98,7 @@ class SyncContentVectorJob implements ShouldQueue
                         'deterministic_key' => $key,
                         'category' => $content->ragCategory(),
                         'title' => $content->ragTitle(),
+                        'is_published' => (bool) $content->getAttribute('is_published'),
                         'chunk_text' => $chunk['text'],
                     ],
                 ];

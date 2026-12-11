@@ -61,6 +61,43 @@ class QdrantVectorService
     }
 
     /**
+     * Delete the whole collection (used by full re-index to drop stale points).
+     */
+    public function deleteCollection(): bool
+    {
+        return $this->client()
+            ->delete("{$this->baseUrl}/collections/{$this->collection}")
+            ->successful();
+    }
+
+    /**
+     * Health and size snapshot for the admin dashboard.
+     *
+     * @return array{available: bool, status?: string, points?: int, dimension?: int, error?: string}
+     */
+    public function collectionInfo(): array
+    {
+        $response = $this->client()->get("{$this->baseUrl}/collections/{$this->collection}");
+
+        if ($response->notFound()) {
+            return ['available' => false, 'error' => 'Koleksi belum dibuat.'];
+        }
+
+        if ($response->failed()) {
+            return ['available' => false, 'error' => "Qdrant menolak permintaan ({$response->status()})."];
+        }
+
+        $result = $response->json('result') ?? [];
+
+        return [
+            'available' => true,
+            'status' => $result['status'] ?? 'unknown',
+            'points' => (int) ($result['points_count'] ?? 0),
+            'dimension' => (int) ($result['config']['params']['vectors']['size'] ?? 0),
+        ];
+    }
+
+    /**
      * Delete every vector belonging to the given content reference (avoids orphans).
      */
     public function deleteByReference(string $contentType, int $contentId): bool
@@ -83,16 +120,23 @@ class QdrantVectorService
      * Search the closest chunks by cosine similarity.
      *
      * @param  array<int, float>  $queryVector
+     * @param  array<int, array<string, mixed>>  $filter  Qdrant "must" conditions.
      * @return array<int, array<string, mixed>>
      */
-    public function searchTopK(array $queryVector, ?int $topK = null): array
+    public function searchTopK(array $queryVector, ?int $topK = null, array $filter = []): array
     {
+        $body = [
+            'vector' => $queryVector,
+            'limit' => $topK ?? (int) config('rag.top_k'),
+            'with_payload' => true,
+        ];
+
+        if ($filter !== []) {
+            $body['filter'] = ['must' => $filter];
+        }
+
         $response = $this->client()
-            ->post("{$this->baseUrl}/collections/{$this->collection}/points/search", [
-                'vector' => $queryVector,
-                'limit' => $topK ?? (int) config('rag.top_k'),
-                'with_payload' => true,
-            ]);
+            ->post("{$this->baseUrl}/collections/{$this->collection}/points/search", $body);
 
         return $response->json('result') ?? [];
     }

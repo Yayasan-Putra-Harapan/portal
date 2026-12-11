@@ -43,3 +43,7 @@ yarn-error.log
 /boost.json
 /opencode.json
 /opencode.jsonc
+
+/.playwright-mcp
+/storage/app/rag_evaluation/*
+!/.gitkeep

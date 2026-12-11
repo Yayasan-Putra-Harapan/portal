@@ -58,8 +58,8 @@ function ToolbarButton({
             disabled={disabled}
             onClick={onClick}
             className={
-                'flex size-9 items-center justify-center rounded-md text-ink/70 transition-colors hover:bg-sand disabled:opacity-40 ' +
-                (active ? 'bg-sand text-forest' : '')
+                'flex size-9 items-center justify-center rounded-md text-body/70 transition-colors hover:bg-surface-strong disabled:opacity-40 ' +
+                (active ? 'bg-surface-strong text-primary' : '')
             }
         >
             {children}
@@ -68,7 +68,7 @@ function ToolbarButton({
 }
 
 function Divider() {
-    return <span className="mx-1 h-6 w-px bg-line" aria-hidden="true" />;
+    return <span className="mx-1 h-6 w-px bg-hairline" aria-hidden="true" />;
 }
 
 export function RichTextEditor({
@@ -128,7 +128,9 @@ export function RichTextEditor({
     }, [editor, value]);
 
     if (!editor) {
-        return <div className="h-80 animate-pulse rounded-lg bg-sand/40" />;
+        return (
+            <div className="h-80 animate-pulse rounded-lg bg-surface-muted" />
+        );
     }
 
     const openLink = () => {
@@ -173,7 +175,7 @@ export function RichTextEditor({
     };
 
     return (
-        <div className="tiptap-editor overflow-hidden rounded-lg border border-line bg-paper">
+        <div className="tiptap-editor overflow-hidden rounded-lg border border-hairline bg-surface">
             <input
                 ref={hiddenRef}
                 type="hidden"
@@ -192,7 +194,7 @@ export function RichTextEditor({
                 }}
             />
 
-            <div className="flex flex-wrap items-center gap-0.5 border-b border-line bg-bone/60 px-2 py-1.5">
+            <div className="flex flex-wrap items-center gap-0.5 border-b border-hairline bg-surface-muted px-2 py-1.5">
                 <ToolbarButton
                     editor={editor}
                     label="Tebal"
@@ -359,7 +361,7 @@ export function RichTextEditor({
             </div>
 
             {showLink && (
-                <div className="flex items-center gap-2 border-b border-line bg-paper px-3 py-2">
+                <div className="flex items-center gap-2 border-b border-hairline bg-surface px-3 py-2">
                     <Input
                         autoFocus
                         value={linkUrl}
@@ -387,7 +389,7 @@ export function RichTextEditor({
                     <button
                         type="button"
                         onClick={() => setShowLink(false)}
-                        className="rounded-md px-2 py-1.5 text-sm text-ink/60"
+                        className="rounded-md px-2 py-1.5 text-sm text-subtle"
                     >
                         Batal
                     </button>

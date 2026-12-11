@@ -14,7 +14,7 @@ class RagOrchestratorService
     ) {}
 
     /**
-     * Embed the question and fetch the Top-K closest chunks (no threshold applied).
+     * Embed the question and fetch the Top-K closest published chunks.
      *
      * @return array{hits: array<int, array<string, mixed>>, embedding_ms: float, vector_db_ms: float}
      */
@@ -25,16 +25,51 @@ class RagOrchestratorService
         $embeddingMs = $this->elapsedMs($step);
 
         $step = microtime(true);
-        $hits = $this->qdrant->searchTopK($queryVector, (int) config('rag.top_k'));
+        $hits = $this->qdrant->searchTopK($queryVector, (int) config('rag.top_k'), [
+            ['key' => 'is_published', 'match' => ['value' => true]],
+        ]);
         $vectorDbMs = $this->elapsedMs($step);
 
         return ['hits' => $hits, 'embedding_ms' => $embeddingMs, 'vector_db_ms' => $vectorDbMs];
     }
 
     /**
+     * Keep only hits that clear the relevance gate.
+     *
+     * A hit-set is relevant when its best hit clears `rag.min_score`. The
+     * optional margin (`rag.min_margin`, default 0) additionally requires the
+     * best hit to stand out from the average of the retrieved set.
+     *
+     * @param  array<int, array<string, mixed>>  $hits
+     * @return array<int, array<string, mixed>>
+     */
+    public function relevantHits(array $hits): array
+    {
+        if ($hits === []) {
+            return [];
+        }
+
+        $scores = array_map(fn (array $hit): float => (float) ($hit['score'] ?? 0), $hits);
+        $best = max($scores);
+        $average = array_sum($scores) / count($scores);
+        $margin = (float) config('rag.min_margin');
+
+        if ($best < (float) config('rag.min_score') || ($best - $average) < $margin) {
+            return [];
+        }
+
+        $threshold = (float) config('rag.similarity_threshold');
+
+        return array_values(array_filter(
+            $hits,
+            fn (array $hit): bool => (float) ($hit['score'] ?? 0) >= $threshold,
+        ));
+    }
+
+    /**
      * Answer a visitor question from the indexed knowledge base.
      *
-     * @return array{answer: string, sources: array<int, string>, contexts: array<int, string>}
+     * @return array{answer: string, sources: array<int, string>, contexts: array<int, string>, refused: bool}
      */
     public function ask(string $question): array
     {
@@ -42,20 +77,16 @@ class RagOrchestratorService
         $llmGenerationMs = null;
 
         $retrieval = $this->retrieve($question);
-
-        $threshold = (float) config('rag.similarity_threshold');
-        $hits = array_values(array_filter(
-            $retrieval['hits'],
-            fn (array $hit): bool => (float) ($hit['score'] ?? 0) >= $threshold,
-        ));
+        $hits = $this->relevantHits($retrieval['hits']);
 
         $sources = $this->sourcesFromHits($hits);
-        $contexts = array_values(array_map(
+        $contexts = array_values(array_filter(array_map(
             fn (array $hit): string => (string) ($hit['payload']['chunk_text'] ?? ''),
             $hits,
-        ));
+        )));
+        $refused = $hits === [];
 
-        if ($hits === []) {
+        if ($refused) {
             $answer = self::REFUSAL;
         } else {
             $step = microtime(true);
@@ -76,7 +107,7 @@ class RagOrchestratorService
             'retrieved_keys' => $sources,
         ]);
 
-        return ['answer' => $answer, 'sources' => $sources, 'contexts' => $contexts];
+        return ['answer' => $answer, 'sources' => $sources, 'contexts' => $contexts, 'refused' => $refused];
     }
 
     /**
