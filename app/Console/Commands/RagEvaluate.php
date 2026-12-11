@@ -2,17 +2,11 @@
 
 namespace App\Console\Commands;
 
-use App\ContentType;
-use App\Jobs\SyncContentVectorJob;
-use App\Models\Concerns\IndexableContent;
-use App\Services\Rag\RagOrchestratorService;
+use App\Services\Rag\RagEvaluator;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Str;
 
 #[Signature('rag:evaluate
     {--chunk-size=500 : Target ukuran chunk (token)}
@@ -28,7 +22,7 @@ class RagEvaluate extends Command
 
     private const OUTPUT_DIR = 'app/rag_evaluation';
 
-    public function handle(RagOrchestratorService $rag): int
+    public function handle(RagEvaluator $evaluator): int
     {
         $chunkSize = (int) $this->option('chunk-size');
         $overlap = (int) $this->option('overlap');
@@ -44,9 +38,7 @@ class RagEvaluate extends Command
             return self::FAILURE;
         }
 
-        $questions = collect(json_decode(File::get($datasetPath), true)['questions'])
-            ->where('type', 'in-scope')
-            ->values();
+        $questions = $evaluator->inScopeQuestions($datasetPath);
 
         if ($limit > 0) {
             $questions = $questions->take($limit);
@@ -58,64 +50,39 @@ class RagEvaluate extends Command
             'rag.top_k' => $topK,
         ]);
 
-        $contents = $this->allContents();
-        $prefixes = $contents->mapWithKeys(
-            fn (IndexableContent $content): array => [
-                (string) $content->getAttribute('slug') => "{$content->ragCategory()}_{$content->getKey()}_",
-            ],
-        );
+        $prefixes = $evaluator->keyPrefixes();
+        $contentCount = $evaluator->allContents()->count();
 
-        $this->info("Re-indexing {$contents->count()} konten (chunk={$chunkSize}, overlap={$overlap}, top_k={$topK})...");
+        $this->info("Re-indexing {$contentCount} konten (chunk={$chunkSize}, overlap={$overlap}, top_k={$topK})...");
 
         if ($this->option('skip-index')) {
             $this->warn('Re-index dilewati (--skip-index); memakai vektor yang sudah ada.');
         } else {
-            $bar = $this->output->createProgressBar($contents->count());
+            $bar = $this->output->createProgressBar($contentCount);
 
-            foreach ($contents as $content) {
-                retry(3, fn () => SyncContentVectorJob::dispatchSync($content->getMorphClass(), $content->getKey()), 2000);
+            $evaluator->reindexAll($chunkSize, $overlap, function () use ($bar): void {
                 $bar->advance();
-            }
+            });
 
             $bar->finish();
         }
 
         $this->newLine(2);
 
-        $rows = [];
-        $latencies = [];
+        $metrics = $evaluator->hitRate($questions, $prefixes, $delayMicros);
 
-        foreach ($questions as $index => $question) {
-            $retrieval = retry(3, fn (): array => $rag->retrieve($question['question']), 2000);
-            $keys = $rag->sourcesFromHits($retrieval['hits']);
-            $prefix = $prefixes->get($question['expected_content']);
+        $this->table(
+            ['Pertanyaan', 'Konten Target', 'Top-K Terambil', 'Hit'],
+            array_map(fn (array $row): array => [
+                $row['id'],
+                $row['expected_content'],
+                $row['retrieved'],
+                $row['hit'],
+            ], $metrics['rows']),
+        );
 
-            $hit = $prefix !== null && collect($keys)->contains(
-                fn (string $key): bool => Str::startsWith($key, $prefix),
-            );
-
-            $latencies[] = $retrieval['embedding_ms'] + $retrieval['vector_db_ms'];
-
-            $rows[] = [
-                'id' => $question['id'],
-                'expected_content' => $question['expected_content'],
-                'retrieved' => implode(', ', $keys),
-                'hit' => $hit ? 'YA' : 'TIDAK',
-            ];
-
-            if ($delayMicros > 0 && $index < $questions->count() - 1) {
-                usleep($delayMicros);
-            }
-        }
-
-        $this->table(['Pertanyaan', 'Konten Target', 'Top-K Terambil', 'Hit'], $rows);
-
-        $hits = count(array_filter($rows, fn (array $row): bool => $row['hit'] === 'YA'));
-        $total = count($rows);
-        $hitRate = $total > 0 ? round($hits / $total * 100, 2) : 0.0;
-
-        $this->info("Hit Rate@{$topK}: {$hits}/{$total} ({$hitRate}%)");
-        $this->line('Rata-rata latensi retrieval: '.round(array_sum($latencies) / max(1, count($latencies)), 2).' ms');
+        $this->info("Hit Rate@{$topK}: {$metrics['hits']}/{$metrics['total']} ({$metrics['hit_rate']}%)");
+        $this->line("Rata-rata latensi retrieval: {$metrics['avg_retrieval_ms']} ms");
 
         if ($limit > 0) {
             $this->warn('Mode uji cepat (--limit>0): hasil tidak disimpan sebagai artefak Bab 4.');
@@ -128,33 +95,15 @@ class RagEvaluate extends Command
         File::put($outputPath, json_encode([
             'config' => ['chunk_size' => $chunkSize, 'chunk_overlap' => $overlap, 'top_k' => $topK],
             'run_at' => now()->toIso8601String(),
-            'hit_rate' => $hitRate,
-            'hits' => $hits,
-            'total' => $total,
-            'avg_retrieval_ms' => round(array_sum($latencies) / max(1, count($latencies)), 2),
-            'rows' => $rows,
+            'hit_rate' => $metrics['hit_rate'],
+            'hits' => $metrics['hits'],
+            'total' => $metrics['total'],
+            'avg_retrieval_ms' => $metrics['avg_retrieval_ms'],
+            'rows' => $metrics['rows'],
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
         $this->info("Hasil disimpan: {$outputPath}");
 
         return self::SUCCESS;
-    }
-
-    /**
-     * Collect every indexable record across the polymorphic content types.
-     *
-     * @return Collection<int, IndexableContent&Model>
-     */
-    private function allContents(): Collection
-    {
-        /** @var Collection<int, IndexableContent&Model> $contents */
-        $contents = collect();
-
-        foreach (ContentType::cases() as $type) {
-            $class = $type->model();
-            $contents = $contents->merge($class::query()->get());
-        }
-
-        return $contents;
     }
 }

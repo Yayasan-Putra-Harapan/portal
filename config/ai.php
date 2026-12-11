@@ -34,7 +34,7 @@ return [
 
     'caching' => [
         'embeddings' => [
-            'cache' => false,
+            'cache' => (bool) env('AI_CACHE_EMBEDDINGS', true),
             'store' => env('CACHE_STORE', 'database'),
             'individually' => true,
         ],
