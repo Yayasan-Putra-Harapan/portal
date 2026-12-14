@@ -70,9 +70,13 @@ class RagExperiment extends Command
 
             $this->info("Tahap 2 — variasi Top-K (chunk terbaik: {$bestChunk}).");
 
+            // Re-index once at the best chunk size so both Top-K runs share the
+            // same vectors (Tahap 1 left the collection on the last-tested size).
+            $evaluator->reindexAll($bestChunk, $bestOverlap);
+
             foreach ([3, 5] as $topK) {
                 $this->line("  Top-K {$topK}");
-                $results[] = $this->runConfig($evaluator, $questions, $prefixes, $bestChunk, $bestOverlap, $topK, $delayMicros, $bestChunk === (int) $best['chunk'] && $this->alreadyIndexed($results, $bestChunk, $topK));
+                $results[] = $this->runConfig($evaluator, $questions, $prefixes, $bestChunk, $bestOverlap, $topK, $delayMicros, true);
             }
         }
 
@@ -80,23 +84,6 @@ class RagExperiment extends Command
         $this->writeArtifacts($results, $bestChunk, $bestOverlap);
 
         return self::SUCCESS;
-    }
-
-    /**
-     * Tahap 2 re-uses the vectors already built for the best chunk size when the
-     * Top-K matches a configuration that Tahap 1 already indexed.
-     *
-     * @param  array<int, array<string, mixed>>  $results
-     */
-    private function alreadyIndexed(array $results, int $chunk, int $topK): bool
-    {
-        foreach ($results as $result) {
-            if ($result['chunk'] === $chunk && $result['top_k'] === $topK) {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     /**

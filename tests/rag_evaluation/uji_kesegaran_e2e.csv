@@ -1,0 +1,10 @@
+operation,iteration,marker,refused,passed,sources,answer
+create,1,KODEY5RSDB,0,1,"news_11_chunk_0|agenda_2_chunk_0|program_2_chunk_0","Biaya kegiatan ekstrakurikuler KODEY5RSDB adalah Rp 71.000."
+create,2,KODE170HSH,0,1,"news_12_chunk_0|news_11_chunk_0|program_2_chunk_0","Biaya kegiatan ekstrakurikuler KODE170HSH sebesar Rp72.000."
+create,3,KODEX9TVFT,0,1,"news_13_chunk_0|news_11_chunk_0|news_12_chunk_0","Biaya kegiatan ekstrakurikuler KODEX9TVFT adalah Rp73.000. Pembayaran wajib dilakukan sebelum tanggal 10."
+update,1,UPDCB9Z7H,0,1,"news_11_chunk_0|news_12_chunk_0|news_13_chunk_0","Biaya kegiatan ekstrakurikuler untuk UPDCB9Z7H adalah Rp101.000."
+update,2,UPDFKK5VK,0,1,"news_12_chunk_0|news_11_chunk_0|news_13_chunk_0","Biaya kegiatan ekstrakurikuler untuk UPDFKK5VK adalah Rp102.000."
+update,3,UPDX8RPMJ,0,1,"news_13_chunk_0|news_11_chunk_0|news_12_chunk_0","Biaya kegiatan ekstrakurikuler untuk UPDX8RPMJ sebesar Rp 103.000."
+delete,1,UPDCB9Z7H,0,1,"news_12_chunk_0|news_13_chunk_0|announcement_1_chunk_0","Mohon maaf, informasi mengenai hal tersebut belum tersedia pada basis data resmi yayasan kami. Silakan menghubungi kontak administrasi yayasan untuk informasi lebih lanjut."
+delete,2,UPDFKK5VK,0,1,"news_13_chunk_0|program_1_chunk_0|news_4_chunk_0","Mohon maaf, informasi mengenai hal tersebut belum tersedia pada basis data resmi yayasan kami. Silakan menghubungi kontak administrasi yayasan untuk informasi lebih lanjut."
+delete,3,UPDX8RPMJ,1,1,"","Mohon maaf, informasi mengenai hal tersebut belum tersedia pada basis data resmi yayasan kami. Silakan menghubungi kontak administrasi yayasan untuk informasi lebih lanjut."

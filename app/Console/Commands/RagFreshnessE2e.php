@@ -34,12 +34,13 @@ class RagFreshnessE2e extends Command
         // CREATE: content should become answerable right after indexing.
         for ($i = 1; $i <= $iterations; $i++) {
             $marker = 'KODE'.Str::upper(Str::random(6));
-            $slug = 'uji-fresh-'.Str::lower($marker);
+            $amount = 70000 + $i * 1000;
+            $formatted = $this->rupiah($amount);
 
             $news = News::create([
                 'title' => "Pengumuman Uji Kesegaran {$marker}",
-                'slug' => $slug,
-                'body' => "<p>Biaya kegiatan ekstrakurikuler untuk {$marker} adalah Rp77.000 dan wajib dibayar sebelum tanggal 10.</p>",
+                'slug' => 'uji-fresh-'.Str::lower($marker),
+                'body' => "<p>Biaya kegiatan ekstrakurikuler untuk {$marker} adalah Rp{$formatted} dan wajib dibayar sebelum tanggal 10.</p>",
                 'is_published' => true,
                 'published_at' => now(),
                 'indexing_status' => 'pending',
@@ -48,8 +49,8 @@ class RagFreshnessE2e extends Command
             retry(3, fn () => SyncContentVectorJob::dispatchSync($news->getMorphClass(), $news->getKey()), 2000);
             $result = $rag->ask("Berapa biaya kegiatan ekstrakurikuler {$marker}?");
 
-            $rows[] = $this->row('create', $i, $marker, $result, fn (string $answer): bool => str_contains($answer, '77.000'));
-            $records[] = ['news' => $news, 'marker' => $marker];
+            $rows[] = $this->row('create', $i, $marker, $result, fn (string $answer): bool => str_contains($answer, $formatted));
+            $records[] = ['news' => $news, 'marker' => $marker, 'amount' => $amount];
             $bar->advance();
             usleep($delayMicros);
         }
@@ -58,25 +59,31 @@ class RagFreshnessE2e extends Command
         foreach ($records as $index => $record) {
             $news = $record['news'];
             $marker = 'UPD'.Str::upper(Str::random(6));
+            $amount = 100000 + ($index + 1) * 1000;
+            $formatted = $this->rupiah($amount);
 
             $news->update([
-                'body' => "<p>Biaya kegiatan ekstrakurikuler untuk {$marker} adalah Rp88.000 dan wajib dibayar sebelum tanggal 12.</p>",
+                'body' => "<p>Biaya kegiatan ekstrakurikuler untuk {$marker} adalah Rp{$formatted} dan wajib dibayar sebelum tanggal 12.</p>",
                 'indexing_status' => 'pending',
             ]);
 
             retry(3, fn () => SyncContentVectorJob::dispatchSync($news->getMorphClass(), $news->getKey()), 2000);
             $result = $rag->ask("Berapa biaya kegiatan ekstrakurikuler {$marker}?");
 
-            $rows[] = $this->row('update', $index + 1, $marker, $result, fn (string $answer): bool => str_contains($answer, '88.000'));
+            $rows[] = $this->row('update', $index + 1, $marker, $result, fn (string $answer): bool => str_contains($answer, $formatted));
             $records[$index]['marker'] = $marker;
+            $records[$index]['amount'] = $amount;
             $bar->advance();
             usleep($delayMicros);
         }
 
-        // DELETE: the vectors must be gone, so the chatbot refuses the question.
+        // DELETE: the deleted record's unique amount must no longer be answered.
+        // (Other test rows share the same template, so a refusal is not a reliable
+        // signal — the meaningful check is that the removed fact is gone.)
         foreach ($records as $index => $record) {
             $news = $record['news'];
             $marker = $record['marker'];
+            $formatted = $this->rupiah($record['amount']);
             $contentType = $news->getMorphClass();
             $contentId = $news->getKey();
 
@@ -85,7 +92,7 @@ class RagFreshnessE2e extends Command
 
             $result = $rag->ask("Berapa biaya kegiatan ekstrakurikuler {$marker}?");
 
-            $rows[] = $this->row('delete', $index + 1, $marker, $result, fn (string $answer): bool => $result['refused']);
+            $rows[] = $this->row('delete', $index + 1, $marker, $result, fn (string $answer): bool => $result['refused'] || ! str_contains($answer, $formatted));
             $bar->advance();
             usleep($delayMicros);
         }
@@ -115,6 +122,14 @@ class RagFreshnessE2e extends Command
         $this->writeCsv($rows);
 
         return self::SUCCESS;
+    }
+
+    /**
+     * Format an integer amount with Indonesian thousands separators (e.g. 77000 -> "77.000").
+     */
+    private function rupiah(int $amount): string
+    {
+        return number_format($amount, 0, ',', '.');
     }
 
     /**

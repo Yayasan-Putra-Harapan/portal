@@ -1,0 +1,782 @@
+{
+    "run_at": "2026-12-14T16:25:53+00:00",
+    "best_chunk": 300,
+    "best_overlap": 30,
+    "results": [
+        {
+            "chunk": 300,
+            "overlap": 30,
+            "top_k": 3,
+            "hit_rate": 100,
+            "hits": 24,
+            "total": 24,
+            "avg_retrieval_ms": 972.99,
+            "rows": [
+                {
+                    "id": "Q01",
+                    "expected_content": "profil-visi-misi",
+                    "retrieved": "profile_1_chunk_0, profile_2_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q02",
+                    "expected_content": "profil-visi-misi",
+                    "retrieved": "profile_2_chunk_0, profile_1_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q03",
+                    "expected_content": "profil-sejarah",
+                    "retrieved": "profile_2_chunk_0, profile_1_chunk_0, program_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q04",
+                    "expected_content": "program-paud",
+                    "retrieved": "program_1_chunk_0, news_4_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q05",
+                    "expected_content": "program-paud",
+                    "retrieved": "program_1_chunk_0, news_4_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q06",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, profile_2_chunk_0, news_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q07",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, news_3_chunk_0, profile_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q08",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, profile_2_chunk_0, news_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q09",
+                    "expected_content": "program-tahfidz",
+                    "retrieved": "program_3_chunk_0, program_1_chunk_0, news_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q10",
+                    "expected_content": "bermain-belajar-paud",
+                    "retrieved": "news_4_chunk_0, agenda_1_chunk_0, program_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q11",
+                    "expected_content": "prestasi-siswa-sd",
+                    "retrieved": "news_3_chunk_0, news_1_chunk_0, news_5_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q12",
+                    "expected_content": "outdoor-learning-fmipa-unsoed",
+                    "retrieved": "news_2_chunk_0, agenda_2_chunk_0, news_5_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q13",
+                    "expected_content": "haflah-akhirussanah-2026",
+                    "retrieved": "news_1_chunk_0, agenda_1_chunk_0, news_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q14",
+                    "expected_content": "sma-khidmat-akhir-semester",
+                    "retrieved": "news_5_chunk_0, announcement_3_chunk_0, agenda_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q15",
+                    "expected_content": "penerimaan-murid-baru-2027-2028",
+                    "retrieved": "announcement_1_chunk_0, announcement_3_chunk_0, announcement_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q16",
+                    "expected_content": "jadwal-pas-ganjil-2026-2027",
+                    "retrieved": "announcement_2_chunk_0, announcement_3_chunk_0, agenda_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q17",
+                    "expected_content": "libur-semester-ganjil",
+                    "retrieved": "announcement_3_chunk_0, announcement_2_chunk_0, agenda_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q18",
+                    "expected_content": "libur-semester-ganjil",
+                    "retrieved": "announcement_3_chunk_0, announcement_2_chunk_0, news_5_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q19",
+                    "expected_content": "agenda-1-open-house-paud-dan-sd",
+                    "retrieved": "agenda_1_chunk_0, program_1_chunk_0, news_4_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q20",
+                    "expected_content": "agenda-1-open-house-paud-dan-sd",
+                    "retrieved": "agenda_1_chunk_0, program_1_chunk_0, announcement_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q21",
+                    "expected_content": "agenda-2-trial-class-smp-boarding-school",
+                    "retrieved": "agenda_2_chunk_0, news_5_chunk_0, announcement_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q22",
+                    "expected_content": "agenda-3-mabit-dan-muhasabah-akhir-semester",
+                    "retrieved": "agenda_3_chunk_0, news_5_chunk_0, announcement_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q23",
+                    "expected_content": "agenda-3-mabit-dan-muhasabah-akhir-semester",
+                    "retrieved": "agenda_3_chunk_0, news_5_chunk_0, announcement_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q24",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, announcement_1_chunk_0, announcement_3_chunk_0",
+                    "hit": "YA"
+                }
+            ]
+        },
+        {
+            "chunk": 500,
+            "overlap": 50,
+            "top_k": 3,
+            "hit_rate": 100,
+            "hits": 24,
+            "total": 24,
+            "avg_retrieval_ms": 4.53,
+            "rows": [
+                {
+                    "id": "Q01",
+                    "expected_content": "profil-visi-misi",
+                    "retrieved": "profile_1_chunk_0, profile_2_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q02",
+                    "expected_content": "profil-visi-misi",
+                    "retrieved": "profile_2_chunk_0, profile_1_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q03",
+                    "expected_content": "profil-sejarah",
+                    "retrieved": "profile_2_chunk_0, profile_1_chunk_0, program_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q04",
+                    "expected_content": "program-paud",
+                    "retrieved": "program_1_chunk_0, news_4_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q05",
+                    "expected_content": "program-paud",
+                    "retrieved": "program_1_chunk_0, news_4_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q06",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, profile_2_chunk_0, news_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q07",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, news_3_chunk_0, profile_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q08",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, profile_2_chunk_0, news_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q09",
+                    "expected_content": "program-tahfidz",
+                    "retrieved": "program_3_chunk_0, program_1_chunk_0, news_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q10",
+                    "expected_content": "bermain-belajar-paud",
+                    "retrieved": "news_4_chunk_0, agenda_1_chunk_0, program_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q11",
+                    "expected_content": "prestasi-siswa-sd",
+                    "retrieved": "news_3_chunk_0, news_1_chunk_0, news_5_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q12",
+                    "expected_content": "outdoor-learning-fmipa-unsoed",
+                    "retrieved": "news_2_chunk_0, agenda_2_chunk_0, news_5_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q13",
+                    "expected_content": "haflah-akhirussanah-2026",
+                    "retrieved": "news_1_chunk_0, agenda_1_chunk_0, news_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q14",
+                    "expected_content": "sma-khidmat-akhir-semester",
+                    "retrieved": "news_5_chunk_0, announcement_3_chunk_0, agenda_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q15",
+                    "expected_content": "penerimaan-murid-baru-2027-2028",
+                    "retrieved": "announcement_1_chunk_0, announcement_3_chunk_0, announcement_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q16",
+                    "expected_content": "jadwal-pas-ganjil-2026-2027",
+                    "retrieved": "announcement_2_chunk_0, announcement_3_chunk_0, agenda_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q17",
+                    "expected_content": "libur-semester-ganjil",
+                    "retrieved": "announcement_3_chunk_0, announcement_2_chunk_0, agenda_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q18",
+                    "expected_content": "libur-semester-ganjil",
+                    "retrieved": "announcement_3_chunk_0, announcement_2_chunk_0, news_5_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q19",
+                    "expected_content": "agenda-1-open-house-paud-dan-sd",
+                    "retrieved": "agenda_1_chunk_0, program_1_chunk_0, news_4_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q20",
+                    "expected_content": "agenda-1-open-house-paud-dan-sd",
+                    "retrieved": "agenda_1_chunk_0, program_1_chunk_0, announcement_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q21",
+                    "expected_content": "agenda-2-trial-class-smp-boarding-school",
+                    "retrieved": "agenda_2_chunk_0, news_5_chunk_0, announcement_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q22",
+                    "expected_content": "agenda-3-mabit-dan-muhasabah-akhir-semester",
+                    "retrieved": "agenda_3_chunk_0, news_5_chunk_0, announcement_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q23",
+                    "expected_content": "agenda-3-mabit-dan-muhasabah-akhir-semester",
+                    "retrieved": "agenda_3_chunk_0, news_5_chunk_0, announcement_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q24",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, announcement_1_chunk_0, announcement_3_chunk_0",
+                    "hit": "YA"
+                }
+            ]
+        },
+        {
+            "chunk": 800,
+            "overlap": 80,
+            "top_k": 3,
+            "hit_rate": 100,
+            "hits": 24,
+            "total": 24,
+            "avg_retrieval_ms": 4.3,
+            "rows": [
+                {
+                    "id": "Q01",
+                    "expected_content": "profil-visi-misi",
+                    "retrieved": "profile_1_chunk_0, profile_2_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q02",
+                    "expected_content": "profil-visi-misi",
+                    "retrieved": "profile_2_chunk_0, profile_1_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q03",
+                    "expected_content": "profil-sejarah",
+                    "retrieved": "profile_2_chunk_0, profile_1_chunk_0, program_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q04",
+                    "expected_content": "program-paud",
+                    "retrieved": "program_1_chunk_0, news_4_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q05",
+                    "expected_content": "program-paud",
+                    "retrieved": "program_1_chunk_0, news_4_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q06",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, profile_2_chunk_0, news_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q07",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, news_3_chunk_0, profile_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q08",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, profile_2_chunk_0, news_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q09",
+                    "expected_content": "program-tahfidz",
+                    "retrieved": "program_3_chunk_0, program_1_chunk_0, news_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q10",
+                    "expected_content": "bermain-belajar-paud",
+                    "retrieved": "news_4_chunk_0, agenda_1_chunk_0, program_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q11",
+                    "expected_content": "prestasi-siswa-sd",
+                    "retrieved": "news_3_chunk_0, news_1_chunk_0, news_5_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q12",
+                    "expected_content": "outdoor-learning-fmipa-unsoed",
+                    "retrieved": "news_2_chunk_0, agenda_2_chunk_0, news_5_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q13",
+                    "expected_content": "haflah-akhirussanah-2026",
+                    "retrieved": "news_1_chunk_0, agenda_1_chunk_0, news_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q14",
+                    "expected_content": "sma-khidmat-akhir-semester",
+                    "retrieved": "news_5_chunk_0, announcement_3_chunk_0, agenda_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q15",
+                    "expected_content": "penerimaan-murid-baru-2027-2028",
+                    "retrieved": "announcement_1_chunk_0, announcement_3_chunk_0, announcement_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q16",
+                    "expected_content": "jadwal-pas-ganjil-2026-2027",
+                    "retrieved": "announcement_2_chunk_0, announcement_3_chunk_0, agenda_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q17",
+                    "expected_content": "libur-semester-ganjil",
+                    "retrieved": "announcement_3_chunk_0, announcement_2_chunk_0, agenda_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q18",
+                    "expected_content": "libur-semester-ganjil",
+                    "retrieved": "announcement_3_chunk_0, announcement_2_chunk_0, news_5_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q19",
+                    "expected_content": "agenda-1-open-house-paud-dan-sd",
+                    "retrieved": "agenda_1_chunk_0, program_1_chunk_0, news_4_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q20",
+                    "expected_content": "agenda-1-open-house-paud-dan-sd",
+                    "retrieved": "agenda_1_chunk_0, program_1_chunk_0, announcement_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q21",
+                    "expected_content": "agenda-2-trial-class-smp-boarding-school",
+                    "retrieved": "agenda_2_chunk_0, news_5_chunk_0, announcement_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q22",
+                    "expected_content": "agenda-3-mabit-dan-muhasabah-akhir-semester",
+                    "retrieved": "agenda_3_chunk_0, news_5_chunk_0, announcement_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q23",
+                    "expected_content": "agenda-3-mabit-dan-muhasabah-akhir-semester",
+                    "retrieved": "agenda_3_chunk_0, news_5_chunk_0, announcement_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q24",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, announcement_1_chunk_0, announcement_3_chunk_0",
+                    "hit": "YA"
+                }
+            ]
+        },
+        {
+            "chunk": 300,
+            "overlap": 30,
+            "top_k": 3,
+            "hit_rate": 100,
+            "hits": 24,
+            "total": 24,
+            "avg_retrieval_ms": 4.11,
+            "rows": [
+                {
+                    "id": "Q01",
+                    "expected_content": "profil-visi-misi",
+                    "retrieved": "profile_1_chunk_0, profile_2_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q02",
+                    "expected_content": "profil-visi-misi",
+                    "retrieved": "profile_2_chunk_0, profile_1_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q03",
+                    "expected_content": "profil-sejarah",
+                    "retrieved": "profile_2_chunk_0, profile_1_chunk_0, program_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q04",
+                    "expected_content": "program-paud",
+                    "retrieved": "program_1_chunk_0, news_4_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q05",
+                    "expected_content": "program-paud",
+                    "retrieved": "program_1_chunk_0, news_4_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q06",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, profile_2_chunk_0, news_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q07",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, news_3_chunk_0, profile_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q08",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, profile_2_chunk_0, news_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q09",
+                    "expected_content": "program-tahfidz",
+                    "retrieved": "program_3_chunk_0, program_1_chunk_0, news_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q10",
+                    "expected_content": "bermain-belajar-paud",
+                    "retrieved": "news_4_chunk_0, agenda_1_chunk_0, program_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q11",
+                    "expected_content": "prestasi-siswa-sd",
+                    "retrieved": "news_3_chunk_0, news_1_chunk_0, news_5_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q12",
+                    "expected_content": "outdoor-learning-fmipa-unsoed",
+                    "retrieved": "news_2_chunk_0, agenda_2_chunk_0, news_5_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q13",
+                    "expected_content": "haflah-akhirussanah-2026",
+                    "retrieved": "news_1_chunk_0, agenda_1_chunk_0, news_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q14",
+                    "expected_content": "sma-khidmat-akhir-semester",
+                    "retrieved": "news_5_chunk_0, announcement_3_chunk_0, agenda_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q15",
+                    "expected_content": "penerimaan-murid-baru-2027-2028",
+                    "retrieved": "announcement_1_chunk_0, announcement_3_chunk_0, announcement_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q16",
+                    "expected_content": "jadwal-pas-ganjil-2026-2027",
+                    "retrieved": "announcement_2_chunk_0, announcement_3_chunk_0, agenda_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q17",
+                    "expected_content": "libur-semester-ganjil",
+                    "retrieved": "announcement_3_chunk_0, announcement_2_chunk_0, agenda_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q18",
+                    "expected_content": "libur-semester-ganjil",
+                    "retrieved": "announcement_3_chunk_0, announcement_2_chunk_0, news_5_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q19",
+                    "expected_content": "agenda-1-open-house-paud-dan-sd",
+                    "retrieved": "agenda_1_chunk_0, program_1_chunk_0, news_4_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q20",
+                    "expected_content": "agenda-1-open-house-paud-dan-sd",
+                    "retrieved": "agenda_1_chunk_0, program_1_chunk_0, announcement_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q21",
+                    "expected_content": "agenda-2-trial-class-smp-boarding-school",
+                    "retrieved": "agenda_2_chunk_0, news_5_chunk_0, announcement_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q22",
+                    "expected_content": "agenda-3-mabit-dan-muhasabah-akhir-semester",
+                    "retrieved": "agenda_3_chunk_0, news_5_chunk_0, announcement_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q23",
+                    "expected_content": "agenda-3-mabit-dan-muhasabah-akhir-semester",
+                    "retrieved": "agenda_3_chunk_0, news_5_chunk_0, announcement_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q24",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, announcement_1_chunk_0, announcement_3_chunk_0",
+                    "hit": "YA"
+                }
+            ]
+        },
+        {
+            "chunk": 300,
+            "overlap": 30,
+            "top_k": 5,
+            "hit_rate": 100,
+            "hits": 24,
+            "total": 24,
+            "avg_retrieval_ms": 4.6,
+            "rows": [
+                {
+                    "id": "Q01",
+                    "expected_content": "profil-visi-misi",
+                    "retrieved": "profile_1_chunk_0, profile_2_chunk_0, agenda_1_chunk_0, news_2_chunk_0, news_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q02",
+                    "expected_content": "profil-visi-misi",
+                    "retrieved": "profile_2_chunk_0, profile_1_chunk_0, agenda_1_chunk_0, program_2_chunk_0, program_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q03",
+                    "expected_content": "profil-sejarah",
+                    "retrieved": "profile_2_chunk_0, profile_1_chunk_0, program_2_chunk_0, program_3_chunk_0, program_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q04",
+                    "expected_content": "program-paud",
+                    "retrieved": "program_1_chunk_0, news_4_chunk_0, agenda_1_chunk_0, announcement_1_chunk_0, program_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q05",
+                    "expected_content": "program-paud",
+                    "retrieved": "program_1_chunk_0, news_4_chunk_0, agenda_1_chunk_0, announcement_3_chunk_0, announcement_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q06",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, profile_2_chunk_0, news_3_chunk_0, announcement_3_chunk_0, announcement_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q07",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, news_3_chunk_0, profile_2_chunk_0, announcement_1_chunk_0, announcement_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q08",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, profile_2_chunk_0, news_3_chunk_0, announcement_3_chunk_0, program_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q09",
+                    "expected_content": "program-tahfidz",
+                    "retrieved": "program_3_chunk_0, program_1_chunk_0, news_1_chunk_0, program_2_chunk_0, agenda_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q10",
+                    "expected_content": "bermain-belajar-paud",
+                    "retrieved": "news_4_chunk_0, agenda_1_chunk_0, program_1_chunk_0, news_5_chunk_0, news_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q11",
+                    "expected_content": "prestasi-siswa-sd",
+                    "retrieved": "news_3_chunk_0, news_1_chunk_0, news_5_chunk_0, news_2_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q12",
+                    "expected_content": "outdoor-learning-fmipa-unsoed",
+                    "retrieved": "news_2_chunk_0, agenda_2_chunk_0, news_5_chunk_0, announcement_1_chunk_0, program_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q13",
+                    "expected_content": "haflah-akhirussanah-2026",
+                    "retrieved": "news_1_chunk_0, agenda_1_chunk_0, news_3_chunk_0, news_5_chunk_0, agenda_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q14",
+                    "expected_content": "sma-khidmat-akhir-semester",
+                    "retrieved": "news_5_chunk_0, announcement_3_chunk_0, agenda_2_chunk_0, announcement_2_chunk_0, agenda_3_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q15",
+                    "expected_content": "penerimaan-murid-baru-2027-2028",
+                    "retrieved": "announcement_1_chunk_0, announcement_3_chunk_0, announcement_2_chunk_0, agenda_1_chunk_0, program_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q16",
+                    "expected_content": "jadwal-pas-ganjil-2026-2027",
+                    "retrieved": "announcement_2_chunk_0, announcement_3_chunk_0, agenda_3_chunk_0, news_5_chunk_0, agenda_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q17",
+                    "expected_content": "libur-semester-ganjil",
+                    "retrieved": "announcement_3_chunk_0, announcement_2_chunk_0, agenda_3_chunk_0, news_5_chunk_0, agenda_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q18",
+                    "expected_content": "libur-semester-ganjil",
+                    "retrieved": "announcement_3_chunk_0, announcement_2_chunk_0, news_5_chunk_0, agenda_3_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q19",
+                    "expected_content": "agenda-1-open-house-paud-dan-sd",
+                    "retrieved": "agenda_1_chunk_0, program_1_chunk_0, news_4_chunk_0, agenda_2_chunk_0, announcement_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q20",
+                    "expected_content": "agenda-1-open-house-paud-dan-sd",
+                    "retrieved": "agenda_1_chunk_0, program_1_chunk_0, announcement_1_chunk_0, news_4_chunk_0, news_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q21",
+                    "expected_content": "agenda-2-trial-class-smp-boarding-school",
+                    "retrieved": "agenda_2_chunk_0, news_5_chunk_0, announcement_1_chunk_0, news_2_chunk_0, agenda_1_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q22",
+                    "expected_content": "agenda-3-mabit-dan-muhasabah-akhir-semester",
+                    "retrieved": "agenda_3_chunk_0, news_5_chunk_0, announcement_3_chunk_0, program_3_chunk_0, announcement_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q23",
+                    "expected_content": "agenda-3-mabit-dan-muhasabah-akhir-semester",
+                    "retrieved": "agenda_3_chunk_0, news_5_chunk_0, announcement_3_chunk_0, agenda_2_chunk_0, announcement_2_chunk_0",
+                    "hit": "YA"
+                },
+                {
+                    "id": "Q24",
+                    "expected_content": "program-beasiswa-prestasi",
+                    "retrieved": "program_2_chunk_0, announcement_1_chunk_0, announcement_3_chunk_0, announcement_2_chunk_0, news_3_chunk_0",
+                    "hit": "YA"
+                }
+            ]
+        }
+    ]
+}

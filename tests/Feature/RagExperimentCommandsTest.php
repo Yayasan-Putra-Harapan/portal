@@ -18,20 +18,28 @@ class RagExperimentCommandsTest extends TestCase
 
     private string $outputDir;
 
+    private string $originalStoragePath;
+
+    private string $tempStorage;
+
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->outputDir = storage_path('app/rag_evaluation');
+        // Point the storage disk at a throwaway directory so the commands write
+        // their artefacts here instead of clobbering the real storage/app/rag_evaluation.
+        $this->originalStoragePath = $this->app->storagePath();
+        $this->tempStorage = sys_get_temp_dir().'/rag-test-'.uniqid();
+        File::ensureDirectoryExists($this->tempStorage.'/app/rag_evaluation');
+        $this->app->useStoragePath($this->tempStorage);
 
-        // Start from a clean artefact directory so assertions are deterministic.
-        File::deleteDirectory($this->outputDir);
-        File::ensureDirectoryExists($this->outputDir);
+        $this->outputDir = storage_path('app/rag_evaluation');
     }
 
     protected function tearDown(): void
     {
-        File::deleteDirectory($this->outputDir);
+        $this->app->useStoragePath($this->originalStoragePath);
+        File::deleteDirectory($this->tempStorage);
 
         parent::tearDown();
     }
