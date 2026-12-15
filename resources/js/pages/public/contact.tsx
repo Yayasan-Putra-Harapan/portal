@@ -1,9 +1,10 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import { ArrowUpRight } from 'lucide-react';
 import { useRef } from 'react';
 import { PageHero } from '@/components/portal/page-hero';
 import { units, yayasan } from '@/data/portal';
 import { useReveal } from '@/lib/gsap';
+import { show as feedbackShow } from '@/routes/public/feedback';
 
 export default function PublicContact() {
     const scope = useRef<HTMLDivElement>(null);
@@ -88,6 +89,16 @@ export default function PublicContact() {
                             >
                                 Telepon panitia
                             </a>
+                            <Link
+                                href={feedbackShow()}
+                                className="inline-flex items-center gap-2 border border-line px-5 py-3 text-sm transition-colors hover:border-ink"
+                            >
+                                Kirim kritik & saran
+                                <ArrowUpRight
+                                    className="size-4"
+                                    aria-hidden="true"
+                                />
+                            </Link>
                         </div>
                     </div>
 

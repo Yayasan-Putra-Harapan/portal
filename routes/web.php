@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\SsoController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\PortalController;
+use App\Http\Controllers\Public\FeedbackController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -25,6 +26,11 @@ Route::get('/agenda', [PortalController::class, 'agenda'])->name('public.agenda'
 Route::get('/galeri', [PortalController::class, 'gallery'])->name('public.galeri');
 
 Route::get('/kontak', [PortalController::class, 'contact'])->name('public.contact');
+
+Route::get('/masukan', [FeedbackController::class, 'show'])->name('public.feedback.show');
+Route::post('/masukan', [FeedbackController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('public.feedback.store');
 
 Route::post('/chatbot', ChatController::class)
     ->middleware('throttle:20,1')
