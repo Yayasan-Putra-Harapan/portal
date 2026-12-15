@@ -2,9 +2,10 @@ import { Head, Link } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import { useRef } from 'react';
 import { PageHero } from '@/components/portal/page-hero';
+import { UnitFilter, type UnitOption } from '@/components/portal/unit-filter';
 import { formatDate, news } from '@/data/portal';
 import { useReveal } from '@/lib/gsap';
-import { show } from '@/routes/public/berita';
+import { index as beritaIndex, show } from '@/routes/public/berita';
 
 type DbPost = {
     id: number;
@@ -51,7 +52,15 @@ function toCards(posts: DbPost[]): PostCard[] {
     }));
 }
 
-export default function PublicNewsIndex({ posts }: { posts: DbPost[] }) {
+export default function PublicNewsIndex({
+    posts,
+    units = [],
+    unitId = null,
+}: {
+    posts: DbPost[];
+    units?: UnitOption[];
+    unitId?: number | null;
+}) {
     const scope = useRef<HTMLDivElement>(null);
 
     useReveal(scope);
@@ -75,6 +84,16 @@ export default function PublicNewsIndex({ posts }: { posts: DbPost[] }) {
                 title="Kabar dari empat sekolah."
                 lead="Kegiatan belajar, prestasi siswa, dan catatan dari asrama. Semua ditulis dari lingkungan Putra Harapan."
             />
+
+            {units.length > 0 && (
+                <div className="mx-auto flex max-w-6xl justify-end px-5 pt-10">
+                    <UnitFilter
+                        units={units}
+                        current={unitId}
+                        url={beritaIndex.url()}
+                    />
+                </div>
+            )}
 
             {featured && (
                 <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">

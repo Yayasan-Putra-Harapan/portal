@@ -58,6 +58,7 @@ class PortalController extends Controller
         return Inertia::render('public/news-index', [
             'posts' => $this->newsPosts(null, $this->unitFilter($request)),
             'units' => $this->unitOptions(),
+            'unitId' => $this->unitFilter($request),
         ]);
     }
 
@@ -95,6 +96,7 @@ class PortalController extends Controller
         return Inertia::render('public/announcements', [
             'posts' => $this->announcementPosts($this->unitFilter($request)),
             'units' => $this->unitOptions(),
+            'unitId' => $this->unitFilter($request),
         ]);
     }
 
@@ -157,6 +159,7 @@ class PortalController extends Controller
         return Inertia::render('public/agenda', [
             'events' => $events,
             'units' => $this->unitOptions(),
+            'unitId' => $unitId,
         ]);
     }
 

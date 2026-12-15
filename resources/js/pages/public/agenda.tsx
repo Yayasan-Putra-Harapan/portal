@@ -1,8 +1,10 @@
 import { Head } from '@inertiajs/react';
 import { useRef } from 'react';
 import { PageHero } from '@/components/portal/page-hero';
+import { UnitFilter, type UnitOption } from '@/components/portal/unit-filter';
 import { agenda as fallbackAgenda, dateParts } from '@/data/portal';
 import { useReveal } from '@/lib/gsap';
+import { agenda as agendaIndex } from '@/routes/public';
 
 type DbEvent = {
     id: number;
@@ -23,7 +25,15 @@ type AgendaCard = {
     description: string;
 };
 
-export default function PublicAgenda({ events }: { events: DbEvent[] }) {
+export default function PublicAgenda({
+    events,
+    units = [],
+    unitId = null,
+}: {
+    events: DbEvent[];
+    units?: UnitOption[];
+    unitId?: number | null;
+}) {
     const scope = useRef<HTMLDivElement>(null);
 
     useReveal(scope);
@@ -65,6 +75,16 @@ export default function PublicAgenda({ events }: { events: DbEvent[] }) {
                 title="Agenda yayasan dan unit."
                 lead="Kegiatan yang terbuka untuk orang tua, calon siswa, dan masyarakat. Jadwal dapat berubah; konfirmasi melalui panitia bila akan hadir."
             />
+
+            {units.length > 0 && (
+                <div className="mx-auto flex max-w-6xl justify-end px-5 pt-10">
+                    <UnitFilter
+                        units={units}
+                        current={unitId}
+                        url={agendaIndex.url()}
+                    />
+                </div>
+            )}
 
             <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">
                 <div className="space-y-14">

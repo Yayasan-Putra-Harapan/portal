@@ -97,6 +97,22 @@ class PublicContentFromHumasTest extends TestCase
                 ->where('items.0.src', 'https://cdn.example.com/a.jpg'));
     }
 
+    public function test_news_index_forwards_unit_filter_to_humas(): void
+    {
+        $this->get(route('public.berita.index', ['unit_id' => 4]))->assertOk();
+
+        Http::assertSent(fn ($request): bool => str_contains($request->url(), 'publikasi')
+            && str_contains($request->url(), 'unit_id=4'));
+    }
+
+    public function test_agenda_forwards_unit_filter_to_humas(): void
+    {
+        $this->get(route('public.agenda', ['unit_id' => 4]))->assertOk();
+
+        Http::assertSent(fn ($request): bool => str_contains($request->url(), 'agenda')
+            && str_contains($request->url(), 'unit_id=4'));
+    }
+
     public function test_news_detail_uses_humas_body(): void
     {
         $this->get(route('public.berita.show', 'dari-humas'))
