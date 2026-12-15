@@ -43,6 +43,13 @@ return [
         'cache_ttl' => (int) env('MDM_CACHE_TTL', 900),
     ],
 
+    'humas' => [
+        'base_url' => env('HUMAS_BASE_URL', 'https://api-humas.putraharapan.my.id'),
+        'internal_url' => env('HUMAS_INTERNAL_URL', env('HUMAS_BASE_URL', 'https://api-humas.putraharapan.my.id')),
+        'timeout' => (int) env('HUMAS_TIMEOUT', 10),
+        'cache_ttl' => (int) env('HUMAS_CACHE_TTL', 300),
+    ],
+
     'sso' => [
         'base_url' => env('SSO_BASE_URL', 'http://sso.localhost:8000'),
         'internal_url' => env('SSO_INTERNAL_URL', env('SSO_BASE_URL', 'http://sso.localhost:8000')),
