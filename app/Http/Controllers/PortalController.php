@@ -7,7 +7,9 @@ use App\Models\Announcement;
 use App\Models\GalleryItem;
 use App\Models\News;
 use App\Services\HtmlSanitizer;
+use App\Services\HumasClient;
 use App\Services\MdmClient;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -15,6 +17,7 @@ class PortalController extends Controller
 {
     public function __construct(
         private readonly MdmClient $mdm,
+        private readonly HumasClient $humas,
         private readonly HtmlSanitizer $sanitizer,
     ) {}
 
@@ -24,16 +27,8 @@ class PortalController extends Controller
             'facilities' => $this->mdm->facilitySummary(),
             'buildings' => $this->mdm->bangunan(),
             'ekstrakurikulerCount' => count($this->mdm->ekstrakurikuler()),
-            'gallery' => $this->galleryPayload(5),
-            'news' => News::query()
-                ->published()
-                ->orderByDesc('is_pinned')
-                ->orderByDesc('published_at')
-                ->limit(3)
-                ->get()
-                ->map(fn (News $news): array => $this->newsPayload($news))
-                ->values()
-                ->all(),
+            'gallery' => $this->galleryItems(5),
+            'news' => $this->newsPosts(3),
         ]);
     }
 
@@ -58,109 +53,117 @@ class PortalController extends Controller
         ]);
     }
 
-    public function news(): Response
+    public function news(Request $request): Response
     {
         return Inertia::render('public/news-index', [
-            'posts' => News::query()
-                ->published()
-                ->orderByDesc('is_pinned')
-                ->orderByDesc('published_at')
-                ->get()
-                ->map(fn (News $news): array => $this->newsPayload($news))
-                ->values()
-                ->all(),
+            'posts' => $this->newsPosts(null, $this->unitFilter($request)),
+            'units' => $this->unitOptions(),
         ]);
     }
 
     public function newsShow(string $slug): Response
     {
-        $news = News::query()->published()->where('slug', $slug)->first();
+        $post = null;
+        $related = [];
+
+        if ($this->humas->enabled()) {
+            $found = $this->humas->publication($slug);
+
+            if ($found !== null) {
+                $post = [...$this->withoutBody([$found])[0], 'body_html' => $this->sanitizer->clean($found['body'])];
+                $related = $this->relatedNews($slug);
+            }
+        }
+
+        if ($post === null) {
+            $news = News::query()->published()->where('slug', $slug)->first();
+
+            $post = $news ? [...$this->newsPayload($news), 'body_html' => $this->sanitizer->clean($news->body)] : null;
+            $related = $news ? $this->relatedNewsFromDatabase($news, false) : [];
+        }
 
         return Inertia::render('public/post-show', [
             'slug' => $slug,
             'kind' => 'berita',
-            'post' => $news ? [...$this->newsPayload($news), 'body_html' => $this->sanitizer->clean($news->body)] : null,
-            'related' => $news
-                ? News::query()
-                    ->published()
-                    ->whereKeyNot($news->getKey())
-                    ->latest('published_at')
-                    ->limit(2)
-                    ->get()
-                    ->map(fn (News $item): array => $this->newsPayload($item))
-                    ->values()
-                    ->all()
-                : [],
+            'post' => $post,
+            'related' => $related,
         ]);
     }
 
-    public function announcements(): Response
+    public function announcements(Request $request): Response
     {
         return Inertia::render('public/announcements', [
-            'posts' => Announcement::query()
-                ->published()
-                ->where(fn ($query) => $query->whereNull('expires_at')->orWhere('expires_at', '>', now()))
-                ->orderByDesc('is_pinned')
-                ->orderByDesc('published_at')
-                ->get()
-                ->map(fn (Announcement $item): array => $this->announcementPayload($item))
-                ->values()
-                ->all(),
+            'posts' => $this->announcementPosts($this->unitFilter($request)),
+            'units' => $this->unitOptions(),
         ]);
     }
 
     public function announcementShow(string $slug): Response
     {
-        $announcement = Announcement::query()->published()->where('slug', $slug)->first();
+        $post = null;
+        $related = [];
+
+        if ($this->humas->enabled()) {
+            $found = $this->humas->publication($slug);
+
+            if ($found !== null) {
+                $post = [...$this->withoutBody([$found])[0], 'body_html' => $this->sanitizer->clean($found['body'])];
+                $related = $this->relatedAnnouncements($slug);
+            }
+        }
+
+        if ($post === null) {
+            $announcement = Announcement::query()->published()->where('slug', $slug)->first();
+
+            $post = $announcement ? [...$this->announcementPayload($announcement), 'body_html' => $this->sanitizer->clean($announcement->body)] : null;
+            $related = $announcement ? $this->relatedNewsFromDatabase($announcement, true) : [];
+        }
 
         return Inertia::render('public/post-show', [
             'slug' => $slug,
             'kind' => 'pengumuman',
-            'post' => $announcement
-                ? [...$this->announcementPayload($announcement), 'body_html' => $this->sanitizer->clean($announcement->body)]
-                : null,
-            'related' => $announcement
-                ? Announcement::query()
-                    ->published()
-                    ->whereKeyNot($announcement->getKey())
-                    ->latest('published_at')
-                    ->limit(2)
-                    ->get()
-                    ->map(fn (Announcement $item): array => $this->announcementPayload($item))
-                    ->values()
-                    ->all()
-                : [],
+            'post' => $post,
+            'related' => $related,
         ]);
     }
 
-    public function agenda(): Response
+    public function agenda(Request $request): Response
     {
-        $events = AgendaEvent::query()
-            ->published()
-            ->orderBy('event_starts_at')
-            ->get()
-            ->map(fn (AgendaEvent $event): array => [
-                'id' => $event->id,
-                'title' => $event->title,
-                'date' => $event->event_starts_at->toDateString(),
-                'time' => $event->event_starts_at->format('H.i'),
-                'end_time' => $event->event_ends_at?->format('H.i'),
-                'location' => $event->event_location,
-                'unit' => $event->unit,
-                'description' => $event->excerpt ?? strip_tags($event->body),
-            ])
-            ->values()
-            ->all();
+        $unitId = $this->unitFilter($request);
+
+        $events = $this->humas->enabled()
+            ? $this->humas->agenda($unitId !== null ? ['unit_id' => $unitId] : [])
+            : [];
+
+        if ($events === []) {
+            $events = AgendaEvent::query()
+                ->published()
+                ->orderBy('event_starts_at')
+                ->get()
+                ->map(fn (AgendaEvent $event): array => [
+                    'id' => $event->id,
+                    'title' => $event->title,
+                    'date' => $event->event_starts_at->toDateString(),
+                    'time' => $event->event_starts_at->format('H.i'),
+                    'end_time' => $event->event_ends_at?->format('H.i'),
+                    'location' => $event->event_location,
+                    'unit' => $event->unit,
+                    'description' => $event->excerpt ?? strip_tags($event->body),
+                ])
+                ->values()
+                ->all();
+        }
 
         return Inertia::render('public/agenda', [
             'events' => $events,
+            'units' => $this->unitOptions(),
         ]);
     }
 
     public function gallery(): Response
     {
         return Inertia::render('public/gallery', [
-            'items' => $this->galleryPayload(),
+            'items' => $this->galleryItems(),
         ]);
     }
 
@@ -170,10 +173,80 @@ class PortalController extends Controller
     }
 
     /**
+     * Publications used as "berita" (excludes pengumuman), from Humas with a
+     * database fallback when Humas is disabled or returns nothing.
+     *
      * @return array<int, array<string, mixed>>
      */
-    private function galleryPayload(?int $limit = null): array
+    private function newsPosts(?int $limit = null, ?int $unitId = null): array
     {
+        if ($this->humas->enabled()) {
+            $query = array_filter([
+                'unit_id' => $unitId,
+                'per_page' => $limit,
+            ], fn ($value): bool => $value !== null);
+
+            $rows = array_values(array_filter(
+                $this->humas->publications($query),
+                fn (array $row): bool => ($row['category'] ?? '') !== 'pengumuman',
+            ));
+
+            if ($rows !== []) {
+                return $this->withoutBody($limit !== null ? array_slice($rows, 0, $limit) : $rows);
+            }
+        }
+
+        $query = News::query()->published()->orderByDesc('is_pinned')->orderByDesc('published_at');
+
+        if ($limit !== null) {
+            $query->limit($limit);
+        }
+
+        return $query->get()->map(fn (News $news): array => $this->newsPayload($news))->values()->all();
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function announcementPosts(?int $unitId = null): array
+    {
+        if ($this->humas->enabled()) {
+            $rows = $this->humas->publications(array_filter([
+                'unit_id' => $unitId,
+                'jenis' => 'Pengumuman',
+            ], fn ($value): bool => $value !== null));
+
+            if ($rows !== []) {
+                return $this->withoutBody($rows);
+            }
+        }
+
+        return Announcement::query()
+            ->published()
+            ->where(fn ($query) => $query->whereNull('expires_at')->orWhere('expires_at', '>', now()))
+            ->orderByDesc('is_pinned')
+            ->orderByDesc('published_at')
+            ->get()
+            ->map(fn (Announcement $item): array => $this->announcementPayload($item))
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Gallery items from Humas, falling back to the local gallery table.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function galleryItems(?int $limit = null): array
+    {
+        if ($this->humas->enabled()) {
+            $items = $this->humas->gallery($limit !== null ? ['per_page' => $limit] : []);
+
+            if ($items !== []) {
+                return $limit !== null ? array_slice($items, 0, $limit) : $items;
+            }
+        }
+
         return GalleryItem::query()
             ->published()
             ->orderBy('sort_order')
@@ -200,6 +273,80 @@ class PortalController extends Controller
             ->filter()
             ->values()
             ->all();
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function relatedNews(string $slug): array
+    {
+        $rows = array_values(array_filter(
+            $this->humas->publications(),
+            fn (array $row): bool => ($row['slug'] ?? '') !== $slug && ($row['category'] ?? '') !== 'pengumuman',
+        ));
+
+        return $this->withoutBody(array_slice($rows, 0, 2));
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function relatedAnnouncements(string $slug): array
+    {
+        $rows = array_values(array_filter(
+            $this->humas->publications(['jenis' => 'Pengumuman']),
+            fn (array $row): bool => ($row['slug'] ?? '') !== $slug,
+        ));
+
+        return $this->withoutBody(array_slice($rows, 0, 2));
+    }
+
+    /**
+     * Remove the raw body from list payloads (only detail views need it).
+     *
+     * @param  array<int, array<string, mixed>>  $rows
+     * @return array<int, array<string, mixed>>
+     */
+    private function withoutBody(array $rows): array
+    {
+        return array_map(function (array $row): array {
+            unset($row['body']);
+
+            return $row;
+        }, array_values($rows));
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function relatedNewsFromDatabase(News|Announcement $current, bool $announcement): array
+    {
+        $query = $announcement ? Announcement::query() : News::query();
+
+        return $query
+            ->published()
+            ->whereKeyNot($current->getKey())
+            ->latest('published_at')
+            ->limit(2)
+            ->get()
+            ->map(fn ($item): array => $announcement ? $this->announcementPayload($item) : $this->newsPayload($item))
+            ->values()
+            ->all();
+    }
+
+    private function unitFilter(Request $request): ?int
+    {
+        $value = $request->query('unit_id');
+
+        return is_numeric($value) ? (int) $value : null;
+    }
+
+    /**
+     * @return array<int, array{id:int, kode:string, nama:string, jenjang:string}>
+     */
+    private function unitOptions(): array
+    {
+        return $this->humas->enabled() ? $this->humas->units() : [];
     }
 
     /**

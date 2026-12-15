@@ -234,7 +234,17 @@ class HumasClient
 
         $data = $response->json('data');
 
-        return is_array($data) ? $data : [];
+        if (! is_array($data)) {
+            return [];
+        }
+
+        if (array_is_list($data)) {
+            $first = $data[0] ?? null;
+
+            return is_array($first) ? $first : [];
+        }
+
+        return $data;
     }
 
     /**
