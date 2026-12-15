@@ -133,11 +133,9 @@ class PortalController extends Controller
     {
         $unitId = $this->unitFilter($request);
 
-        $events = $this->humas->enabled()
-            ? $this->humas->agenda($unitId !== null ? ['unit_id' => $unitId] : [])
-            : [];
-
-        if ($events === []) {
+        if ($this->humas->enabled()) {
+            $events = $this->humas->agenda($unitId !== null ? ['unit_id' => $unitId] : []);
+        } else {
             $events = AgendaEvent::query()
                 ->published()
                 ->orderBy('event_starts_at')
@@ -194,9 +192,7 @@ class PortalController extends Controller
                 fn (array $row): bool => ($row['category'] ?? '') !== 'pengumuman',
             ));
 
-            if ($rows !== []) {
-                return $this->withoutBody($limit !== null ? array_slice($rows, 0, $limit) : $rows);
-            }
+            return $this->withoutBody($limit !== null ? array_slice($rows, 0, $limit) : $rows);
         }
 
         $query = News::query()->published()->orderByDesc('is_pinned')->orderByDesc('published_at');
@@ -219,9 +215,7 @@ class PortalController extends Controller
                 'jenis' => 'Pengumuman',
             ], fn ($value): bool => $value !== null));
 
-            if ($rows !== []) {
-                return $this->withoutBody($rows);
-            }
+            return $this->withoutBody($rows);
         }
 
         return Announcement::query()
@@ -245,9 +239,7 @@ class PortalController extends Controller
         if ($this->humas->enabled()) {
             $items = $this->humas->gallery($limit !== null ? ['per_page' => $limit] : []);
 
-            if ($items !== []) {
-                return $limit !== null ? array_slice($items, 0, $limit) : $items;
-            }
+            return $limit !== null ? array_slice($items, 0, $limit) : $items;
         }
 
         return GalleryItem::query()

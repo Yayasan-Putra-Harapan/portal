@@ -22,6 +22,34 @@ class HumasClientTest extends TestCase
         ]);
     }
 
+    public function test_unwraps_paginated_publication_list(): void
+    {
+        Http::fake([
+            'api-humas.test/api/public/publikasi*' => Http::response([
+                'status' => 'success',
+                'data' => [
+                    'current_page' => 1,
+                    'data' => [[
+                        'id' => 4,
+                        'slug' => 'dari-paginator',
+                        'judul_publikasi' => 'Dari Paginator',
+                        'isi_publikasi' => 'Isi.',
+                        'jenis_publikasi' => 'Berita',
+                        'gambar_url' => null,
+                        'published_at' => '2026-12-14T07:03:05+00:00',
+                    ]],
+                    'total' => 1,
+                ],
+            ], 200),
+        ]);
+
+        $rows = app(HumasClient::class)->publications();
+
+        $this->assertCount(1, $rows);
+        $this->assertSame('Dari Paginator', $rows[0]['title']);
+        $this->assertSame('berita', $rows[0]['category']);
+    }
+
     public function test_maps_publications_to_portal_shape(): void
     {
         Http::fake([

@@ -210,6 +210,15 @@ class HumasClient
             throw new \RuntimeException("Humas returned no data for [{$resource}].");
         }
 
+        // Paginated endpoints wrap the list in a Laravel paginator object
+        // (`data.data`), while simple endpoints return a plain list.
+        if (isset($data['data']) && is_array($data['data'])) {
+            /** @var list<array<string, mixed>> $inner */
+            $inner = array_values(array_filter($data['data'], 'is_array'));
+
+            return $inner;
+        }
+
         if (array_is_list($data)) {
             /** @var list<array<string, mixed>> $data */
             return array_values(array_filter($data, 'is_array'));

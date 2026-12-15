@@ -104,7 +104,11 @@ class SyncHumasContent extends Command
             return Carbon::now();
         }
 
-        $clock = $time !== null ? str_replace('.', ':', $time) : '00:00';
+        $clock = '00:00';
+
+        if ($time !== null && preg_match('/(\d{1,2})[.:](\d{2})/', $time, $matches) === 1) {
+            $clock = sprintf('%02d:%s', (int) $matches[1], $matches[2]);
+        }
 
         try {
             return Carbon::parse(trim($date.' '.$clock));

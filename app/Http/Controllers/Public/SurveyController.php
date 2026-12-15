@@ -118,7 +118,7 @@ class SurveyController extends Controller
 
             $questions[] = [
                 'key' => (string) ($question['id'] ?? $question['kode'] ?? 'q'.($index + 1)),
-                'label' => (string) ($question['pertanyaan'] ?? $question['label'] ?? $question['question'] ?? ''),
+                'label' => (string) ($question['teks'] ?? $question['pertanyaan'] ?? $question['label'] ?? $question['question'] ?? ''),
                 'type' => strtolower((string) ($question['tipe'] ?? $question['type'] ?? 'teks')),
             ];
         }

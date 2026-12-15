@@ -14,6 +14,8 @@ import {
 } from '@/routes/public';
 import { index as beritaIndex } from '@/routes/public/berita';
 import { index as pengumumanIndex } from '@/routes/public/pengumuman';
+import { show as feedbackShow } from '@/routes/public/feedback';
+import { index as surveyIndex } from '@/actions/App/Http/Controllers/Public/SurveyController';
 
 const profilLinks = [
     { label: 'Tentang Yayasan', href: profil() },
@@ -26,6 +28,8 @@ const informasiLinks = [
     { label: 'Pengumuman', href: pengumumanIndex() },
     { label: 'Agenda', href: agenda() },
     { label: 'Galeri', href: galeri() },
+    { label: 'Survei Layanan', href: surveyIndex.url() },
+    { label: 'Kritik & Saran', href: feedbackShow() },
 ];
 
 const collagePhotos = [

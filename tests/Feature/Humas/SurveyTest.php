@@ -31,8 +31,8 @@ class SurveyTest extends TestCase
                     'id' => 5,
                     'judul' => 'Survei Layanan',
                     'pertanyaan' => [
-                        ['id' => 'q1', 'pertanyaan' => 'Kepuasan layanan', 'tipe' => 'rating'],
-                        ['id' => 'q2', 'pertanyaan' => 'Saran perbaikan', 'tipe' => 'teks'],
+                        ['id' => 'q1', 'teks' => 'Kepuasan layanan', 'tipe' => 'rating'],
+                        ['id' => 'q2', 'teks' => 'Saran perbaikan', 'tipe' => 'teks'],
                     ],
                 ]],
             ], 200),
@@ -58,6 +58,7 @@ class SurveyTest extends TestCase
                 ->where('survey.id', 5)
                 ->has('survey.questions', 2)
                 ->where('survey.questions.0.key', 'q1')
+                ->where('survey.questions.0.label', 'Kepuasan layanan')
                 ->where('survey.questions.0.type', 'rating'));
     }
 
