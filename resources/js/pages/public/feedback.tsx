@@ -26,19 +26,10 @@ const trustBadges = [
     { icon: MessagesSquare, label: 'Kontak opsional' },
 ];
 
-const steps = [
-    {
-        title: 'Masukan diterima',
-        body: 'Tercatat otomatis sebagai interaksi di Modul Humas yayasan.',
-    },
-    {
-        title: 'Diteruskan ke unit',
-        body: 'Bila Anda memilih unit, masukan diteruskan ke Humas unit terkait.',
-    },
-    {
-        title: 'Ditindaklanjuti',
-        body: 'Tim Humas meninjau dan menindaklanjuti sesuai kebutuhan.',
-    },
+const tips = [
+    'Sebutkan unit atau kegiatan yang Anda maksud',
+    'Tuliskan waktu atau kejadian bila relevan',
+    'Sampaikan dengan ringkas, jelas, dan sopan',
 ];
 
 const fieldBase =
@@ -100,25 +91,28 @@ export default function PublicFeedback({ units, jenis }: Props) {
                         className="lg:sticky lg:top-28 lg:self-start"
                     >
                         <p className="text-xs font-semibold tracking-[0.18em] text-ink/40 uppercase">
-                            Setelah Anda mengirim
+                            Ruang untuk setiap suara
                         </p>
-                        <ol className="mt-5 space-y-6">
-                            {steps.map((step, index) => (
-                                <li key={step.title} className="flex gap-4">
-                                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-line bg-bone font-display text-sm text-forest">
-                                        {index + 1}
-                                    </span>
-                                    <div>
-                                        <p className="font-medium text-ink">
-                                            {step.title}
-                                        </p>
-                                        <p className="mt-1 text-sm leading-relaxed text-ink/60">
-                                            {step.body}
-                                        </p>
-                                    </div>
+                        <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight md:text-4xl">
+                            Setiap masukan berarti bagi kami.
+                        </h2>
+                        <p className="mt-4 text-sm leading-relaxed text-ink/65">
+                            Kritik, saran, keluhan, maupun pertanyaan membantu
+                            kami menjaga mutu layanan pendidikan. Silakan
+                            sampaikan dengan bahasa yang jelas dan sopan.
+                        </p>
+
+                        <ul className="mt-6 space-y-3">
+                            {tips.map((tip) => (
+                                <li
+                                    key={tip}
+                                    className="flex items-start gap-2.5 text-sm text-ink/70"
+                                >
+                                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-moss" />
+                                    {tip}
                                 </li>
                             ))}
-                        </ol>
+                        </ul>
 
                         <div className="mt-8 rounded-2xl border border-line bg-sand/50 p-5">
                             <p className="flex items-center gap-2 text-sm font-medium text-forest-deep">
