@@ -20,6 +20,7 @@ class SurveyController extends Controller
         $surveys = array_map(fn (array $survey): array => [
             'id' => (int) ($survey['id'] ?? 0),
             'title' => (string) ($survey['judul'] ?? $survey['nama'] ?? 'Survei'),
+            'description' => $survey['deskripsi'] ?? null,
             'questions' => count($this->questions($survey)),
         ], $this->humas->surveys($unitId));
 
