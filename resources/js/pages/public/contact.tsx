@@ -5,6 +5,7 @@ import { PageHero } from '@/components/portal/page-hero';
 import { units, yayasan } from '@/data/portal';
 import { useReveal } from '@/lib/gsap';
 import { show as feedbackShow } from '@/routes/public/feedback';
+import { index as surveyIndex } from '@/actions/App/Http/Controllers/Public/SurveyController';
 
 export default function PublicContact() {
     const scope = useRef<HTMLDivElement>(null);
@@ -94,6 +95,16 @@ export default function PublicContact() {
                                 className="inline-flex items-center gap-2 border border-line px-5 py-3 text-sm transition-colors hover:border-ink"
                             >
                                 Kirim kritik & saran
+                                <ArrowUpRight
+                                    className="size-4"
+                                    aria-hidden="true"
+                                />
+                            </Link>
+                            <Link
+                                href={surveyIndex.url()}
+                                className="inline-flex items-center gap-2 border border-line px-5 py-3 text-sm transition-colors hover:border-ink"
+                            >
+                                Isi survei layanan
                                 <ArrowUpRight
                                     className="size-4"
                                     aria-hidden="true"

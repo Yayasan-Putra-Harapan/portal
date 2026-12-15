@@ -23,6 +23,8 @@ class PublicPortalTest extends TestCase
             'public.agenda' => 'public/agenda',
             'public.galeri' => 'public/gallery',
             'public.contact' => 'public/contact',
+            'public.feedback.show' => 'public/feedback',
+            'public.survey.index' => 'public/survey-index',
         ];
 
         foreach ($expected as $route => $component) {

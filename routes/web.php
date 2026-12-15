@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\SsoController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\PortalController;
 use App\Http\Controllers\Public\FeedbackController;
+use App\Http\Controllers\Public\SurveyController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -31,6 +32,13 @@ Route::get('/masukan', [FeedbackController::class, 'show'])->name('public.feedba
 Route::post('/masukan', [FeedbackController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('public.feedback.store');
+
+Route::get('/survei', [SurveyController::class, 'index'])->name('public.survey.index');
+Route::get('/survei/{id}', [SurveyController::class, 'show'])->whereNumber('id')->name('public.survey.show');
+Route::post('/survei/{id}/respon', [SurveyController::class, 'submit'])
+    ->whereNumber('id')
+    ->middleware('throttle:10,1')
+    ->name('public.survey.submit');
 
 Route::post('/chatbot', ChatController::class)
     ->middleware('throttle:20,1')
