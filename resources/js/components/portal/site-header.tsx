@@ -12,6 +12,8 @@ import { cn } from '@/lib/utils';
 import { home } from '@/routes';
 import { index as beritaIndex } from '@/routes/public/berita';
 import { index as pengumumanIndex } from '@/routes/public/pengumuman';
+import { show as feedbackShow } from '@/routes/public/feedback';
+import { index as surveyIndex } from '@/actions/App/Http/Controllers/Public/SurveyController';
 import {
     agenda,
     contact,
@@ -58,6 +60,21 @@ const navEntries: NavEntry[] = [
             },
             { label: 'Agenda', href: agenda(), match: '/agenda' },
             { label: 'Galeri', href: galeri(), match: '/galeri' },
+        ],
+    },
+    {
+        label: 'Layanan',
+        items: [
+            {
+                label: 'Survei Layanan',
+                href: surveyIndex(),
+                match: '/survei',
+            },
+            {
+                label: 'Kritik & Saran',
+                href: feedbackShow(),
+                match: '/masukan',
+            },
         ],
     },
     { label: 'Kontak', href: contact(), match: '/kontak' },
