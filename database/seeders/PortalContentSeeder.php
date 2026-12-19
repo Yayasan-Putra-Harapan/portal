@@ -4,6 +4,9 @@ namespace Database\Seeders;
 
 use App\Models\AgendaEvent;
 use App\Models\Announcement;
+use App\Models\ContactSetting;
+use App\Models\EducationUnit;
+use App\Models\FoundationProfile;
 use App\Models\News;
 use App\Models\ProfilePage;
 use App\Models\Program;
@@ -20,8 +23,112 @@ class PortalContentSeeder extends Seeder
         $this->seedNews();
         $this->seedAnnouncements();
         $this->seedAgenda();
+        $this->seedEducationUnits();
         $this->seedPrograms();
+        $this->seedAdditionalPrograms();
         $this->seedProfile();
+        $this->seedFoundationProfile();
+        $this->seedContactSetting();
+    }
+
+    private function seedEducationUnits(): void
+    {
+        $defaults = EducationUnit::defaults();
+
+        EducationUnit::query()
+            ->whereNotIn('slug', array_column($defaults, 'slug'))
+            ->delete();
+
+        foreach ($defaults as $unit) {
+            EducationUnit::updateOrCreate(['slug' => $unit['slug']], $unit);
+        }
+    }
+
+    private function seedAdditionalPrograms(): void
+    {
+        $programs = [
+            [
+                'slug' => 'boarding-school',
+                'title' => 'Boarding School',
+                'unit' => 'SMP Boarding · SMA Boarding',
+                'level' => 'smp',
+                'sort_order' => 4,
+                'excerpt' => 'Asrama terarah untuk SMP dan SMA dengan ritme belajar, ibadah, dan kemandirian.',
+                'body' => [
+                    'Asrama Putra Harapan mengatur waktu belajar, ibadah, makan, dan istirahat dalam ritme yang jelas. Pendamping asrama tinggal bersama siswa dan berkoordinasi dengan wali kelas serta orang tua.',
+                    'Kemandirian dibangun lewat tugas harian, kebersihan kamar, dan kegiatan bersama. Setiap pekan ada ruang evaluasi untuk mendengar dan memperbaiki.',
+                ],
+            ],
+            [
+                'slug' => 'karakter-kepemimpinan',
+                'title' => 'Karakter dan Kepemimpinan',
+                'unit' => 'SD · SMP · SMA',
+                'level' => 'sd',
+                'sort_order' => 5,
+                'excerpt' => 'Adab, tanggung jawab, dan keberanian memimpin dilatih melalui kegiatan nyata.',
+                'body' => [
+                    'Kepemimpinan tidak hanya dipelajari di ruang kelas. Siswa mengambil peran dalam organisasi, kepanitiaan, dan kegiatan sosial di lingkungan sekolah.',
+                    'Pembiasaan adab berjalan bersama: senyum, sapa, salam, antre, menjaga kebersihan, dan menghormati yang lebih tua.',
+                ],
+            ],
+            [
+                'slug' => 'literasi-numerasi',
+                'title' => 'Literasi dan Numerasi',
+                'unit' => 'SD · SMP · SMA',
+                'level' => 'sd',
+                'sort_order' => 6,
+                'excerpt' => 'Membaca, menulis, dan bernalar angka menjadi kebiasaan lintas mata pelajaran.',
+                'body' => [
+                    'Sekolah menjalankan program literasi harian dengan bacaan yang dipilih sesuai jenjang. Guru mata pelajaran ikut mengaitkan bacaan dengan materi yang sedang dipelajari.',
+                    'Numerasi dilatih lewat soal kontekstual dan proyek sederhana, bukan hanya latihan rumus. Hasilnya dipantau untuk menentukan pendampingan berikutnya.',
+                ],
+            ],
+            [
+                'slug' => 'sains-teknologi',
+                'title' => 'Sains, Coding, dan Robotik',
+                'unit' => 'SMP · SMA',
+                'level' => 'sma',
+                'sort_order' => 7,
+                'excerpt' => 'Belajar sains dengan praktik, lalu merangkainya lewat coding dan proyek teknologi.',
+                'body' => [
+                    'Siswa mengunjungi laboratorium dan kampus untuk melihat sains bekerja. Pengalaman itu dibawa kembali ke kelas menjadi proyek, laporan, dan diskusi.',
+                    'Kelas coding dan robotik tersedia sebagai ekstrakurikuler di SMP dan SMA. Fokusnya pada logika, kerja tim, dan keberanian mencoba.',
+                ],
+            ],
+        ];
+
+        foreach ($programs as $item) {
+            Program::updateOrCreate(
+                ['slug' => $item['slug']],
+                [
+                    'title' => $item['title'],
+                    'unit' => $item['unit'],
+                    'level' => $item['level'],
+                    'sort_order' => $item['sort_order'],
+                    'excerpt' => $item['excerpt'],
+                    'body' => $this->html($item['body']),
+                    'is_published' => true,
+                    'published_at' => now(),
+                    'indexing_status' => 'pending',
+                ],
+            );
+        }
+    }
+
+    private function seedFoundationProfile(): void
+    {
+        FoundationProfile::query()->firstOrCreate(
+            ['id' => 1],
+            FoundationProfile::defaults(),
+        );
+    }
+
+    private function seedContactSetting(): void
+    {
+        ContactSetting::query()->firstOrCreate(
+            ['id' => 1],
+            ContactSetting::defaults(),
+        );
     }
 
     private function seedNews(): void
@@ -90,7 +197,7 @@ class PortalContentSeeder extends Seeder
     private function seedPrograms(): void
     {
         $programs = [
-            ['slug' => 'program-paud', 'title' => 'Program Pendidikan Anak Usia Dini (PAUD)', 'unit' => 'PAUD', 'level' => 'paud', 'sort_order' => 1, 'body' => 'Program PAUD melayani anak usia 4 sampai 6 tahun. Kegiatan berlangsung Senin sampai Jumat pukul 07.30 sampai 10.30 WIB.'],
+            ['slug' => 'program-paud', 'title' => 'Program Pendidikan Anak Usia Dini (PAUD)', 'unit' => 'TPA · PG · TK', 'level' => 'paud', 'sort_order' => 1, 'body' => 'Program PAUD melayani anak usia 4 sampai 6 tahun. Kegiatan berlangsung Senin sampai Jumat pukul 07.30 sampai 10.30 WIB.'],
             ['slug' => 'program-beasiswa-prestasi', 'title' => 'Program Beasiswa Prestasi', 'unit' => 'Yayasan', 'level' => 'yayasan', 'sort_order' => 2, 'body' => 'Beasiswa diberikan kepada siswa dengan rata-rata nilai rapor minimal 85 dan penghasilan orang tua di bawah UMR. Beasiswa menanggung biaya SPP selama satu tahun ajaran.'],
             ['slug' => 'program-tahfidz', 'title' => 'Program Tahfidz Qur’an', 'unit' => 'SMP', 'level' => 'smp', 'sort_order' => 3, 'body' => 'Pembinaan hafalan Qur’an berjenjang dengan pendampingan musyrif asrama dan setoran rutin harian.'],
         ];

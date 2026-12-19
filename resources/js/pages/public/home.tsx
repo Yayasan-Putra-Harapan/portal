@@ -1,18 +1,11 @@
 import type { MdmBangunan, MdmFacilities } from '@/types/mdm';
-import { Head, Link } from '@inertiajs/react';
+import type { PortalProgram } from '@/types/portal';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useRef } from 'react';
 import { PortalGallery, type GalleryItem } from '@/components/portal/gallery';
 import { UnitSwitcher } from '@/components/portal/unit-switcher';
-import {
-    agenda,
-    formatDate,
-    ppdb,
-    ppdbUrl,
-    programs,
-    units,
-    yayasan,
-} from '@/data/portal';
+import { agenda, formatDate, ppdb, yayasan } from '@/data/portal';
 import {
     gsap,
     prefersReducedMotion,
@@ -46,6 +39,7 @@ type Props = {
     ekstrakurikulerCount?: number;
     gallery?: GalleryItem[];
     news?: HomePost[];
+    programs?: PortalProgram[];
 };
 
 const gallery: GalleryItem[] = [
@@ -83,20 +77,21 @@ export default function PublicHome({
     ekstrakurikulerCount = 0,
     gallery: galleryItems = [],
     news = [],
+    programs = [],
 }: Props) {
+    const { portalUnits: units, contact } = usePage().props;
     const [featured, ...rest] = news;
     const gallerySource = galleryItems.length > 0 ? galleryItems : gallery;
     const scope = useRef<HTMLDivElement>(null);
     const heroRef = useRef<HTMLElement>(null);
 
     /**
-     * Public counters. Extracurricular and facility numbers come from MDM so
-     * they stay in sync with the yayasan master data; the student count and
-     * the four-level framing are curated copy for the public portal, which
-     * groups MDM's seven units into PAUD, SD, SMP, and SMA.
+     * Public counters. Unit, extracurricular, and facility numbers come from
+     * the portal units and MDM so they stay in sync with the yayasan master
+     * data; the student count is curated copy for the public portal.
      */
     const homeStats = [
-        { value: '4', label: 'jenjang pendidikan' },
+        { value: String(units.length), label: 'unit pendidikan' },
         {
             value: String(facilities?.bangunan ?? buildings.length),
             label: 'gedung sekolah dan asrama',
@@ -164,7 +159,7 @@ export default function PublicHome({
             <Head title="Yayasan Pendidikan Islam Putra Harapan">
                 <meta
                     name="description"
-                    content="Portal resmi Yayasan Pendidikan Islam Putra Harapan Purwokerto: PAUD, SD, SMP, dan SMA Boarding School dalam satu lingkaran pendidikan."
+                    content="Portal resmi Yayasan Pendidikan Islam Putra Harapan Purwokerto: TPA, PG, TK, SD, SMP, SMP Boarding, SMA, dan SMA Boarding School dalam satu lingkaran pendidikan."
                 />
             </Head>
 
@@ -211,7 +206,7 @@ export default function PublicHome({
                     </p>
                     <div className="mt-8 flex flex-wrap gap-3">
                         <a
-                            href={ppdbUrl}
+                            href={contact.ppdb_url}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 rounded-full bg-brass px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-bone"
@@ -245,7 +240,7 @@ export default function PublicHome({
                             >
                                 <img
                                     src={unit.photo}
-                                    alt={unit.photoAlt}
+                                    alt={unit.photoAlt ?? ''}
                                     loading="lazy"
                                     className="absolute inset-0 -z-10 size-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                                 />
@@ -273,18 +268,19 @@ export default function PublicHome({
                         data-reveal
                         className="max-w-md font-display text-3xl leading-tight tracking-tight md:text-5xl"
                     >
-                        Satu yayasan, empat sekolah.
+                        Satu yayasan, delapan unit.
                     </h2>
                     <div
                         data-reveal
                         className="space-y-6 text-base leading-relaxed text-ink/75 md:text-lg"
                     >
                         <p>
-                            Yayasan Pendidikan Islam Putra Harapan menaungi
-                            PAUD, SD, SMP, dan SMA Boarding School di Purwokerto
-                            Barat. Setiap unit punya ritme dan programnya
-                            sendiri, tetapi semuanya berdiri di atas pembiasaan
-                            yang sama: ibadah, adab, dan rasa ingin tahu.
+                            Yayasan Pendidikan Islam Putra Harapan menaungi TPA,
+                            PG, TK, SD, SMP, SMP Boarding, SMA, dan SMA Boarding
+                            School di Purwokerto Barat. Setiap unit punya ritme
+                            dan programnya sendiri, tetapi semuanya berdiri di
+                            atas pembiasaan yang sama: ibadah, adab, dan rasa
+                            ingin tahu.
                         </p>
                         <p>
                             Anak tidak berpindah dunia ketika naik jenjang.
@@ -331,7 +327,7 @@ export default function PublicHome({
                         </h2>
                         <p className="mt-4 text-base leading-relaxed text-ink/70">
                             Setiap jenjang punya usia, program, dan alamat yang
-                            berbeda. Bandingkan keempatnya di satu tempat.
+                            berbeda. Bandingkan kedelapannya di satu tempat.
                         </p>
                     </div>
 
@@ -372,13 +368,15 @@ export default function PublicHome({
                             <p className="mt-2 text-base leading-relaxed text-ink/70">
                                 {item.summary}
                             </p>
-                            <p className="mt-3 flex items-center gap-2 text-sm text-moss">
-                                <span
-                                    className="ring-bullet"
-                                    aria-hidden="true"
-                                />
-                                {item.units.join(' · ')}
-                            </p>
+                            {item.unit && (
+                                <p className="mt-3 flex items-center gap-2 text-sm text-moss">
+                                    <span
+                                        className="ring-bullet"
+                                        aria-hidden="true"
+                                    />
+                                    {item.unit}
+                                </p>
+                            )}
                         </article>
                     ))}
                 </div>
@@ -399,7 +397,7 @@ export default function PublicHome({
                 <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
                     <div data-reveal>
                         <h2 className="font-display text-3xl leading-tight tracking-tight md:text-5xl">
-                            Kabar dari empat sekolah.
+                            Kabar dari unit-unit kami.
                         </h2>
                         <p className="mt-4 max-w-xl text-base leading-relaxed text-ink/70">
                             Kegiatan belajar, prestasi, dan agenda terbaru dari
@@ -565,13 +563,14 @@ export default function PublicHome({
                             Penerimaan Murid Baru 2027/2028.
                         </h2>
                         <p className="mt-5 max-w-lg text-base leading-relaxed text-ink/75">
-                            Pendaftaran dibuka untuk PAUD, SD, SMP, dan SMA
-                            Boarding School. Ikuti alurnya, atau hubungi panitia
-                            untuk bertanya langsung.
+                            Pendaftaran dibuka untuk TPA, PG, TK, SD, SMP, SMP
+                            Boarding, SMA, dan SMA Boarding School. Ikuti
+                            alurnya, atau hubungi panitia untuk bertanya
+                            langsung.
                         </p>
                         <div className="mt-8 flex flex-wrap gap-3">
                             <a
-                                href={ppdbUrl}
+                                href={contact.ppdb_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-medium text-bone transition-colors hover:bg-forest-deep"
@@ -583,10 +582,10 @@ export default function PublicHome({
                                 />
                             </a>
                             <a
-                                href={`tel:${yayasan.ppdbPhone.replace(/\D/g, '')}`}
+                                href={`tel:${contact.ppdb_phone.replace(/\D/g, '')}`}
                                 className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-5 py-3 text-sm transition-colors hover:bg-ink hover:text-bone"
                             >
-                                {yayasan.ppdbPhone}
+                                {contact.ppdb_phone}
                             </a>
                         </div>
                     </div>

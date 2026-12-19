@@ -3,12 +3,14 @@ import {
     CalendarDays,
     GraduationCap,
     Images,
-    Info,
+    Landmark,
     LayoutDashboard,
     Megaphone,
     Moon,
     Newspaper,
+    Phone,
     Plus,
+    School,
     Sparkles,
     Sun,
 } from 'lucide-react';
@@ -29,8 +31,9 @@ import { index as annIndex } from '@/routes/admin/announcements';
 import { index as galleryIndex } from '@/routes/admin/gallery';
 import { create as newsCreate } from '@/routes/admin/news';
 import { index as newsIndex } from '@/routes/admin/news';
-import { create as profileCreate } from '@/routes/admin/profile';
-import { index as profileIndex } from '@/routes/admin/profile';
+import { edit as kontakEdit } from '@/routes/admin/profil/kontak';
+import { edit as jenjangEdit } from '@/routes/admin/profil/jenjang';
+import { edit as tentangEdit } from '@/routes/admin/profil/tentang';
 import { create as programCreate } from '@/routes/admin/programs';
 import { index as programIndex } from '@/routes/admin/programs';
 import { index as ragIndex } from '@/routes/admin/rag';
@@ -104,15 +107,16 @@ export function CommandPalette() {
             go('Lompat ke', 'Berita', Newspaper, newsIndex().url),
             go('Lompat ke', 'Pengumuman', Megaphone, annIndex().url),
             go('Lompat ke', 'Agenda', CalendarDays, agendaIndex().url),
+            go('Lompat ke', 'Tentang Yayasan', Landmark, tentangEdit().url),
+            go('Lompat ke', 'Jenjang Pendidikan', School, jenjangEdit().url),
             go('Lompat ke', 'Program', GraduationCap, programIndex().url),
-            go('Lompat ke', 'Profil', Info, profileIndex().url),
+            go('Lompat ke', 'Kontak', Phone, kontakEdit().url),
             go('Lompat ke', 'Galeri', Images, galleryIndex().url),
             go('Lompat ke', 'RAG & Indeks', Sparkles, ragIndex().url),
             go('Buat baru', 'Berita', Plus, newsCreate().url),
             go('Buat baru', 'Pengumuman', Plus, annCreate().url),
             go('Buat baru', 'Agenda', Plus, agendaCreate().url),
             go('Buat baru', 'Program', Plus, programCreate().url),
-            go('Buat baru', 'Profil', Plus, profileCreate().url),
             {
                 id: 'theme:toggle',
                 group: 'Tampilan',

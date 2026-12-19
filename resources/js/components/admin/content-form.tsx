@@ -1,4 +1,4 @@
-import { useForm } from '@inertiajs/react';
+import { useForm, usePage } from '@inertiajs/react';
 import { Save, Send, X } from 'lucide-react';
 import { useMemo } from 'react';
 import { RichTextEditor } from '@/components/admin/rich-text-editor';
@@ -11,7 +11,14 @@ import { Label } from '@/components/ui/label';
 export type FieldDescriptor = {
     name: string;
     label: string;
-    type: 'text' | 'textarea' | 'datetime' | 'number' | 'select' | 'checkbox';
+    type:
+        | 'text'
+        | 'textarea'
+        | 'datetime'
+        | 'number'
+        | 'select'
+        | 'checkbox'
+        | 'chips';
     placeholder?: string;
     options?: { value: string; label: string }[];
     hint?: string;
@@ -305,6 +312,74 @@ function FieldInput({
     error?: string;
     onChange: (value: FormValue) => void;
 }) {
+    const { portalUnits } = usePage().props;
+
+    if (field.type === 'chips') {
+        const options = [
+            ...portalUnits.map((unit) => ({
+                value: unit.level,
+                label: unit.level,
+            })),
+            { value: 'Yayasan', label: 'Yayasan' },
+        ].filter(
+            (option, index, all) =>
+                all.findIndex((item) => item.value === option.value) === index,
+        );
+        const selected = (typeof value === 'string' ? value : '')
+            .split('·')
+            .map((item) => item.trim())
+            .filter(Boolean);
+
+        const toggle = (optionValue: string) => {
+            const next = selected.includes(optionValue)
+                ? selected.filter((item) => item !== optionValue)
+                : [...selected, optionValue];
+            const ordered = options
+                .map((option) => option.value)
+                .filter((item) => next.includes(item));
+
+            onChange(ordered.join(' · '));
+        };
+
+        return (
+            <div className="grid gap-2">
+                <Label>{field.label}</Label>
+                <div
+                    role="group"
+                    aria-label={field.label}
+                    className="flex flex-wrap gap-2"
+                >
+                    {options.map((option) => {
+                        const active = selected.includes(option.value);
+
+                        return (
+                            <button
+                                key={option.value}
+                                type="button"
+                                aria-pressed={active}
+                                onClick={() => toggle(option.value)}
+                                className={
+                                    'rounded-full border px-3 py-1.5 text-sm transition-colors ' +
+                                    (active
+                                        ? 'border-primary bg-primary text-primary-foreground'
+                                        : 'border-hairline bg-surface-muted text-body hover:border-primary/50')
+                                }
+                            >
+                                {option.label}
+                            </button>
+                        );
+                    })}
+                </div>
+                {field.hint && (
+                    <p className="text-xs text-muted-foreground">
+                        {field.hint}
+                    </p>
+                )}
+                <InputError message={error} />
+            </div>
+        );
+    }
+
     if (field.type === 'checkbox') {
         return (
             <div>

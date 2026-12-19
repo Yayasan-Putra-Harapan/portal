@@ -1,22 +1,3 @@
-export type UnitSlug = 'paud' | 'sd' | 'smp' | 'sma';
-
-export type Unit = {
-    slug: UnitSlug;
-    level: string;
-    name: string;
-    ages: string;
-    tagline: string;
-    description: string;
-    programs: string[];
-    address: string;
-    phone: string;
-    email: string;
-    website: string;
-    photo: string;
-    photoAlt: string;
-    caption: string;
-};
-
 export type Post = {
     slug: string;
     category: 'berita' | 'pengumuman';
@@ -41,114 +22,8 @@ export type AgendaItem = {
 
 export const yayasan = {
     name: 'Yayasan Pendidikan Islam Putra Harapan',
-    shortName: 'Putra Harapan',
-    legalName: 'Yayasan Islam Abdul Mukti Purwokerto',
-    city: 'Purwokerto',
-    region: 'Purwokerto Barat, Banyumas, Jawa Tengah',
-    tagline: 'Empat jenjang, satu jalan.',
-    intro: 'Satu yayasan yang menaungi PAUD, SD, SMP, dan SMA Boarding School. Anak bertumbuh dalam satu lingkaran pendidikan yang utuh: iman, ilmu, amal, dan akhlak.',
-    office: 'Jl. Ks. Tubun No. 77, Rejasari, Purwokerto Barat, Banyumas, Jawa Tengah',
-    phone: '(0281) 433 237',
-    ppdbPhone: '0877-1870-7000',
-    email: 'lpaputraharapanpurwokerto@gmail.com',
-    hours: 'Senin–Jumat, 07.00–15.00 WIB',
-    mapQuery:
-        'Jl.+Ks.+Tubun+No.77,+Rejasari,+Purwokerto+Barat,+Banyumas,+Jawa+Tengah',
+    intro: 'Satu yayasan yang menaungi unit pendidikan dari TPA, PG, TK, SD, hingga SMP dan SMA Boarding School. Anak bertumbuh dalam satu lingkaran pendidikan yang utuh: iman, ilmu, amal, dan akhlak.',
 };
-
-export const units: Unit[] = [
-    {
-        slug: 'paud',
-        level: 'PAUD',
-        name: 'PAUD Terpadu Putra Harapan',
-        ages: '3–6 tahun',
-        tagline: 'Bermain dengan arah, bertumbuh dengan adab.',
-        description:
-            'PAUD Terpadu Putra Harapan mendampingi anak usia dini lewat bermain yang terarah, pembiasaan ibadah, dan pengenalan literasi dasar. Kelas dijaga kecil agar setiap anak dikenal dan ditemani sesuai ritmenya.',
-        programs: [
-            'Sentra bermain dan motorik',
-            'Pembiasaan doa dan wudhu',
-            'Pengenalan huruf dan angka',
-            'Hafalan surat pendek',
-        ],
-        address: 'Kompleks Pendidikan Putra Harapan, Purwokerto Barat',
-        phone: '(0281) 433 237',
-        email: 'lpaputraharapanpurwokerto@gmail.com',
-        website: 'https://paud.putra-harapan.sch.id',
-        photo: '/images/portal/sd-4.jpg',
-        photoAlt:
-            'Anak-anak Putra Harapan mengikuti kegiatan luar kelas dengan kereta wisata',
-        caption: 'Kegiatan luar kelas di lingkungan Putra Harapan.',
-    },
-    {
-        slug: 'sd',
-        level: 'SD',
-        name: 'SD Terpadu Putra Harapan',
-        ages: '6–12 tahun',
-        tagline: 'Sekolah calon pemimpin.',
-        description:
-            'SD Terpadu Putra Harapan menyiapkan dasar keilmuan, karakter, dan ibadah melalui pembelajaran terpadu. Budaya senyum, sapa, dan salam dijaga bersama agar anak merasa aman dan dikenal sepanjang hari.',
-        programs: [
-            'Ekstrakurikuler olahraga dan seni',
-            'Praktik ibadah dan tahfidz',
-            'Hafalan Asmaul Husna',
-            'Budaya 3S: senyum, sapa, salam',
-        ],
-        address: 'Jl. Pasiraja No. 22, Bantarsoka, Purwokerto Barat',
-        phone: '0856-0257-6646',
-        email: 'sd.putra-harapan@gmail.com',
-        website: 'https://sd.putra-harapan.sch.id',
-        photo: '/images/portal/sd-5.jpg',
-        photoAlt: 'Siswa SD Putra Harapan memegang piala dan trofi',
-        caption: 'Siswa SD Terpadu Putra Harapan membawa pulang piala.',
-    },
-    {
-        slug: 'smp',
-        level: 'SMP',
-        name: 'SMP Boarding School Putra Harapan',
-        ages: '12–15 tahun',
-        tagline: 'Boarding school dengan akar karakter.',
-        description:
-            'SMP Boarding School Putra Harapan memadukan kurikulum nasional, pendampingan asrama, dan pengalaman belajar di luar kelas. Literasi, numerasi, dan kemandirian dirawat lewat ritme harian yang tertata.',
-        programs: [
-            'Boarding school dan pendampingan 24 jam',
-            'Literasi numerasi lintas mapel',
-            'Outdoor learning dan kunjungan kampus',
-            'Pramuka, panahan, dan PBB',
-        ],
-        address: 'Jl. Ks. Tubun Gg. Slobor No. 3, Kober, Purwokerto Barat',
-        phone: '(0281) 644055 / 0823-2762-5174',
-        email: 'smpbsputraharapan@gmail.com',
-        website: 'https://smp.putra-harapan.sch.id',
-        photo: '/images/portal/smp-3.jpeg',
-        photoAlt: 'Siswa SMP Boarding School belajar di FMIPA UNSOED',
-        caption:
-            'Outdoor Learning Experience siswa SMP Boarding School di FMIPA UNSOED.',
-    },
-    {
-        slug: 'sma',
-        level: 'SMA',
-        name: 'SMA Boarding School Putra Harapan',
-        ages: '15–18 tahun',
-        tagline: 'Menyiapkan langkah ke perguruan tinggi.',
-        description:
-            'SMA Boarding School Putra Harapan menyiapkan siswa untuk studi lanjut dan hidup mandiri. Pembinaan akademik, riset, kepemimpinan, dan ibadah berjalan dalam satu asrama yang terarah.',
-        programs: [
-            'Boarding school dan pembinaan karier',
-            'Riset, olimpiade, dan literasi ilmiah',
-            'Coding, tataboga, dan tapak suci',
-            'Khotmil Qur’an dan kepemimpinan siswa',
-        ],
-        address: 'Jl. Ks. Tubun Gg. Slobor No. 3, Kober, Purwokerto Barat',
-        phone: '0877-7724-7925',
-        email: 'smabsputraharapan@gmail.com',
-        website: 'https://sma.putra-harapan.sch.id',
-        photo: '/images/portal/sma-1.jpg',
-        photoAlt:
-            'Siswa SMA Boarding School mengikuti Khotmil Qur’an dengan pakaian adat',
-        caption: 'Khotmil Qur’an angkatan XI SMA Boarding School.',
-    },
-];
 
 export const values = [
     {
@@ -178,75 +53,6 @@ export const misi = [
     'Menguatkan karakter, ibadah, dan kepemimpinan melalui pembiasaan harian di sekolah dan asrama.',
     'Mengembangkan literasi, numerasi, sains, dan teknologi sesuai tahap perkembangan siswa.',
     'Membangun kemitraan dengan orang tua dan masyarakat untuk pendidikan yang berkelanjutan.',
-];
-
-export const programs = [
-    {
-        slug: 'tahfidz-quran',
-        title: 'Tahfidz dan Qur’an',
-        summary:
-            'Hafalan bertahap dengan setoran rutin dan pendampingan mutaba’ah harian.',
-        body: [
-            'Setiap jenjang memiliki target hafalan yang disesuaikan dengan usia. PAUD dan SD memulai dari surat-surat pendek, lalu berlanjut ke juz 30 dan juz-juz pilihan di SMP dan SMA.',
-            'Setoran dibaca setiap hari dengan pendampingan guru. Orang tua menerima catatan mutaba’ah agar latihan di rumah tetap sejalan dengan pembiasaan di sekolah.',
-        ],
-        units: ['PAUD', 'SD', 'SMP', 'SMA'],
-    },
-    {
-        slug: 'boarding-school',
-        title: 'Boarding School',
-        summary:
-            'Asrama terarah untuk SMP dan SMA dengan ritme belajar, ibadah, dan kemandirian.',
-        body: [
-            'Asrama Putra Harapan mengatur waktu belajar, ibadah, makan, dan istirahat dalam ritme yang jelas. Pendamping asrama tinggal bersama siswa dan berkoordinasi dengan wali kelas serta orang tua.',
-            'Kemandirian dibangun lewat tugas harian, kebersihan kamar, dan kegiatan bersama. Setiap pekan ada ruang evaluasi untuk mendengar dan memperbaiki.',
-        ],
-        units: ['SMP', 'SMA'],
-    },
-    {
-        slug: 'karakter-kepemimpinan',
-        title: 'Karakter dan Kepemimpinan',
-        summary:
-            'Adab, tanggung jawab, dan keberanian memimpin dilatih melalui kegiatan nyata.',
-        body: [
-            'Kepemimpinan tidak hanya dipelajari di ruang kelas. Siswa mengambil peran dalam organisasi, kepanitiaan, dan kegiatan sosial di lingkungan sekolah.',
-            'Pembiasaan adab berjalan bersama: senyum, sapa, salam, antre, menjaga kebersihan, dan menghormati yang lebih tua.',
-        ],
-        units: ['SD', 'SMP', 'SMA'],
-    },
-    {
-        slug: 'literasi-numerasi',
-        title: 'Literasi dan Numerasi',
-        summary:
-            'Membaca, menulis, dan bernalar angka menjadi kebiasaan lintas mata pelajaran.',
-        body: [
-            'Sekolah menjalankan program literasi harian dengan bacaan yang dipilih sesuai jenjang. Guru mata pelajaran ikut mengaitkan bacaan dengan materi yang sedang dipelajari.',
-            'Numerasi dilatih lewat soal kontekstual dan proyek sederhana, bukan hanya latihan rumus. Hasilnya dipantau untuk menentukan pendampingan berikutnya.',
-        ],
-        units: ['SD', 'SMP', 'SMA'],
-    },
-    {
-        slug: 'sains-teknologi',
-        title: 'Sains, Coding, dan Robotik',
-        summary:
-            'Belajar sains dengan praktik, lalu merangkainya lewat coding dan proyek teknologi.',
-        body: [
-            'Siswa mengunjungi laboratorium dan kampus untuk melihat sains bekerja. Pengalaman itu dibawa kembali ke kelas menjadi proyek, laporan, dan diskusi.',
-            'Kelas coding dan robotik tersedia sebagai ekstrakurikuler di SMP dan SMA. Fokusnya pada logika, kerja tim, dan keberanian mencoba.',
-        ],
-        units: ['SMP', 'SMA'],
-    },
-    {
-        slug: 'beasiswa-kaderisasi',
-        title: 'Beasiswa dan Kaderisasi',
-        summary:
-            'Dukungan bagi siswa berprestasi dan kader yang siap melayani lingkungannya.',
-        body: [
-            'Beasiswa diberikan kepada siswa berprestasi dan keluarga yang membutuhkan. Penilaian dilakukan bersama oleh sekolah dan yayasan dengan mempertimbangkan prestasi, sikap, dan kebutuhan.',
-            'Kaderisasi berjalan lewat kegiatan kepemimpinan, pengabdian, dan pendampingan alumni yang kembali berbagi pengalaman.',
-        ],
-        units: ['SD', 'SMP', 'SMA'],
-    },
 ];
 
 export const news: Post[] = [
@@ -488,11 +294,9 @@ export const agenda: AgendaItem[] = [
     },
 ];
 
-export const ppdbUrl = 'https://ppdb.putraharapan.my.id/';
-
 export const ppdb = {
     year: '2027/2028',
-    intro: 'Pendaftaran dibuka untuk PAUD, SD, SMP, dan SMA Boarding School. Pilih jenjang, ikuti alurnya, dan hubungi panitia bila ada yang perlu ditanyakan.',
+    intro: 'Pendaftaran dibuka untuk TPA, PG, TK, SD, SMP, SMP Boarding, SMA, dan SMA Boarding School. Pilih jenjang, ikuti alurnya, dan hubungi panitia bila ada yang perlu ditanyakan.',
     steps: [
         {
             title: 'Pilih jenjang',

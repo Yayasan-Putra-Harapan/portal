@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Humas;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Inertia\Testing\AssertableInertia;
@@ -9,6 +10,8 @@ use Tests\TestCase;
 
 class FeedbackFormTest extends TestCase
 {
+    use RefreshDatabase;
+
     protected function setUp(): void
     {
         parent::setUp();

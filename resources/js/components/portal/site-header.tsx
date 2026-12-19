@@ -22,7 +22,6 @@ import {
     program,
     units as unitsPage,
 } from '@/routes/public';
-import { ppdbUrl, yayasan } from '@/data/portal';
 
 type NavHref = ReturnType<typeof home>;
 type NavLink = { label: string; href: NavHref; match: string };
@@ -223,7 +222,8 @@ function NavDropdown({
 }
 
 export function SiteHeader() {
-    const { url } = usePage();
+    const { url, props } = usePage();
+    const { contact } = props;
     const [open, setOpen] = useState(false);
     const count = useRef(0);
 
@@ -312,14 +312,14 @@ export function SiteHeader() {
 
                 <div className="hidden items-center gap-4 lg:flex">
                     <a
-                        href={`tel:${yayasan.ppdbPhone.replace(/\D/g, '')}`}
+                        href={`tel:${contact.ppdb_phone.replace(/\D/g, '')}`}
                         className="flex items-center gap-2 text-sm text-ink/70 transition-colors hover:text-ink"
                     >
                         <Phone className="size-4" aria-hidden="true" />
-                        {yayasan.ppdbPhone}
+                        {contact.ppdb_phone}
                     </a>
                     <a
-                        href={ppdbUrl}
+                        href={contact.ppdb_url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="rounded-full bg-forest px-4 py-2.5 text-sm font-medium text-bone transition-colors hover:bg-forest-deep"
@@ -330,7 +330,7 @@ export function SiteHeader() {
 
                 <div className="flex items-center gap-2 lg:hidden">
                     <a
-                        href={ppdbUrl}
+                        href={contact.ppdb_url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="rounded-full bg-forest px-3 py-2 text-sm font-medium text-bone"
@@ -416,16 +416,16 @@ export function SiteHeader() {
                                 </nav>
                                 <div className="mt-auto space-y-2 pt-10 text-sm text-ink/70">
                                     <a
-                                        href={`tel:${yayasan.ppdbPhone.replace(/\D/g, '')}`}
+                                        href={`tel:${contact.ppdb_phone.replace(/\D/g, '')}`}
                                         className="block"
                                     >
-                                        Panitia PPDB · {yayasan.ppdbPhone}
+                                        Panitia PPDB · {contact.ppdb_phone}
                                     </a>
                                     <a
-                                        href={`mailto:${yayasan.email}`}
+                                        href={`mailto:${contact.email}`}
                                         className="block break-all"
                                     >
-                                        {yayasan.email}
+                                        {contact.email}
                                     </a>
                                 </div>
                             </div>

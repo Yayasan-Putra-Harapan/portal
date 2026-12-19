@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\AgendaEvent;
 use App\Models\Announcement;
+use App\Models\FoundationProfile;
 use App\Models\GalleryItem;
 use App\Models\News;
+use App\Models\Program;
 use App\Services\HtmlSanitizer;
 use App\Services\HumasClient;
 use App\Services\MdmClient;
@@ -29,12 +31,15 @@ class PortalController extends Controller
             'ekstrakurikulerCount' => count($this->mdm->ekstrakurikuler()),
             'gallery' => $this->galleryItems(5),
             'news' => $this->newsPosts(3),
+            'programs' => $this->programCards(),
         ]);
     }
 
     public function profil(): Response
     {
-        return Inertia::render('public/profil');
+        return Inertia::render('public/profil', [
+            'profile' => FoundationProfile::current()->toContent(),
+        ]);
     }
 
     public function units(): Response
@@ -50,7 +55,53 @@ class PortalController extends Controller
     {
         return Inertia::render('public/program', [
             'ekstrakurikuler' => $this->mdm->ekstrakurikuler(),
+            'programs' => $this->programDetails(),
         ]);
+    }
+
+    /**
+     * Published programs for the home page cards.
+     *
+     * @return list<array{slug: string, title: string, summary: string|null, unit: string|null}>
+     */
+    private function programCards(): array
+    {
+        return Program::query()
+            ->published()
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get()
+            ->map(fn (Program $program): array => [
+                'slug' => $program->slug,
+                'title' => $program->title,
+                'summary' => $program->excerpt,
+                'unit' => $program->unit,
+            ])
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Published programs with sanitised rich text for the program page.
+     *
+     * @return list<array{slug: string, title: string, summary: string|null, unit: string|null, body_html: string}>
+     */
+    private function programDetails(): array
+    {
+        return Program::query()
+            ->published()
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get()
+            ->map(fn (Program $program): array => [
+                'slug' => $program->slug,
+                'title' => $program->title,
+                'summary' => $program->excerpt,
+                'unit' => $program->unit,
+                'body_html' => $this->sanitizer->clean($program->body),
+            ])
+            ->values()
+            ->all();
     }
 
     public function news(Request $request): Response

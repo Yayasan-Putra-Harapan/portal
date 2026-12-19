@@ -175,28 +175,17 @@ export const programConfig: TypeConfig = {
     extras: [
         {
             name: 'unit',
-            label: 'Unit',
-            type: 'text',
-            placeholder: 'Yayasan, SD, SMP…',
-        },
-        {
-            name: 'level',
             label: 'Jenjang',
-            type: 'select',
-            options: [
-                { value: 'paud', label: 'PAUD' },
-                { value: 'sd', label: 'SD' },
-                { value: 'smp', label: 'SMP' },
-                { value: 'sma', label: 'SMA' },
-                { value: 'yayasan', label: 'Yayasan' },
-            ],
+            type: 'chips',
+            hint: 'Pilih satu atau lebih jenjang. Tampil di bawah judul program.',
         },
         {
             name: 'sort_order',
-            label: 'Urutan',
+            label: 'Urutan tampil',
             type: 'number',
             min: 0,
             max: 9999,
+            hint: 'Angka kecil tampil lebih dahulu di portal.',
         },
     ],
     routes: {
@@ -207,7 +196,19 @@ export const programConfig: TypeConfig = {
         updateUrl: (id) => programUpdate.url(id),
         destroyUrl: (id) => programDestroy.url(id),
     },
-    subtitle: uk,
+    subtitle: (row) => {
+        const unit =
+            typeof row.unit === 'string' && row.unit.length > 0
+                ? row.unit
+                : null;
+        const sortOrder = row.sort_order;
+        const order =
+            typeof sortOrder === 'number' || typeof sortOrder === 'string'
+                ? `Urutan ${sortOrder}`
+                : null;
+
+        return [unit, order].filter(Boolean).join(' · ') || null;
+    },
 };
 
 export const profileConfig: TypeConfig = {

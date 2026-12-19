@@ -22,7 +22,7 @@ class ProgramFactory extends Factory
             'title' => fake()->sentence(3),
             'slug' => fn (array $attributes): string => Str::slug($attributes['title']).'-'.fake()->unique()->numberBetween(1, 9999),
             'excerpt' => fake()->sentence(12),
-            'unit' => fake()->randomElement(['Yayasan', 'PAUD', 'SD', 'SMP', 'SMA']),
+            'unit' => fake()->randomElement(['Yayasan', 'PG', 'SD', 'SMP', 'SMA']),
             'level' => fake()->randomElement(['paud', 'sd', 'smp', 'sma', 'yayasan']),
             'body' => '<p>'.fake()->paragraph().'</p>',
             'is_published' => true,

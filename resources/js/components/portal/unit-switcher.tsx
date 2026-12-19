@@ -1,12 +1,12 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { Link } from '@inertiajs/react';
-import { ppdbUrl, units } from '@/data/portal';
+import { Link, usePage } from '@inertiajs/react';
 import { gsap, prefersReducedMotion, useGSAP } from '@/lib/gsap';
 import { contact } from '@/routes/public';
 
 export function UnitSwitcher() {
-    const [active, setActive] = useState(units[0].slug);
+    const { portalUnits: units, contact: contactInfo } = usePage().props;
+    const [active, setActive] = useState(units[0]?.slug ?? '');
     const unit = units.find((item) => item.slug === active) ?? units[0];
     const panelRef = useRef<HTMLDivElement>(null);
 
@@ -25,6 +25,10 @@ export function UnitSwitcher() {
         },
         { dependencies: [active] },
     );
+
+    if (!unit) {
+        return null;
+    }
 
     return (
         <div>
@@ -52,7 +56,7 @@ export function UnitSwitcher() {
                                     : 'bg-sand/60 text-ink hover:bg-sand')
                             }
                         >
-                            <span className="block font-display text-2xl leading-none">
+                            <span className="block font-display text-xl leading-tight sm:text-2xl">
                                 {item.level}
                             </span>
                             <span
@@ -78,7 +82,7 @@ export function UnitSwitcher() {
                 <figure>
                     <img
                         src={unit.photo}
-                        alt={unit.photoAlt}
+                        alt={unit.photoAlt ?? ''}
                         loading="lazy"
                         className="aspect-[4/3] w-full rounded-[2rem] object-cover"
                     />
@@ -108,40 +112,52 @@ export function UnitSwitcher() {
                         ))}
                     </ul>
 
-                    <dl className="mt-8 space-y-3 text-sm">
-                        <div>
-                            <dt className="text-ink/50">Alamat</dt>
-                            <dd className="mt-0.5 text-ink/80">
-                                {unit.address}
-                            </dd>
-                        </div>
-                        <div>
-                            <dt className="text-ink/50">Telepon</dt>
-                            <dd className="mt-0.5 text-ink/80">{unit.phone}</dd>
-                        </div>
-                        <div>
-                            <dt className="text-ink/50">Email</dt>
-                            <dd className="mt-0.5 break-all text-ink/80">
-                                {unit.email}
-                            </dd>
-                        </div>
-                    </dl>
+                    {(unit.address || unit.phone || unit.email) && (
+                        <dl className="mt-8 space-y-3 text-sm">
+                            {unit.address && (
+                                <div>
+                                    <dt className="text-ink/50">Alamat</dt>
+                                    <dd className="mt-0.5 text-ink/80">
+                                        {unit.address}
+                                    </dd>
+                                </div>
+                            )}
+                            {unit.phone && (
+                                <div>
+                                    <dt className="text-ink/50">Telepon</dt>
+                                    <dd className="mt-0.5 text-ink/80">
+                                        {unit.phone}
+                                    </dd>
+                                </div>
+                            )}
+                            {unit.email && (
+                                <div>
+                                    <dt className="text-ink/50">Email</dt>
+                                    <dd className="mt-0.5 break-all text-ink/80">
+                                        {unit.email}
+                                    </dd>
+                                </div>
+                            )}
+                        </dl>
+                    )}
 
                     <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+                        {unit.website && (
+                            <a
+                                href={unit.website}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1.5 font-medium text-forest underline decoration-brass underline-offset-4 transition-colors hover:text-moss"
+                            >
+                                Situs {unit.level}
+                                <ArrowUpRight
+                                    className="size-4"
+                                    aria-hidden="true"
+                                />
+                            </a>
+                        )}
                         <a
-                            href={unit.website}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 font-medium text-forest underline decoration-brass underline-offset-4 transition-colors hover:text-moss"
-                        >
-                            Situs {unit.level}
-                            <ArrowUpRight
-                                className="size-4"
-                                aria-hidden="true"
-                            />
-                        </a>
-                        <a
-                            href={ppdbUrl}
+                            href={contactInfo.ppdb_url}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-ink/60 transition-colors hover:text-ink"

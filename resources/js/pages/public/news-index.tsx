@@ -76,12 +76,12 @@ export default function PublicNewsIndex({
             <Head title="Berita">
                 <meta
                     name="description"
-                    content="Berita kegiatan, prestasi, dan kabar terbaru dari PAUD, SD, SMP, dan SMA Putra Harapan Purwokerto."
+                    content="Berita kegiatan, prestasi, dan kabar terbaru dari unit pendidikan Putra Harapan Purwokerto."
                 />
             </Head>
 
             <PageHero
-                title="Kabar dari empat sekolah."
+                title="Kabar dari unit-unit kami."
                 lead="Kegiatan belajar, prestasi siswa, dan catatan dari asrama. Semua ditulis dari lingkungan Putra Harapan."
             />
 

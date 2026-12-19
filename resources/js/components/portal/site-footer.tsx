@@ -1,7 +1,7 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { ArrowUpRight } from 'lucide-react';
 import { useRef } from 'react';
-import { ppdbUrl, units, yayasan } from '@/data/portal';
+import { yayasan } from '@/data/portal';
 import { useReveal } from '@/lib/gsap';
 import { home } from '@/routes';
 import {
@@ -76,6 +76,7 @@ function Watermark() {
 }
 
 export function SiteFooter() {
+    const { portalUnits: units, contact: contactInfo } = usePage().props;
     const scope = useRef<HTMLElement>(null);
 
     useReveal(scope);
@@ -97,7 +98,7 @@ export function SiteFooter() {
                             {yayasan.intro}
                         </p>
                         <a
-                            href={ppdbUrl}
+                            href={contactInfo.ppdb_url}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="mt-8 inline-flex items-center gap-2 rounded-full bg-brass px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-bone"
@@ -162,10 +163,8 @@ export function SiteFooter() {
                             <ul className="mt-4 space-y-3 text-sm text-bone/65">
                                 {units.map((unit) => (
                                     <li key={unit.slug}>
-                                        <a
-                                            href={unit.website}
-                                            target="_blank"
-                                            rel="noreferrer"
+                                        <Link
+                                            href={`${unitsPage().url}#${unit.slug}`}
                                             className="inline-flex items-center gap-1 transition-colors hover:text-bone"
                                         >
                                             {unit.level}
@@ -173,7 +172,7 @@ export function SiteFooter() {
                                                 className="size-3.5"
                                                 aria-hidden="true"
                                             />
-                                        </a>
+                                        </Link>
                                     </li>
                                 ))}
                             </ul>
@@ -184,13 +183,13 @@ export function SiteFooter() {
                                 Kantor yayasan
                             </p>
                             <address className="mt-4 space-y-3 text-sm leading-relaxed text-bone/65 not-italic">
-                                <p>{yayasan.office}</p>
+                                <p>{contactInfo.office}</p>
                                 <p>
                                     <a
-                                        href={`tel:${yayasan.ppdbPhone.replace(/\D/g, '')}`}
+                                        href={`tel:${contactInfo.ppdb_phone.replace(/\D/g, '')}`}
                                         className="transition-colors hover:text-bone"
                                     >
-                                        {yayasan.ppdbPhone}
+                                        {contactInfo.ppdb_phone}
                                     </a>
                                     <span className="block text-bone/40">
                                         Panitia PPDB
@@ -198,11 +197,12 @@ export function SiteFooter() {
                                 </p>
                                 <p>
                                     <a
-                                        href={`mailto:${yayasan.email}`}
+                                        href={`mailto:${contactInfo.email}`}
                                         className="transition-colors hover:text-bone"
                                     >
-                                        {yayasan.email.split('@')[0]}
-                                        <wbr />@{yayasan.email.split('@')[1]}
+                                        {contactInfo.email.split('@')[0]}
+                                        <wbr />@
+                                        {contactInfo.email.split('@')[1]}
                                     </a>
                                 </p>
                             </address>
@@ -214,7 +214,7 @@ export function SiteFooter() {
                     <p>
                         © {new Date().getFullYear()} {yayasan.name}
                     </p>
-                    <p>{yayasan.region}</p>
+                    <p>{contactInfo.region}</p>
                 </div>
             </div>
         </footer>

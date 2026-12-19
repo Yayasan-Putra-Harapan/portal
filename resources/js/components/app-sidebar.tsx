@@ -4,10 +4,12 @@ import {
     CalendarDays,
     GraduationCap,
     Images,
-    Info,
+    Landmark,
     LayoutDashboard,
     Megaphone,
     Newspaper,
+    Phone,
+    School,
     Sparkles,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
@@ -28,7 +30,9 @@ import { index as announcementsIndex } from '@/routes/admin/announcements';
 import { dashboard } from '@/routes/admin';
 import { index as galleryIndex } from '@/routes/admin/gallery';
 import { index as newsIndex } from '@/routes/admin/news';
-import { index as profileIndex } from '@/routes/admin/profile';
+import { edit as kontakEdit } from '@/routes/admin/profil/kontak';
+import { edit as jenjangEdit } from '@/routes/admin/profil/jenjang';
+import { edit as tentangEdit } from '@/routes/admin/profil/tentang';
 import { index as programsIndex } from '@/routes/admin/programs';
 import { index as ragIndex } from '@/routes/admin/rag';
 import type { NavItem } from '@/types';
@@ -48,8 +52,19 @@ const groups: NavGroup[] = [
                 icon: Megaphone,
             },
             { title: 'Agenda', href: agendaIndex(), icon: CalendarDays },
+        ],
+    },
+    {
+        label: 'Profil',
+        items: [
+            { title: 'Tentang Yayasan', href: tentangEdit(), icon: Landmark },
+            {
+                title: 'Jenjang Pendidikan',
+                href: jenjangEdit(),
+                icon: School,
+            },
             { title: 'Program', href: programsIndex(), icon: GraduationCap },
-            { title: 'Profil', href: profileIndex(), icon: Info },
+            { title: 'Kontak', href: kontakEdit(), icon: Phone },
         ],
     },
     {

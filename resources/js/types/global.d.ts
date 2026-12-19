@@ -1,4 +1,5 @@
 import type { Auth } from '@/types/auth';
+import type { PortalContact, PortalUnit } from '@/types/portal';
 
 declare module 'react' {
     interface InputHTMLAttributes<T> {
@@ -12,6 +13,8 @@ declare module '@inertiajs/core' {
             name: string;
             auth: Auth;
             sidebarOpen: boolean;
+            portalUnits: PortalUnit[];
+            contact: PortalContact;
             [key: string]: unknown;
         };
     }

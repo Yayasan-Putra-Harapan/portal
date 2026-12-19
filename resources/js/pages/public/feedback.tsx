@@ -1,4 +1,4 @@
-import { Head, useForm } from '@inertiajs/react';
+import { Head, useForm, usePage } from '@inertiajs/react';
 import {
     CheckCircle2,
     Clock3,
@@ -11,7 +11,6 @@ import {
 import { useRef } from 'react';
 import { PageHero } from '@/components/portal/page-hero';
 import type { UnitOption } from '@/components/portal/unit-filter';
-import { yayasan } from '@/data/portal';
 import { useReveal } from '@/lib/gsap';
 import { store } from '@/routes/public/feedback';
 
@@ -36,6 +35,7 @@ const fieldBase =
     'w-full rounded-xl border border-line bg-paper px-4 py-3 text-[0.95rem] text-ink transition-all outline-none placeholder:text-ink/35 focus:border-forest focus:ring-[3px] focus:ring-forest/15';
 
 export default function PublicFeedback({ units, jenis }: Props) {
+    const { contact } = usePage().props;
     const scope = useRef<HTMLDivElement>(null);
 
     useReveal(scope);
@@ -126,16 +126,16 @@ export default function PublicFeedback({ units, jenis }: Props) {
                             </p>
                             <div className="mt-4 space-y-1.5 text-sm text-ink/70">
                                 <a
-                                    href={`tel:${yayasan.phone.replace(/\D/g, '')}`}
+                                    href={`tel:${contact.phone.replace(/\D/g, '')}`}
                                     className="block transition-colors hover:text-forest"
                                 >
-                                    {yayasan.phone}
+                                    {contact.phone}
                                 </a>
                                 <a
-                                    href={`mailto:${yayasan.email}`}
+                                    href={`mailto:${contact.email}`}
                                     className="block break-all transition-colors hover:text-forest"
                                 >
-                                    {yayasan.email}
+                                    {contact.email}
                                 </a>
                             </div>
                         </div>
