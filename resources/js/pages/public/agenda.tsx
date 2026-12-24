@@ -1,13 +1,14 @@
-import { Head } from '@inertiajs/react';
+import { CalendarPlus } from 'lucide-react';
 import { useRef } from 'react';
 import { PageHero } from '@/components/portal/page-hero';
 import { UnitFilter, type UnitOption } from '@/components/portal/unit-filter';
 import { DateTile, EmptyState } from '@/components/portal/portal-blocks';
 import { dateParts } from '@/data/portal';
 import { useReveal } from '@/lib/gsap';
-import { container, heading } from '@/lib/portal-ui';
+import { container, heading, textLink } from '@/lib/portal-ui';
 import { cn } from '@/lib/utils';
 import { agenda as agendaIndex } from '@/routes/public';
+import { calendar as agendaCalendar } from '@/routes/public/agenda';
 
 type DbEvent = {
     id: number;
@@ -17,15 +18,18 @@ type DbEvent = {
     location: string | null;
     unit: string | null;
     description: string | null;
+    google_calendar_url: string | null;
 };
 
 type AgendaCard = {
+    id: number;
     title: string;
     date: string;
     time: string;
     location: string;
     unit: string;
     description: string;
+    googleCalendarUrl: string | null;
 };
 
 function toCards(events: DbEvent[]): AgendaCard[] {
@@ -34,12 +38,14 @@ function toCards(events: DbEvent[]): AgendaCard[] {
             Boolean(event.date),
         )
         .map((event) => ({
+            id: event.id,
             title: event.title,
             date: event.date,
             time: event.time ?? '',
             location: event.location ?? '',
             unit: event.unit ?? '',
             description: event.description ?? '',
+            googleCalendarUrl: event.google_calendar_url,
         }));
 }
 
@@ -48,6 +54,40 @@ function monthLabel(month: string): string {
         month: 'long',
         year: 'numeric',
     });
+}
+
+function CalendarLinks({
+    id,
+    title,
+    googleUrl,
+}: {
+    id: number;
+    title: string;
+    googleUrl: string;
+}) {
+    const linkClass = cn('py-1 text-[15px] font-semibold', textLink);
+
+    return (
+        <p className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1">
+            <CalendarPlus className="-mr-3 size-5" aria-hidden="true" />
+            <a
+                href={googleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Tambah ${title} ke Google Calendar`}
+                className={linkClass}
+            >
+                Google Calendar
+            </a>
+            <a
+                href={agendaCalendar.url(id)}
+                aria-label={`Tambah ${title} ke kalender ponsel atau komputer`}
+                className={linkClass}
+            >
+                Kalender lain (.ics)
+            </a>
+        </p>
+    );
 }
 
 function AgendaMonths({
@@ -75,9 +115,10 @@ function AgendaMonths({
                             .filter((item) => item.date.startsWith(month))
                             .map((item) => (
                                 <li
-                                    key={`${item.date}-${item.title}`}
+                                    key={item.id}
+                                    id={`agenda-${item.id}`}
                                     data-reveal
-                                    className="grid grid-cols-[4.75rem_1fr] gap-5 border-b border-abu py-7 first:pt-0 last:border-b-0 sm:gap-8"
+                                    className="grid scroll-mt-28 grid-cols-[4.75rem_1fr] gap-5 border-b border-abu py-7 first:pt-0 last:border-b-0 sm:gap-8"
                                 >
                                     <DateTile
                                         date={item.date}
@@ -109,6 +150,15 @@ function AgendaMonths({
                                                 {item.unit}
                                             </p>
                                         )}
+                                        {item.googleCalendarUrl && (
+                                            <CalendarLinks
+                                                id={item.id}
+                                                title={item.title}
+                                                googleUrl={
+                                                    item.googleCalendarUrl
+                                                }
+                                            />
+                                        )}
                                     </div>
                                 </li>
                             ))}
@@ -139,13 +189,6 @@ export default function PublicAgenda({
 
     return (
         <div ref={scope}>
-            <Head title="Agenda">
-                <meta
-                    name="description"
-                    content="Agenda kegiatan Yayasan Putra Harapan Purwokerto: open house, trial class, pertemuan orang tua, dan kegiatan sekolah."
-                />
-            </Head>
-
             <PageHero
                 title="Agenda yayasan dan unit."
                 lead="Kegiatan yang terbuka untuk orang tua, calon siswa, dan masyarakat. Jadwal dapat berubah; konfirmasi melalui panitia bila akan hadir."

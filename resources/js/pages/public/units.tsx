@@ -1,5 +1,6 @@
 import type { MdmBangunan, MdmFacilities, MdmUnit } from '@/types/mdm';
-import { Head, usePage } from '@inertiajs/react';
+import { PortalImage } from '@/components/portal/portal-image';
+import { usePage } from '@inertiajs/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useRef } from 'react';
 import { PageHero } from '@/components/portal/page-hero';
@@ -50,13 +51,6 @@ export default function PublicUnits({
 
     return (
         <div ref={scope}>
-            <Head title="Unit Pendidikan">
-                <meta
-                    name="description"
-                    content="Unit pendidikan Putra Harapan Purwokerto: TPA, PG, TK, SD, SMP, dan SMA, dengan pilihan boarding di SMP dan SMA. Usia, program, alamat, dan kontak setiap jenjang."
-                />
-            </Head>
-
             <PageHero
                 title="Enam jenjang, satu arah."
                 lead="Usia dan ritmenya berbeda, arah pembinaannya sama. Kenali setiap jenjang sebelum memilih."
@@ -103,7 +97,8 @@ export default function PublicUnits({
                                     index % 2 === 1 && 'lg:order-2',
                                 )}
                             >
-                                <img
+                                <PortalImage
+                                    sizes="(min-width: 1024px) 80vw, 140vw"
                                     src={unit.photo}
                                     alt={unit.photoAlt ?? ''}
                                     loading="lazy"
@@ -240,7 +235,8 @@ export default function PublicUnits({
                             </MoreLink>
                         </div>
                     </div>
-                    <img
+                    <PortalImage
+                        sizes="(min-width: 1024px) 50vw, 92vw"
                         src="/images/portal/sma-1.jpg"
                         alt="Siswa boarding SMA Putra Harapan mengikuti Khotmil Qur’an"
                         loading="lazy"

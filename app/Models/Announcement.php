@@ -8,6 +8,8 @@ use App\Models\Concerns\HasIndexableContent;
 use App\Models\Concerns\IndexableContent;
 use Database\Factories\AnnouncementFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -66,6 +68,18 @@ class Announcement extends Model implements IndexableContent
             'expires_at' => 'datetime',
             'last_indexed_at' => 'datetime',
         ];
+    }
+
+    /**
+     * @param  Builder<Announcement>  $query
+     * @return Builder<Announcement>
+     */
+    #[Scope]
+    protected function notExpired(Builder $query): Builder
+    {
+        return $query->where(
+            fn (Builder $query) => $query->whereNull('expires_at')->orWhere('expires_at', '>', now()),
+        );
     }
 
     public function ragCategory(): string

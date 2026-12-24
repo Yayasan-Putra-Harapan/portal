@@ -1,4 +1,4 @@
-import { Head, useForm, usePage } from '@inertiajs/react';
+import { useForm, usePage } from '@inertiajs/react';
 import {
     CheckCircle2,
     Clock3,
@@ -65,13 +65,6 @@ export default function PublicFeedback({ units, jenis }: Props) {
 
     return (
         <div ref={scope}>
-            <Head title="Kritik & Saran">
-                <meta
-                    name="description"
-                    content="Kirim kritik, saran, keluhan, atau pertanyaan untuk Yayasan Putra Harapan Purwokerto."
-                />
-            </Head>
-
             <PageHero
                 title="Suara Anda membangun yayasan."
                 lead="Sampaikan kritik, saran, keluhan, atau pertanyaan. Masukan Anda diteruskan langsung ke tim Humas yayasan agar dapat ditindaklanjuti."

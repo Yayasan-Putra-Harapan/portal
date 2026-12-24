@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { ArrowRight, Pin } from 'lucide-react';
 import { useRef } from 'react';
 import { PageHero } from '@/components/portal/page-hero';
@@ -49,13 +49,6 @@ export default function PublicAnnouncements({
 
     return (
         <div ref={scope}>
-            <Head title="Pengumuman">
-                <meta
-                    name="description"
-                    content="Pengumuman resmi Yayasan Pendidikan Islam Putra Harapan Purwokerto: PPDB, jadwal akademik, libur, dan administrasi."
-                />
-            </Head>
-
             <PageHero
                 title="Pengumuman resmi yayasan."
                 lead="Informasi yang berlaku untuk seluruh unit atau salah satu jenjang. Baca sampai selesai sebelum bertanya ke panitia."

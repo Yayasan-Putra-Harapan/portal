@@ -1,0 +1,71 @@
+# Situs uji (staging) di server, terpisah penuh dari portal asli.
+#
+# Citra `portal:staging` dibuat GitHub Actions setiap ada push ke cabang
+# `staging`. Cara memasang, sekali saja:
+#   1. Salin berkas ini ke folder baru di server.
+#   2. Buat `.env.staging` di folder yang sama dari isi `.env` portal asli, lalu
+#      ganti: APP_KEY (kunci baru), APP_ENV=staging, APP_URL (alamat uji),
+#      DB_PASSWORD, dan alamat callback SSO.
+#   3. Arahkan subdomain uji ke port 8090.
+#   4. docker compose --env-file .env.staging -f docker-compose.staging.yml up -d
+#
+# Untuk versi terbaru: ulangi langkah 4 dengan tambahan `--pull always`.
+#
+# Formulir masukan dan survei dikirim ke HUMAS_BASE_URL. Pakai alamat Humas uji
+# bila ada; bila tidak, kiriman dari situs uji masuk ke Humas asli.
+name: portal-staging
+
+services:
+    app:
+        image: ghcr.io/yayasan-putra-harapan/portal:staging
+        restart: unless-stopped
+        env_file: .env.staging
+        environment:
+            SEO_INDEXING: 'false'
+            DB_CONNECTION: mysql
+            DB_HOST: mysql
+            DB_PORT: '3306'
+            DB_DATABASE: portal_staging
+            DB_USERNAME: portal_staging
+            QDRANT_HOST: http://qdrant:6333
+        volumes:
+            - app_storage:/var/www/html/storage
+        ports:
+            - '127.0.0.1:8090:80'
+        depends_on:
+            mysql:
+                condition: service_healthy
+            qdrant:
+                condition: service_started
+
+    mysql:
+        image: mysql:8.4
+        restart: unless-stopped
+        environment:
+            MYSQL_DATABASE: portal_staging
+            MYSQL_USER: portal_staging
+            MYSQL_PASSWORD: ${DB_PASSWORD:?isi DB_PASSWORD di .env.staging}
+            MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+        volumes:
+            - mysql_data:/var/lib/mysql
+        healthcheck:
+            # Lewat jaringan, supaya server sementara saat pemasangan pertama
+            # tidak dianggap siap.
+            test:
+                - CMD-SHELL
+                - mysqladmin ping -h 127.0.0.1 -u"$$MYSQL_USER" -p"$$MYSQL_PASSWORD" --silent
+            interval: 5s
+            timeout: 5s
+            retries: 20
+            start_period: 30s
+
+    qdrant:
+        image: qdrant/qdrant:latest
+        restart: unless-stopped
+        volumes:
+            - qdrant_data:/qdrant/storage
+
+volumes:
+    app_storage:
+    mysql_data:
+    qdrant_data:

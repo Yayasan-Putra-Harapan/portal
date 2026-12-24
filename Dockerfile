@@ -94,4 +94,4 @@ COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
 EXPOSE 80
 
-CMD ["sh", "-c", "if [ ! -L /var/www/html/public/storage ]; then php artisan storage:link; fi && php artisan migrate --force && php artisan optimize:clear && php artisan optimize && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache && exec /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf"]
+CMD ["sh", "-c", "if [ ! -L /var/www/html/public/storage ]; then php artisan storage:link; fi && php artisan migrate --force && (php artisan portal:optimize-images || true) && php artisan optimize:clear && php artisan optimize && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache && exec /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf"]

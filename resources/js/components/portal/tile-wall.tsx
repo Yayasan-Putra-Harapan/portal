@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { imageVariant } from '@/lib/image-variants';
 
 /**
  * Star-and-cross tiling: eight-point stars on a 100-unit grid, with pointed
@@ -102,7 +103,7 @@ export function PhotoTileWall({
                     ))}
             </clipPath>
             <image
-                href={src}
+                href={imageVariant(src, 1200)}
                 x={0}
                 y={0}
                 width={450}

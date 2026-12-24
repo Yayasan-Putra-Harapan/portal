@@ -4,6 +4,8 @@ use App\Http\Controllers\Auth\SsoController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\PortalController;
 use App\Http\Controllers\Public\FeedbackController;
+use App\Http\Controllers\Public\SearchController;
+use App\Http\Controllers\Public\SitemapController;
 use App\Http\Controllers\Public\SurveyController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,7 +26,17 @@ Route::get('/berita/{slug}', [PortalController::class, 'newsShow'])->name('publi
 Route::get('/pengumuman', [PortalController::class, 'announcements'])->name('public.pengumuman.index');
 Route::get('/pengumuman/{slug}', [PortalController::class, 'announcementShow'])->name('public.pengumuman.show');
 Route::get('/agenda', [PortalController::class, 'agenda'])->name('public.agenda');
+Route::get('/agenda/{event}/kalender.ics', [PortalController::class, 'agendaCalendar'])
+    ->whereNumber('event')
+    ->name('public.agenda.calendar');
 Route::get('/galeri', [PortalController::class, 'gallery'])->name('public.galeri');
+
+Route::get('/cari', SearchController::class)
+    ->middleware('throttle:60,1')
+    ->name('public.search');
+
+Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 Route::get('/kontak', [PortalController::class, 'contact'])->name('public.contact');
 
@@ -59,3 +71,7 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/settings.php';
 require __DIR__.'/admin.php';
+
+// Runs the web middleware for unknown addresses too, so the 404 page can show
+// the portal's own header, footer, and contact details.
+Route::fallback(fn () => abort(404));

@@ -1,4 +1,5 @@
 import type { PortalUnit } from '@/types/portal';
+import { PortalImage } from '@/components/portal/portal-image';
 import { Link } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import { useRef, useState } from 'react';
@@ -114,7 +115,8 @@ export function UnitStar({ units }: { units: PortalUnit[] }) {
             <div className="relative aspect-square">
                 <div data-star-photo className="absolute inset-[12.4%]">
                     <div className="khatam size-full rotate-[22.5deg] bg-nila">
-                        <img
+                        <PortalImage
+                            sizes="(min-width: 768px) 1056px, 173vw"
                             key={active.slug}
                             src={active.photo}
                             alt={active.photoAlt ?? active.name}

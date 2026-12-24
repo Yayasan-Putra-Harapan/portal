@@ -4,6 +4,7 @@ namespace Tests\Feature\Admin;
 
 use App\Models\GalleryItem;
 use App\Models\User;
+use App\Services\CoverImageService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -49,6 +50,15 @@ class GalleryAdminTest extends TestCase
         $this->assertNotNull($item->image_path);
         $this->assertNotNull($item->image_url);
         Storage::disk('public')->assertExists($item->image_path);
+
+        $copies = array_map(
+            fn (int $width): string => substr($item->image_path, 0, -4)."-{$width}.webp",
+            CoverImageService::VARIANT_WIDTHS,
+        );
+        Storage::disk('public')->assertExists($copies);
+
+        $this->delete(route('admin.gallery.destroy', $item));
+        Storage::disk('public')->assertMissing([$item->image_path, ...$copies]);
     }
 
     public function test_admin_can_create_a_video_item(): void

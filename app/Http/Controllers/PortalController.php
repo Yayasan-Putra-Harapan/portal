@@ -8,11 +8,14 @@ use App\Models\FoundationProfile;
 use App\Models\GalleryItem;
 use App\Models\News;
 use App\Models\Program;
+use App\Services\CalendarService;
 use App\Services\HtmlSanitizer;
 use App\Services\HumasClient;
 use App\Services\MdmClient;
+use App\Services\SeoService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -23,6 +26,8 @@ class PortalController extends Controller
         private readonly MdmClient $mdm,
         private readonly HumasClient $humas,
         private readonly HtmlSanitizer $sanitizer,
+        private readonly SeoService $seo,
+        private readonly CalendarService $calendar,
     ) {}
 
     public function home(): Response
@@ -132,6 +137,7 @@ class PortalController extends Controller
         $post = [...$this->newsPayload($news), 'body_html' => $this->sanitizer->clean($news->body)];
 
         return Inertia::render('public/post-show', [
+            'head' => $this->seo->forPost($news),
             'slug' => $slug,
             'kind' => 'berita',
             'post' => $post,
@@ -168,6 +174,7 @@ class PortalController extends Controller
         $post = [...$this->announcementPayload($announcement), 'body_html' => $this->sanitizer->clean($announcement->body)];
 
         return Inertia::render('public/post-show', [
+            'head' => $this->seo->forPost($announcement),
             'slug' => $slug,
             'kind' => 'pengumuman',
             'post' => $post,
@@ -185,6 +192,15 @@ class PortalController extends Controller
             'units' => $this->unitOptions(),
             'unitId' => $unitId,
         ]);
+    }
+
+    public function agendaCalendar(AgendaEvent $event): HttpResponse
+    {
+        abort_unless($event->is_published, 404);
+
+        return response($this->calendar->ics($event))
+            ->header('Content-Type', 'text/calendar; charset=UTF-8')
+            ->header('Content-Disposition', 'attachment; filename="agenda-'.$event->id.'.ics"');
     }
 
     public function gallery(): Response
@@ -225,7 +241,7 @@ class PortalController extends Controller
     {
         $query = Announcement::query()
             ->published()
-            ->where(fn (Builder $query) => $query->whereNull('expires_at')->orWhere('expires_at', '>', now()))
+            ->notExpired()
             ->orderByDesc('is_pinned')
             ->orderByDesc('published_at');
 
@@ -282,6 +298,7 @@ class PortalController extends Controller
                 'location' => $event->event_location,
                 'unit' => $event->unit,
                 'description' => $event->excerpt ?? strip_tags($event->body),
+                'google_calendar_url' => $past ? null : $this->calendar->googleUrl($event),
             ])
             ->values()
             ->all();
