@@ -40,9 +40,15 @@ Route::post('/survei/{id}/respon', [SurveyController::class, 'submit'])
     ->middleware('throttle:10,1')
     ->name('public.survey.submit');
 
-Route::post('/chatbot', ChatController::class)
+Route::post('/chatbot', [ChatController::class, 'ask'])
     ->middleware('throttle:20,1')
     ->name('chatbot.ask');
+Route::post('/chatbot/stream', [ChatController::class, 'stream'])
+    ->middleware('throttle:20,1')
+    ->name('chatbot.stream');
+Route::post('/chatbot/{question:token}/rating', [ChatController::class, 'rate'])
+    ->middleware('throttle:30,1')
+    ->name('chatbot.rate');
 
 // SSO users are trusted at first login, so no email verification step is
 // required. `/dashboard` is kept only as an alias so stale links and the SSO

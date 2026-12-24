@@ -45,6 +45,7 @@ return [
 
     'humas' => [
         'base_url' => env('HUMAS_BASE_URL', 'https://api-humas.putraharapan.my.id'),
+        'admin_url' => env('HUMAS_ADMIN_URL', 'https://humas.putraharapan.my.id'),
         'internal_url' => env('HUMAS_INTERNAL_URL', env('HUMAS_BASE_URL', 'https://api-humas.putraharapan.my.id')),
         'timeout' => (int) env('HUMAS_TIMEOUT', 10),
         'cache_ttl' => (int) env('HUMAS_CACHE_TTL', 300),

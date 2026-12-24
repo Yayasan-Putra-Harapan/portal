@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Services\Rag\RagEvaluator;
 use App\Services\Rag\RagOrchestratorService;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
@@ -18,7 +19,7 @@ class RagExportRagas extends Command
 
     private const OUTPUT = 'app/rag_evaluation/hasil_uji_chatbot_24_inscope.json';
 
-    public function handle(RagOrchestratorService $rag): int
+    public function handle(RagOrchestratorService $rag, RagEvaluator $evaluator): int
     {
         $datasetPath = base_path(self::DATASET);
 
@@ -31,13 +32,14 @@ class RagExportRagas extends Command
         $limit = (int) $this->option('limit');
         $delayMicros = (int) round(((float) $this->option('delay')) * 1_000_000);
 
-        $questions = collect(json_decode(File::get($datasetPath), true)['questions'])
-            ->where('type', 'in-scope')
-            ->values();
+        $questions = $evaluator->inScopeQuestions($datasetPath);
 
         if ($limit > 0) {
             $questions = $questions->take($limit);
         }
+
+        // Every exported answer must come from the model, not from the cache.
+        config(['rag.answer_cache_ttl' => 0]);
 
         $rows = [];
         $bar = $this->output->createProgressBar($questions->count());
@@ -64,7 +66,7 @@ class RagExportRagas extends Command
 
         $outputPath = storage_path(self::OUTPUT);
         File::ensureDirectoryExists(dirname($outputPath));
-        File::put($outputPath, json_encode($rows, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        File::put($outputPath, json_encode($rows, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
 
         $this->info(count($rows)." hasil disimpan: {$outputPath}");
         $this->line('Jalankan skrip RAGAS: python tests/rag_evaluation/ragas_evaluation.py');

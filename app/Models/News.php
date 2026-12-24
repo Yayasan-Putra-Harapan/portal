@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\Storage;
  * @property string|null $cover_path
  * @property string|null $cover_alt
  * @property string|null $unit
+ * @property list<string>|null $unit_codes
  * @property string $body
  * @property bool $is_published
  * @property bool $is_pinned
@@ -39,6 +40,7 @@ use Illuminate\Support\Facades\Storage;
     'cover_path',
     'cover_alt',
     'unit',
+    'unit_codes',
     'body',
     'is_published',
     'is_pinned',
@@ -61,6 +63,7 @@ class News extends Model implements IndexableContent
     protected function casts(): array
     {
         return [
+            'unit_codes' => 'array',
             'indexing_status' => IndexingStatus::class,
             'is_published' => 'boolean',
             'is_pinned' => 'boolean',
@@ -97,7 +100,7 @@ class News extends Model implements IndexableContent
     public function ragBody(): string
     {
         $date = $this->published_at !== null
-            ? 'Tanggal terbit: '.$this->published_at->locale('id')->translatedFormat('d F Y')
+            ? 'Tanggal terbit: '.$this->published_at->settings(['locale' => 'id'])->translatedFormat('d F Y')
             : null;
 
         return implode("\n", array_filter([$this->body, $date]));

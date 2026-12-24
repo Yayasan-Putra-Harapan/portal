@@ -1,7 +1,7 @@
 import { ContentEditPage } from '@/components/admin/content-pages';
-import { newsConfig } from '@/components/admin/content-config';
+import { faqConfig } from '@/components/admin/content-config';
 
-export default function NewsEdit(props: {
+export default function Edit(props: {
     record: Parameters<typeof ContentEditPage>[0]['record'];
     label: string;
     hasCover: boolean;
@@ -10,9 +10,11 @@ export default function NewsEdit(props: {
         <ContentEditPage
             label={props.label}
             hasCover={props.hasCover}
-            extras={newsConfig.extras}
+            extras={faqConfig.extras}
             record={props.record}
-            routes={newsConfig.routes}
+            routes={faqConfig.routes}
+            titleLabel="Pertanyaan"
+            bodyLabel="Jawaban resmi"
         />
     );
 }

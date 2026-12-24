@@ -14,13 +14,13 @@ use Illuminate\Support\Carbon;
  *
  * @property int $id
  * @property string $heading
- * @property list<string> $intro_paragraphs
+ * @property array<int, string> $intro_paragraphs
  * @property string $vision
- * @property list<string> $missions
- * @property list<array{title: string, description: string}> $values
- * @property list<array{name: string, role: string}> $board_members
+ * @property array<int, string> $missions
+ * @property array<int, array{title: string, description: string}> $values
+ * @property array<int, array{name: string, role: string}> $board_members
  * @property string|null $facilities_intro
- * @property list<string> $facilities
+ * @property array<int, string> $facilities
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
@@ -60,7 +60,7 @@ class FoundationProfile extends Model
      */
     public static function current(): self
     {
-        return static::query()->oldest('id')->first() ?? new static(static::defaults());
+        return static::query()->oldest('id')->first() ?? new self(self::defaults());
     }
 
     /**
@@ -118,6 +118,11 @@ class FoundationProfile extends Model
                 'Ruang kelas dengan pendampingan wali kelas',
             ],
         ];
+    }
+
+    public function visionAndMissionText(): string
+    {
+        return "Visi yayasan: {$this->vision}\nMisi yayasan: ".implode(' ', $this->missions ?? []);
     }
 
     /**

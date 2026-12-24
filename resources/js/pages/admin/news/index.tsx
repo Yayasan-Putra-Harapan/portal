@@ -1,20 +1,14 @@
-import { ContentIndexPage } from '@/components/admin/content-pages';
-import { newsConfig } from '@/components/admin/content-config';
+import HumasContentIndex, {
+    type HumasContentProps,
+} from '@/components/admin/humas-content-index';
+import { index } from '@/routes/admin/news';
 
-export default function NewsIndex(props: {
-    rows: Parameters<typeof ContentIndexPage>[0]['rows'];
-    label: string;
-    hasCover: boolean;
-    filters: { q: string | null; status: string | null };
-}) {
-    return (
-        <ContentIndexPage
-            rows={props.rows}
-            label={props.label}
-            hasCover={props.hasCover}
-            filters={props.filters}
-            routes={newsConfig.routes}
-            subtitleColumn={newsConfig.subtitle}
-        />
-    );
+export default function AdminNewsIndex(
+    props: Omit<HumasContentProps, 'baseUrl'>,
+) {
+    return <HumasContentIndex {...props} baseUrl={index.url()} />;
 }
+
+AdminNewsIndex.layout = {
+    breadcrumbs: [{ title: 'Berita', href: index() }],
+};

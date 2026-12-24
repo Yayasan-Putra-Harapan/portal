@@ -19,6 +19,7 @@ use Illuminate\Support\Carbon;
  * @property string $slug
  * @property string|null $excerpt
  * @property string|null $unit
+ * @property list<string>|null $unit_codes
  * @property string $body
  * @property Carbon $event_starts_at
  * @property Carbon|null $event_ends_at
@@ -35,6 +36,7 @@ use Illuminate\Support\Carbon;
     'slug',
     'excerpt',
     'unit',
+    'unit_codes',
     'body',
     'event_starts_at',
     'event_ends_at',
@@ -59,6 +61,7 @@ class AgendaEvent extends Model implements IndexableContent
     protected function casts(): array
     {
         return [
+            'unit_codes' => 'array',
             'indexing_status' => IndexingStatus::class,
             'is_published' => 'boolean',
             'event_starts_at' => 'datetime',
