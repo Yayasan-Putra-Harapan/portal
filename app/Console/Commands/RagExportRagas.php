@@ -39,6 +39,9 @@ class RagExportRagas extends Command
             $questions = $questions->take($limit);
         }
 
+        // Every exported answer must come from the model, not from the cache.
+        config(['rag.answer_cache_ttl' => 0]);
+
         $rows = [];
         $bar = $this->output->createProgressBar($questions->count());
 

@@ -120,6 +120,11 @@ class FoundationProfile extends Model
         ];
     }
 
+    public function visionAndMissionText(): string
+    {
+        return "Visi yayasan: {$this->vision}\nMisi yayasan: ".implode(' ', $this->missions ?? []);
+    }
+
     /**
      * Typed payload shared by the admin form and the public page.
      *

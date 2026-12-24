@@ -40,6 +40,8 @@ type Props = {
     extras: FieldDescriptor[];
     defaults?: ContentFormValues;
     submitLabel: string;
+    titleLabel?: string;
+    bodyLabel?: string;
 };
 
 const fieldClass =
@@ -75,6 +77,8 @@ export function ContentForm({
     extras,
     defaults,
     submitLabel,
+    titleLabel = 'Judul',
+    bodyLabel = 'Isi Konten',
 }: Props) {
     const initial = useMemo<FormData>(() => {
         const base: FormData = {
@@ -146,14 +150,14 @@ export function ContentForm({
         <form onSubmit={submit} className="grid gap-8 lg:grid-cols-[1fr_320px]">
             <div className="space-y-6">
                 <div className="grid gap-2">
-                    <Label htmlFor="title">Judul</Label>
+                    <Label htmlFor="title">{titleLabel}</Label>
                     <Input
                         id="title"
                         value={data.title as string}
                         onChange={(event) =>
                             setData('title', event.target.value)
                         }
-                        placeholder={`Judul ${label.toLowerCase()}`}
+                        placeholder={`${titleLabel} ${label.toLowerCase()}`}
                         autoFocus
                     />
                     <InputError message={errors.title} />
@@ -185,7 +189,7 @@ export function ContentForm({
                 </div>
 
                 <div className="grid gap-2">
-                    <Label htmlFor="body">Isi Konten</Label>
+                    <Label htmlFor="body">{bodyLabel}</Label>
                     <RichTextEditor
                         name="body"
                         value={data.body as string}

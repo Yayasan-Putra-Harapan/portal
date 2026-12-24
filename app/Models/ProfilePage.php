@@ -46,6 +46,8 @@ class ProfilePage extends Model implements IndexableContent
 
     use HasIndexableContent;
 
+    public const VISION_MISSION_SLUG = 'profil-visi-misi';
+
     protected $table = 'profile_pages';
 
     /**
@@ -72,8 +74,16 @@ class ProfilePage extends Model implements IndexableContent
         return $this->title;
     }
 
+    /**
+     * The "Tentang Yayasan" record is the official vision and mission, so the
+     * chatbot reads it from there instead of from this page's own body.
+     */
     public function ragBody(): string
     {
+        if ($this->slug === self::VISION_MISSION_SLUG) {
+            return FoundationProfile::current()->visionAndMissionText();
+        }
+
         return $this->body;
     }
 

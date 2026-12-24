@@ -3,6 +3,12 @@
 namespace App\Providers;
 
 use App\ContentType;
+use App\Jobs\SyncContentVectorJob;
+use App\Jobs\SyncSiteKnowledgeJob;
+use App\Models\ContactSetting;
+use App\Models\EducationUnit;
+use App\Models\FoundationProfile;
+use App\Models\ProfilePage;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Date;
@@ -28,6 +34,26 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
         $this->configureMorphMap();
+        $this->configureSiteKnowledgeSync();
+    }
+
+    /**
+     * Keep the chatbot in step with contact, unit, and foundation edits.
+     */
+    protected function configureSiteKnowledgeSync(): void
+    {
+        foreach ([ContactSetting::class, EducationUnit::class, FoundationProfile::class] as $model) {
+            $model::saved(fn () => SyncSiteKnowledgeJob::dispatch()->afterCommit());
+            $model::deleted(fn () => SyncSiteKnowledgeJob::dispatch()->afterCommit());
+        }
+
+        FoundationProfile::saved(function (): void {
+            $page = ProfilePage::query()->firstWhere('slug', ProfilePage::VISION_MISSION_SLUG);
+
+            if ($page !== null) {
+                SyncContentVectorJob::dispatch($page->getMorphClass(), $page->getKey())->afterCommit();
+            }
+        });
     }
 
     /**

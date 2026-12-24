@@ -25,6 +25,14 @@ import {
     destroy as agendaDestroy,
 } from '@/routes/admin/agenda';
 import {
+    index as faqIndex,
+    create as faqCreate,
+    store as faqStore,
+    edit as faqEdit,
+    update as faqUpdate,
+    destroy as faqDestroy,
+} from '@/routes/admin/faqs';
+import {
     index as programIndex,
     create as programCreate,
     store as programStore,
@@ -238,4 +246,18 @@ export const profileConfig: TypeConfig = {
         destroyUrl: (id) => profileDestroy.url(id),
     },
     subtitle: uk,
+};
+
+export const faqConfig: TypeConfig = {
+    label: 'FAQ',
+    hasCover: false,
+    extras: [],
+    routes: {
+        indexUrl: (query) => faqIndex.url({ query }),
+        createUrl: faqCreate.url(),
+        storeUrl: faqStore.url(),
+        editUrl: (id) => faqEdit.url(id),
+        updateUrl: (id) => faqUpdate.url(id),
+        destroyUrl: (id) => faqDestroy.url(id),
+    },
 };

@@ -6,7 +6,9 @@ import {
     Images,
     Landmark,
     LayoutDashboard,
+    ListChecks,
     Megaphone,
+    MessageCircleQuestion,
     Newspaper,
     Phone,
     School,
@@ -28,6 +30,8 @@ import {
 import { index as agendaIndex } from '@/routes/admin/agenda';
 import { index as announcementsIndex } from '@/routes/admin/announcements';
 import { dashboard } from '@/routes/admin';
+import { index as chatQuestionsIndex } from '@/routes/admin/chat-questions';
+import { index as faqsIndex } from '@/routes/admin/faqs';
 import { index as galleryIndex } from '@/routes/admin/gallery';
 import { index as newsIndex } from '@/routes/admin/news';
 import { edit as kontakEdit } from '@/routes/admin/profil/kontak';
@@ -73,7 +77,15 @@ const groups: NavGroup[] = [
     },
     {
         label: 'Kecerdasan Buatan',
-        items: [{ title: 'RAG & Indeks', href: ragIndex(), icon: Sparkles }],
+        items: [
+            {
+                title: 'Pertanyaan Pengunjung',
+                href: chatQuestionsIndex(),
+                icon: MessageCircleQuestion,
+            },
+            { title: 'FAQ Chatbot', href: faqsIndex(), icon: ListChecks },
+            { title: 'RAG & Indeks', href: ragIndex(), icon: Sparkles },
+        ],
     },
 ];
 
