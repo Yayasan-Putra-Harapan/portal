@@ -37,7 +37,7 @@ abstract class ContentResourceController extends Controller
     abstract protected function viewDir(): string;
 
     /**
-     * Named-route prefix (e.g. "admin.news").
+     * Named-route prefix (e.g. "admin.programs").
      */
     abstract protected function routeName(): string;
 

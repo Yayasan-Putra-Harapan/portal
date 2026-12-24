@@ -14,7 +14,7 @@ use Illuminate\Support\Str;
  * unit, survei) plus the two public write endpoints (masukan, respon survei).
  *
  * Read methods are cached and never throw: when Humas is unreachable the portal
- * falls back to the local database / static content instead of a broken page.
+ * renders empty states instead of a broken page.
  *
  * @phpstan-type Post array{id:int, slug:string, category:string, title:string, unit:?string, date:?string, image:?string, image_alt:?string, excerpt:?string, pinned:bool, body:string}
  * @phpstan-type Agenda array{id:int, title:string, date:?string, time:?string, end_time:?string, location:?string, unit:?string, description:?string}
@@ -48,7 +48,41 @@ class HumasClient
     {
         $items = $this->remember('publications:'.md5((string) json_encode($query)), fn (): array => $this->collection('publikasi', $query));
 
-        return array_values(array_map(fn (array $item): array => $this->mapPublication($item), $items));
+        return $this->mapPublications($items);
+    }
+
+    /**
+     * Uncached publications straight from Humas (used by the sync command).
+     * Throws when Humas is unreachable so callers can abort safely.
+     *
+     * @param  array<string, mixed>  $query
+     * @return list<Post>
+     */
+    public function freshPublications(array $query = []): array
+    {
+        return $this->freshPublicationsPage($query)['items'];
+    }
+
+    /**
+     * One page of uncached publications together with the Humas paginator
+     * metadata (when the endpoint returns a paginator envelope).
+     *
+     * @param  array<string, mixed>  $query
+     * @return array{items: list<Post>, last_page: int|null, current_page: int|null}
+     */
+    public function freshPublicationsPage(array $query = []): array
+    {
+        if (! $this->enabled()) {
+            return ['items' => [], 'last_page' => null, 'current_page' => null];
+        }
+
+        $page = $this->pagedCollection('publikasi', $query);
+
+        return [
+            'items' => $this->mapPublications($page['items']),
+            'last_page' => $page['last_page'],
+            'current_page' => $page['current_page'],
+        ];
     }
 
     /**
@@ -73,16 +107,57 @@ class HumasClient
     {
         $items = $this->remember('agenda:'.md5((string) json_encode($query)), fn (): array => $this->collection('agenda', $query));
 
-        return array_values(array_map(fn (array $item): array => [
-            'id' => (int) ($item['id'] ?? 0),
-            'title' => (string) ($item['nama_kegiatan'] ?? ''),
-            'date' => $this->date($item['tanggal_mulai'] ?? null),
-            'time' => $this->nullableString($item['waktu_kegiatan'] ?? null),
-            'end_time' => null,
-            'location' => $this->nullableString($item['lokasi_kegiatan'] ?? null),
-            'unit' => $this->nullableString($item['label_unit'] ?? null),
-            'description' => $this->excerpt($item['tujuan'] ?? ($item['deskripsi'] ?? null)),
-        ], $items));
+        return $this->mapAgenda($items);
+    }
+
+    /**
+     * Uncached agenda straight from Humas (used by the sync command).
+     * Throws when Humas is unreachable so callers can abort safely.
+     *
+     * @param  array<string, mixed>  $query
+     * @return list<Agenda>
+     */
+    public function freshAgenda(array $query = []): array
+    {
+        return $this->freshAgendaPage($query)['items'];
+    }
+
+    /**
+     * One page of uncached agenda events together with Humas paginator metadata.
+     *
+     * @param  array<string, mixed>  $query
+     * @return array{items: list<Agenda>, last_page: int|null, current_page: int|null}
+     */
+    public function freshAgendaPage(array $query = []): array
+    {
+        if (! $this->enabled()) {
+            return ['items' => [], 'last_page' => null, 'current_page' => null];
+        }
+
+        $page = $this->pagedCollection('agenda', $query);
+
+        return [
+            'items' => $this->mapAgenda($page['items']),
+            'last_page' => $page['last_page'],
+            'current_page' => $page['current_page'],
+        ];
+    }
+
+    /**
+     * Invalidate every cached Humas response after the mirror is refreshed.
+     */
+    public function bumpCacheVersion(): void
+    {
+        $key = 'humas:cache_version';
+        $ttl = 60 * 60 * 24 * 365 * 10;
+
+        // Ensure the key exists, then increment atomically so concurrent sync
+        // runs never overwrite each other with the same version.
+        Cache::add($key, 1, $ttl);
+
+        if (Cache::increment($key) === false) {
+            Cache::forever($key, (int) Cache::get($key, 1) + 1);
+        }
     }
 
     /**
@@ -168,6 +243,33 @@ class HumasClient
     }
 
     /**
+     * @param  list<array<string, mixed>>  $items
+     * @return list<Post>
+     */
+    private function mapPublications(array $items): array
+    {
+        return array_values(array_map(fn (array $item): array => $this->mapPublication($item), $items));
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $items
+     * @return list<Agenda>
+     */
+    private function mapAgenda(array $items): array
+    {
+        return array_values(array_map(fn (array $item): array => [
+            'id' => (int) ($item['id'] ?? 0),
+            'title' => (string) ($item['nama_kegiatan'] ?? ''),
+            'date' => $this->date($item['tanggal_mulai'] ?? null),
+            'time' => $this->nullableString($item['waktu_kegiatan'] ?? null),
+            'end_time' => null,
+            'location' => $this->nullableString($item['lokasi_kegiatan'] ?? null),
+            'unit' => $this->nullableString($item['label_unit'] ?? null),
+            'description' => $this->excerpt($item['tujuan'] ?? ($item['deskripsi'] ?? null)),
+        ], $items));
+    }
+
+    /**
      * @param  array<string, mixed>  $item
      * @return Post
      */
@@ -198,6 +300,18 @@ class HumasClient
      */
     private function collection(string $resource, array $query = []): array
     {
+        return $this->pagedCollection($resource, $query)['items'];
+    }
+
+    /**
+     * Fetch a paginated collection endpoint, preserving Laravel paginator
+     * metadata when Humas wraps the list in a paginator envelope.
+     *
+     * @param  array<string, mixed>  $query
+     * @return array{items: list<array<string, mixed>>, last_page: int|null, current_page: int|null}
+     */
+    private function pagedCollection(string $resource, array $query = []): array
+    {
         $response = $this->request()->get('/api/public/'.$resource, $query);
 
         if ($response->failed()) {
@@ -216,16 +330,24 @@ class HumasClient
             /** @var list<array<string, mixed>> $inner */
             $inner = array_values(array_filter($data['data'], 'is_array'));
 
-            return $inner;
+            return [
+                'items' => $inner,
+                'last_page' => isset($data['last_page']) && is_numeric($data['last_page']) ? (int) $data['last_page'] : null,
+                'current_page' => isset($data['current_page']) && is_numeric($data['current_page']) ? (int) $data['current_page'] : null,
+            ];
         }
 
         if (array_is_list($data)) {
             /** @var list<array<string, mixed>> $data */
-            return array_values(array_filter($data, 'is_array'));
+            return [
+                'items' => array_values(array_filter($data, 'is_array')),
+                'last_page' => null,
+                'current_page' => null,
+            ];
         }
 
         /** @var array<string, mixed> $data */
-        return [$data];
+        return ['items' => [$data], 'last_page' => null, 'current_page' => null];
     }
 
     /**
@@ -267,10 +389,11 @@ class HumasClient
         }
 
         $ttl = (int) config('services.humas.cache_ttl');
+        $version = (int) Cache::get('humas:cache_version', 1);
 
         // Cache failures briefly too, so an outage does not turn every render
         // into a fresh stack of timeouts.
-        return Cache::remember("humas:{$key}", $ttl, function () use ($callback, $key): array {
+        return Cache::remember("humas:v{$version}:{$key}", $ttl, function () use ($callback, $key): array {
             try {
                 return $callback();
             } catch (\Throwable $exception) {

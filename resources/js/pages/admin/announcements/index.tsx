@@ -1,20 +1,14 @@
-import { ContentIndexPage } from '@/components/admin/content-pages';
-import { announcementConfig } from '@/components/admin/content-config';
+import HumasContentIndex, {
+    type HumasContentProps,
+} from '@/components/admin/humas-content-index';
+import { index } from '@/routes/admin/announcements';
 
-export default function Index(props: {
-    rows: Parameters<typeof ContentIndexPage>[0]['rows'];
-    label: string;
-    hasCover: boolean;
-    filters: { q: string | null; status: string | null };
-}) {
-    return (
-        <ContentIndexPage
-            rows={props.rows}
-            label={props.label}
-            hasCover={props.hasCover}
-            filters={props.filters}
-            routes={announcementConfig.routes}
-            subtitleColumn={announcementConfig.subtitle}
-        />
-    );
+export default function AdminAnnouncementsIndex(
+    props: Omit<HumasContentProps, 'baseUrl'>,
+) {
+    return <HumasContentIndex {...props} baseUrl={index.url()} />;
 }
+
+AdminAnnouncementsIndex.layout = {
+    breadcrumbs: [{ title: 'Pengumuman', href: index() }],
+};

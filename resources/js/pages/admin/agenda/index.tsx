@@ -1,20 +1,14 @@
-import { ContentIndexPage } from '@/components/admin/content-pages';
-import { agendaConfig } from '@/components/admin/content-config';
+import HumasContentIndex, {
+    type HumasContentProps,
+} from '@/components/admin/humas-content-index';
+import { index } from '@/routes/admin/agenda';
 
-export default function Index(props: {
-    rows: Parameters<typeof ContentIndexPage>[0]['rows'];
-    label: string;
-    hasCover: boolean;
-    filters: { q: string | null; status: string | null };
-}) {
-    return (
-        <ContentIndexPage
-            rows={props.rows}
-            label={props.label}
-            hasCover={props.hasCover}
-            filters={props.filters}
-            routes={agendaConfig.routes}
-            subtitleColumn={agendaConfig.subtitle}
-        />
-    );
+export default function AdminAgendaIndex(
+    props: Omit<HumasContentProps, 'baseUrl'>,
+) {
+    return <HumasContentIndex {...props} baseUrl={index.url()} />;
 }
+
+AdminAgendaIndex.layout = {
+    breadcrumbs: [{ title: 'Agenda', href: index() }],
+};

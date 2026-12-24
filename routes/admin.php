@@ -1,7 +1,5 @@
 <?php
 
-use App\Http\Controllers\Admin\AgendaController;
-use App\Http\Controllers\Admin\AnnouncementController;
 use App\Http\Controllers\Admin\ChatQuestionController;
 use App\Http\Controllers\Admin\ContactSettingController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -9,7 +7,7 @@ use App\Http\Controllers\Admin\EducationUnitController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\FoundationProfileController;
 use App\Http\Controllers\Admin\GalleryController;
-use App\Http\Controllers\Admin\NewsController;
+use App\Http\Controllers\Admin\HumasContentController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ProgramController;
 use App\Http\Controllers\Admin\RagController;
@@ -38,17 +36,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('profil/kontak', [ContactSettingController::class, 'edit'])->name('profil.kontak.edit');
     Route::put('profil/kontak', [ContactSettingController::class, 'update'])->name('profil.kontak.update');
 
-    Route::resource('news', NewsController::class)
-        ->except(['show'])
-        ->parameters(['news' => 'record']);
-
-    Route::resource('announcements', AnnouncementController::class)
-        ->except(['show'])
-        ->parameters(['announcements' => 'record']);
-
-    Route::resource('agenda', AgendaController::class)
-        ->except(['show'])
-        ->parameters(['agenda' => 'record']);
+    Route::get('news', [HumasContentController::class, 'news'])->name('news.index');
+    Route::get('announcements', [HumasContentController::class, 'announcements'])->name('announcements.index');
+    Route::get('agenda', [HumasContentController::class, 'agenda'])->name('agenda.index');
 
     Route::resource('programs', ProgramController::class)
         ->except(['show'])
