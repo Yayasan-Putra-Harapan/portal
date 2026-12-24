@@ -11,20 +11,20 @@ export function PortalPagination({ pagination }: Props) {
     }
 
     const linkClass =
-        'inline-flex items-center rounded-full border border-line bg-paper px-4 py-2 text-sm text-ink/70 transition-colors hover:border-forest hover:text-forest';
+        'inline-flex items-center rounded-xl border-2 border-nila px-5 py-2.5 text-base font-semibold transition-colors hover:bg-nila hover:text-white';
     const disabledClass =
-        'inline-flex items-center rounded-full border border-line/60 px-4 py-2 text-sm text-ink/30';
+        'inline-flex items-center rounded-xl border-2 border-abu px-5 py-2.5 text-base font-semibold text-nila/45';
 
     return (
         <nav
             aria-label="Navigasi halaman"
-            className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-sm text-ink/60"
+            className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t-2 border-nila pt-6 text-base"
         >
             <span>
                 Halaman {pagination.current_page} dari {pagination.last_page}
                 {pagination.from !== null && pagination.to !== null && (
                     <>
-                        {' · '}
+                        {', '}
                         {pagination.from}–{pagination.to} dari{' '}
                         {pagination.total}
                     </>

@@ -15,6 +15,22 @@
 
     --font-display: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
 
+    /* Beranda "Bintang Delapan": huruf geometris untuk judul, naskh untuk
+       ayat, dan palet biru logo + warna seragam (kuning PAUD, merah SD,
+       biru SMP, putih-abu SMA). */
+    --font-kufi: 'Alexandria', ui-sans-serif, system-ui, sans-serif;
+    --font-naskh: 'Amiri', 'Traditional Arabic', serif;
+
+    --color-laut: #0a5bc4;
+    --color-nila: #0a2350;
+    --color-langit: #7cd0ff;
+    --color-awan: #eaf4ff;
+    --color-kunyit: #ffc21a;
+    --color-kunyit-muda: #ffdc73;
+    --color-kunyit-tua: #ffa800;
+    --color-delima: #d92b3a;
+    --color-abu: #cbd9ea;
+
     /* Palette: "biru muda" — sky / azure education theme.
        Nama token dipertahankan (bone/paper/ink/forest/moss/brass/sand/line)
        agar seluruh komponen tetap memakai nama class yang sama. */
@@ -62,9 +78,6 @@
 
     --color-chart-1: var(--chart-1);
     --color-chart-2: var(--chart-2);
-    --color-chart-3: var(--chart-3);
-    --color-chart-4: var(--chart-4);
-    --color-chart-5: var(--chart-5);
 
     --color-sidebar: var(--sidebar);
     --color-sidebar-foreground: var(--sidebar-foreground);
@@ -76,78 +89,71 @@
     --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* Panel admin memakai identitas "biru muda" yang sama dengan portal publik:
-   latar putih dingin, aksen azure-forest, sidebar bernuansa langit. Nilai
-   diturunkan dari palet #155a9e / #57b8ef agar kedua area terasa satu brand. */
+/* Panel admin: latar polos, garis tipis, dan biru logo (laut, nila) yang sama
+   dengan portal publik. chart-1 dan chart-2 lolos uji buta warna di kedua mode. */
 :root {
-    --background: oklch(0.985 0.006 240);
-    --foreground: oklch(0.27 0.05 253);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.27 0.05 253);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.27 0.05 253);
-    --primary: oklch(0.47 0.13 253);
-    --primary-foreground: oklch(0.99 0.005 240);
-    --secondary: oklch(0.955 0.015 237);
-    --secondary-foreground: oklch(0.34 0.07 253);
-    --muted: oklch(0.962 0.011 240);
-    --muted-foreground: oklch(0.52 0.035 250);
-    --accent: oklch(0.94 0.03 237);
-    --accent-foreground: oklch(0.34 0.09 253);
-    --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: oklch(0.99 0.005 240);
-    --border: oklch(0.9 0.02 240);
-    --input: oklch(0.9 0.02 240);
-    --ring: oklch(0.68 0.11 243);
-    --chart-1: oklch(0.6 0.15 250);
-    --chart-2: oklch(0.7 0.12 210);
-    --chart-3: oklch(0.52 0.11 253);
-    --chart-4: oklch(0.78 0.13 195);
-    --chart-5: oklch(0.66 0.16 265);
-    --radius: 0.75rem;
-    --sidebar: oklch(0.985 0.008 240);
-    --sidebar-foreground: oklch(0.34 0.06 253);
-    --sidebar-primary: oklch(0.47 0.13 253);
-    --sidebar-primary-foreground: oklch(0.99 0.005 240);
-    --sidebar-accent: oklch(0.93 0.035 237);
-    --sidebar-accent-foreground: oklch(0.35 0.1 253);
-    --sidebar-border: oklch(0.9 0.02 240);
-    --sidebar-ring: oklch(0.68 0.11 243);
+    --background: #ffffff;
+    --foreground: #0a2350;
+    --card: #ffffff;
+    --card-foreground: #0a2350;
+    --popover: #ffffff;
+    --popover-foreground: #0a2350;
+    --primary: #0a5bc4;
+    --primary-foreground: #ffffff;
+    --secondary: #eef3fa;
+    --secondary-foreground: #0a2350;
+    --muted: #f4f7fb;
+    --muted-foreground: #55658a;
+    --accent: #eaf2fd;
+    --accent-foreground: #0a2350;
+    --destructive: #c81e2e;
+    --destructive-foreground: #ffffff;
+    --border: #dde5f0;
+    --input: #c9d5e6;
+    --ring: #0a5bc4;
+    --chart-1: #0a5bc4;
+    --chart-2: #d97a00;
+    --radius: 0.5rem;
+    --sidebar: #f6f9fd;
+    --sidebar-foreground: #2b3f69;
+    --sidebar-primary: #0a5bc4;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #e1ecfb;
+    --sidebar-accent-foreground: #0a2350;
+    --sidebar-border: #dde5f0;
+    --sidebar-ring: #0a5bc4;
 }
 
 .dark {
-    --background: oklch(0.22 0.035 255);
-    --foreground: oklch(0.96 0.012 235);
-    --card: oklch(0.26 0.038 255);
-    --card-foreground: oklch(0.96 0.012 235);
-    --popover: oklch(0.26 0.038 255);
-    --popover-foreground: oklch(0.96 0.012 235);
-    --primary: oklch(0.72 0.13 240);
-    --primary-foreground: oklch(0.2 0.04 255);
-    --secondary: oklch(0.31 0.04 255);
-    --secondary-foreground: oklch(0.96 0.012 235);
-    --muted: oklch(0.31 0.04 255);
-    --muted-foreground: oklch(0.72 0.03 240);
-    --accent: oklch(0.35 0.055 250);
-    --accent-foreground: oklch(0.96 0.012 235);
-    --destructive: oklch(0.65 0.19 25);
-    --destructive-foreground: oklch(0.98 0.01 235);
-    --border: oklch(0.37 0.04 255 / 70%);
-    --input: oklch(0.37 0.04 255 / 70%);
-    --ring: oklch(0.6 0.12 243);
-    --chart-1: oklch(0.68 0.16 250);
-    --chart-2: oklch(0.74 0.13 210);
-    --chart-3: oklch(0.62 0.13 253);
-    --chart-4: oklch(0.8 0.14 195);
-    --chart-5: oklch(0.7 0.17 265);
-    --sidebar: oklch(0.2 0.035 255);
-    --sidebar-foreground: oklch(0.9 0.02 240);
-    --sidebar-primary: oklch(0.72 0.13 240);
-    --sidebar-primary-foreground: oklch(0.2 0.04 255);
-    --sidebar-accent: oklch(0.3 0.05 253);
-    --sidebar-accent-foreground: oklch(0.96 0.012 235);
-    --sidebar-border: oklch(0.33 0.04 255 / 70%);
-    --sidebar-ring: oklch(0.6 0.12 243);
+    --background: #0e1728;
+    --foreground: #e9eff9;
+    --card: #121d31;
+    --card-foreground: #e9eff9;
+    --popover: #16233a;
+    --popover-foreground: #e9eff9;
+    --primary: #62a8f7;
+    --primary-foreground: #081a36;
+    --secondary: #1c2a44;
+    --secondary-foreground: #e9eff9;
+    --muted: #17233a;
+    --muted-foreground: #a0b1cd;
+    --accent: #1c2d4b;
+    --accent-foreground: #e9eff9;
+    --destructive: #f2707c;
+    --destructive-foreground: #1a0508;
+    --border: #26354f;
+    --input: #35476a;
+    --ring: #62a8f7;
+    --chart-1: #4a94ee;
+    --chart-2: #cc7a12;
+    --sidebar: #0a1221;
+    --sidebar-foreground: #b9c7de;
+    --sidebar-primary: #62a8f7;
+    --sidebar-primary-foreground: #081a36;
+    --sidebar-accent: #1a2b48;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #1f2d46;
+    --sidebar-ring: #62a8f7;
 }
 
 @layer base {
@@ -182,23 +188,13 @@
 }
 
 :root {
-    --surface: oklch(1 0 0);
-    --surface-muted: oklch(0.968 0.01 240);
-    --surface-strong: oklch(0.945 0.02 237);
-    --hairline: oklch(0.9 0.02 240);
-    --heading: oklch(0.27 0.05 253);
-    --body: oklch(0.36 0.04 253);
-    --subtle: oklch(0.55 0.03 250);
-}
-
-.dark {
-    --surface: oklch(0.26 0.038 255);
-    --surface-muted: oklch(0.3 0.04 255);
-    --surface-strong: oklch(0.34 0.045 255);
-    --hairline: oklch(0.38 0.04 255 / 65%);
-    --heading: oklch(0.97 0.012 235);
-    --body: oklch(0.9 0.02 240);
-    --subtle: oklch(0.72 0.03 240);
+    --surface: var(--card);
+    --surface-muted: var(--muted);
+    --surface-strong: var(--accent);
+    --hairline: var(--border);
+    --heading: var(--foreground);
+    --body: var(--foreground);
+    --subtle: var(--muted-foreground);
 }
 
 @layer base {
@@ -216,7 +212,7 @@
     }
 
     .portal :focus-visible {
-        outline: 2px solid var(--color-brass);
+        outline: 2px solid currentColor;
         outline-offset: 3px;
     }
 
@@ -303,6 +299,93 @@
     }
 }
 
+/* ── Bintang delapan (khatam) ────────────────────────────────────────────
+   Bentuk logo yayasan: dua persegi yang saling menindih. `khatam-turn`
+   adalah bentuk yang sama, diputar 22,5° supaya pas di antara keping. */
+.khatam {
+    clip-path: polygon(
+        50% 0%,
+        64.65% 14.65%,
+        85.36% 14.65%,
+        85.36% 35.36%,
+        100% 50%,
+        85.36% 64.65%,
+        85.36% 85.36%,
+        64.65% 85.36%,
+        50% 100%,
+        35.36% 85.36%,
+        14.65% 85.36%,
+        14.65% 64.65%,
+        0% 50%,
+        14.65% 35.36%,
+        14.65% 14.65%,
+        35.36% 14.65%
+    );
+}
+
+@keyframes khatam-photo {
+    from {
+        opacity: 0;
+        scale: 1.08;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+.khatam-photo {
+    animation: khatam-photo 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Penggeser usia di beranda */
+.age-range {
+    appearance: none;
+    background: transparent;
+    cursor: grab;
+}
+
+.age-range:active {
+    cursor: grabbing;
+}
+
+.age-range::-webkit-slider-runnable-track {
+    height: 0.75rem;
+    border-radius: 999px;
+    background: var(--color-nila);
+}
+
+.age-range::-moz-range-track {
+    height: 0.75rem;
+    border-radius: 999px;
+    background: var(--color-nila);
+}
+
+.age-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-top: -1rem;
+    border: 5px solid var(--color-nila);
+    border-radius: 999px;
+    background: var(--color-kunyit);
+}
+
+.age-range::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 5px solid var(--color-nila);
+    border-radius: 999px;
+    background: var(--color-kunyit);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .khatam-photo {
+        animation: none;
+    }
+}
+
 /* ── Konten kaya (WYSIWYG) ───────────────────────────────────────────────
    Satu set gaya dipakai bersama oleh editor admin dan halaman publik agar
    tulisan tampil sama saat disunting dan saat dibaca. */
@@ -320,9 +403,10 @@
 .prose-portal h2,
 .prose-portal h3,
 .prose-portal h4 {
-    font-family: var(--font-display);
+    font-family: var(--font-kufi);
     color: var(--color-ink);
-    line-height: 1.15;
+    font-weight: 700;
+    line-height: 1.2;
     letter-spacing: -0.01em;
     margin-top: 1.8em;
 }
@@ -427,7 +511,7 @@
 
 /* Tiptap: ProseMirror editing surface. */
 .tiptap-editor .ProseMirror {
-    min-height: 20rem;
+    min-height: 15rem;
     outline: none;
 }
 
@@ -480,14 +564,14 @@
 
 .tiptap-editor .ProseMirror td,
 .tiptap-editor .ProseMirror th {
-    border: 1px solid var(--color-line);
+    border: 1px solid var(--color-hairline);
     padding: 0.5rem 0.7rem;
     vertical-align: top;
     position: relative;
 }
 
 .tiptap-editor .ProseMirror th {
-    background: var(--color-bone);
+    background: var(--color-surface-muted);
     font-weight: 600;
 }
 
@@ -495,7 +579,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: color-mix(in oklab, var(--color-forest) 12%, transparent);
+    background: color-mix(in oklab, var(--color-primary) 12%, transparent);
     pointer-events: none;
 }
 

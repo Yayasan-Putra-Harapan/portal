@@ -72,7 +72,7 @@ class FoundationProfile extends Model
             'heading' => 'Berawal dari satu lingkaran pembinaan.',
             'intro_paragraphs' => [
                 'Yayasan Pendidikan Islam Putra Harapan berdiri di Purwokerto Barat di bawah naungan Yayasan Islam Abdul Mukti Purwokerto. Lembaga ini tumbuh dari pendidikan usia dini dan sekolah dasar, lalu menambah jenjang menengah dengan model boarding school.',
-                'Hari ini delapan unit berjalan bersama: TPA, PG, TK, SD, SMP, SMP Boarding, SMA, dan SMA Boarding School. Masing-masing punya kepala sekolah dan ritme hariannya sendiri, tetapi kurikulum karakter, pembiasaan ibadah, dan komunikasi dengan orang tua dirawat dalam satu arah.',
+                'Hari ini enam unit berjalan bersama: TPA, PG, TK, SD, SMP, dan SMA. SMP dan SMA juga membuka pilihan boarding. Masing-masing punya kepala sekolah dan ritme hariannya sendiri, tetapi kurikulum karakter, pembiasaan ibadah, dan komunikasi dengan orang tua dirawat dalam satu arah.',
                 'Yayasan tidak mengejar perubahan yang tergesa-gesa. Yang dijaga adalah hal-hal yang berulang: guru mengenal siswa, orang tua tahu perkembangan anak, dan setiap jenjang menyiapkan langkah berikutnya.',
             ],
             'vision' => 'Menjadi lembaga pendidikan Islam yang menyemai calon pemimpin: bertaqwa, berilmu, beramal, dan berakhlak mulia.',
@@ -108,7 +108,7 @@ class FoundationProfile extends Model
                 ['name' => 'H. Sulaiman Hadi', 'role' => 'Bidang sarana dan prasarana'],
                 ['name' => 'Ust. Fathur Rahman, S.Pd.', 'role' => 'Bidang kesiswaan'],
             ],
-            'facilities_intro' => 'Sarana dipakai bergantian antarjenjang dan dirawat bersama. Asrama menjadi bagian keseharian SMP dan SMA Boarding School.',
+            'facilities_intro' => 'Sarana dipakai bergantian antarjenjang dan dirawat bersama. Asrama menjadi bagian keseharian siswa SMP dan SMA yang mengikuti boarding.',
             'facilities' => [
                 'Masjid dan aula serbaguna',
                 'Asrama putra dan putri untuk SMP–SMA',

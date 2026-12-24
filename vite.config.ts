@@ -19,6 +19,15 @@ export default defineConfig({
                 bunny('Fraunces', {
                     weights: [400, 500, 600],
                 }),
+                bunny('Alexandria', {
+                    weights: [500, 700],
+                }),
+                bunny('Amiri', {
+                    weights: [400],
+                    subsets: ['arabic'],
+                    preload: false,
+                    optimizedFallbacks: false,
+                }),
             ],
         }),
         inertia(),

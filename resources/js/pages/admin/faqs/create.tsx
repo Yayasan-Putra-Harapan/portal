@@ -1,6 +1,6 @@
 import { ContentCreatePage } from '@/components/admin/content-pages';
 import { faqConfig } from '@/components/admin/content-config';
-import { store } from '@/routes/admin/faqs';
+import { index, store } from '@/routes/admin/faqs';
 
 export default function Create(props: {
     label: string;
@@ -26,3 +26,10 @@ export default function Create(props: {
         />
     );
 }
+
+Create.layout = {
+    breadcrumbs: [
+        { title: 'FAQ Chatbot', href: index() },
+        { title: 'Tambah', href: index() },
+    ],
+};

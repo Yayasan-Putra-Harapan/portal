@@ -1,11 +1,11 @@
 export const yayasan = {
     name: 'Yayasan Pendidikan Islam Putra Harapan',
-    intro: 'Satu yayasan yang menaungi unit pendidikan dari TPA, PG, TK, SD, hingga SMP dan SMA Boarding School. Anak bertumbuh dalam satu lingkaran pendidikan yang utuh: iman, ilmu, amal, dan akhlak.',
+    intro: 'Satu yayasan yang menaungi unit pendidikan dari TPA, PG, TK, SD, SMP, hingga SMA, dengan pilihan boarding di SMP dan SMA. Anak bertumbuh dalam satu lingkaran pendidikan yang utuh: iman, ilmu, amal, dan akhlak.',
 };
 
 export const ppdb = {
     year: '2027/2028',
-    intro: 'Pendaftaran dibuka untuk TPA, PG, TK, SD, SMP, SMP Boarding, SMA, dan SMA Boarding School. Pilih jenjang, ikuti alurnya, dan hubungi panitia bila ada yang perlu ditanyakan.',
+    intro: 'Pendaftaran dibuka untuk TPA, PG, TK, SD, SMP, dan SMA, dengan pilihan boarding di SMP dan SMA. Pilih jenjang, ikuti alurnya, dan hubungi panitia bila ada yang perlu ditanyakan.',
     steps: [
         {
             title: 'Pilih jenjang',
@@ -45,15 +45,15 @@ export const ppdb = {
     links: [
         { unit: 'PAUD & SD', url: 'https://bit.ly/ayosekolahdiputraharapan' },
         {
-            unit: 'SMP Boarding School',
+            unit: 'SMP',
             url: 'https://docs.google.com/forms/d/e/1FAIpQLSeAi5GGEyUhkek41X8myOhnrA-6qNMJZdtOUJj-lpeKYUC8rQ/viewform',
         },
-        { unit: 'SMA Boarding School', url: 'https://s.id/DaftarSMABSPH' },
+        { unit: 'SMA', url: 'https://s.id/DaftarSMABSPH' },
     ],
     faqs: [
         {
             question: 'Apakah SMP dan SMA wajib mondok?',
-            answer: 'Ya. SMP dan SMA Putra Harapan berjalan sebagai boarding school. Pendampingan asrama menjadi bagian dari program sekolah.',
+            answer: 'Tidak. Boarding adalah pilihan bagi siswa SMP dan SMA yang ingin tinggal di asrama.',
         },
         {
             question: 'Apakah tersedia beasiswa?',
@@ -88,4 +88,9 @@ export function dateParts(iso: string) {
         year: date.getFullYear(),
         weekday: date.toLocaleDateString('id-ID', { weekday: 'long' }),
     };
+}
+
+/** Ubah nomor lokal (08…) ke format internasional untuk wa.me. */
+export function whatsappUrl(phone: string): string {
+    return `https://wa.me/${phone.replace(/\D/g, '').replace(/^0/, '62')}`;
 }

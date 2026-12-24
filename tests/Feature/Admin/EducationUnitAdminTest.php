@@ -55,7 +55,7 @@ class EducationUnitAdminTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('admin/profil/jenjang')
-                ->has('units', 8)
+                ->has('units', 6)
                 ->where('units.0.slug', 'tpa')
                 ->where('units.0.name', 'Taman Penitipan Anak')
                 ->where('tab', 'tpa')
@@ -70,7 +70,7 @@ class EducationUnitAdminTest extends TestCase
             ->assertSessionHasNoErrors()
             ->assertRedirect(route('admin.profil.jenjang.edit', ['tab' => 'sd']));
 
-        $this->assertSame(8, EducationUnit::query()->count());
+        $this->assertSame(6, EducationUnit::query()->count());
 
         $sd = EducationUnit::query()->where('slug', 'sd')->sole();
 
@@ -160,9 +160,27 @@ class EducationUnitAdminTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('public/units')
-                ->has('portalUnits', 8)
+                ->has('portalUnits', 6)
                 ->where('portalUnits.0.slug', 'tpa')
-                ->where('portalUnits.7.level', 'SMA Boarding')
+                ->where('portalUnits.4.programs.0', 'Pilihan boarding (tinggal di asrama)')
+                ->where('portalUnits.5.level', 'SMA')
             );
+    }
+
+    public function test_migration_folds_boarding_units_into_smp_and_sma(): void
+    {
+        foreach (['smp', 'smp-boarding', 'sma', 'sma-boarding'] as $slug) {
+            EducationUnit::factory()->create(['slug' => $slug, 'programs' => ['Pramuka']]);
+        }
+
+        $migration = require database_path('migrations/2026_12_24_040016_merge_boarding_units_into_smp_and_sma.php');
+        $migration->up();
+        $migration->up();
+
+        $this->assertEqualsCanonicalizing(['smp', 'sma'], EducationUnit::query()->pluck('slug')->all());
+        $this->assertSame(
+            ['Pilihan boarding (tinggal di asrama)', 'Pramuka'],
+            EducationUnit::query()->where('slug', 'smp')->sole()->programs,
+        );
     }
 }

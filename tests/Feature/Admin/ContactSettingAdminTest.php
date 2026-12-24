@@ -43,7 +43,7 @@ class ContactSettingAdminTest extends TestCase
                 ->component('admin/profil/kontak')
                 ->where('contact.office', ContactSetting::defaults()['office'])
                 ->where('contact.ppdb_phone', ContactSetting::defaults()['ppdb_phone'])
-                ->has('unitContacts', 8)
+                ->has('unitContacts', 6)
                 ->where('updated_at', null)
             );
     }

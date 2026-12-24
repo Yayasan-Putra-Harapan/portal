@@ -1,6 +1,6 @@
 import { useId } from 'react';
 
-type MotifVariant = 'star' | 'grid' | 'dots';
+type MotifVariant = 'star' | 'grid' | 'dots' | 'khatam';
 
 /**
  * Geometric background motif drawn from the yayasan identity: an eight-point
@@ -42,6 +42,20 @@ export function PortalMotif({
                             />
                             <circle cx="44" cy="44" r="5.5" />
                             <path d="M44 0v21M44 67v21M0 44h21M67 44h21" />
+                        </g>
+                    </pattern>
+                )}
+
+                {variant === 'khatam' && (
+                    <pattern
+                        id={patternId}
+                        width="120"
+                        height="120"
+                        patternUnits="userSpaceOnUse"
+                    >
+                        <g fill="none" stroke="currentColor" strokeWidth="1.5">
+                            <path d="M60 0 77.6 17.6 102.4 17.6 102.4 42.4 120 60 102.4 77.6 102.4 102.4 77.6 102.4 60 120 42.4 102.4 17.6 102.4 17.6 77.6 0 60 17.6 42.4 17.6 17.6 42.4 17.6Z" />
+                            <path d="M0 0 17.6 17.6M120 0 102.4 17.6M0 120 17.6 102.4M120 120 102.4 102.4" />
                         </g>
                     </pattern>
                 )}

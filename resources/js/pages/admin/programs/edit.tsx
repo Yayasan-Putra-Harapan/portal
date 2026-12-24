@@ -1,5 +1,6 @@
 import { ContentEditPage } from '@/components/admin/content-pages';
 import { programConfig } from '@/components/admin/content-config';
+import { index } from '@/routes/admin/programs';
 
 export default function Edit(props: {
     record: Parameters<typeof ContentEditPage>[0]['record'];
@@ -16,3 +17,10 @@ export default function Edit(props: {
         />
     );
 }
+
+Edit.layout = {
+    breadcrumbs: [
+        { title: 'Program', href: index() },
+        { title: 'Edit', href: index() },
+    ],
+};

@@ -2,8 +2,11 @@ import { Head } from '@inertiajs/react';
 import { useRef } from 'react';
 import { PageHero } from '@/components/portal/page-hero';
 import { UnitFilter, type UnitOption } from '@/components/portal/unit-filter';
+import { DateTile, EmptyState } from '@/components/portal/portal-blocks';
 import { dateParts } from '@/data/portal';
 import { useReveal } from '@/lib/gsap';
+import { container, heading } from '@/lib/portal-ui';
+import { cn } from '@/lib/utils';
 import { agenda as agendaIndex } from '@/routes/public';
 
 type DbEvent = {
@@ -47,64 +50,68 @@ function monthLabel(month: string): string {
     });
 }
 
-function AgendaMonths({ items }: { items: AgendaCard[] }) {
+function AgendaMonths({
+    items,
+    isPast = false,
+}: {
+    items: AgendaCard[];
+    isPast?: boolean;
+}) {
     const months = [...new Set(items.map((item) => item.date.slice(0, 7)))];
 
     return (
         <div className="space-y-14">
             {months.map((month) => (
-                <div key={month}>
-                    <h3 className="font-display text-2xl leading-none tracking-tight md:text-3xl">
+                <div
+                    key={month}
+                    className="grid gap-x-14 gap-y-4 border-t-2 border-nila pt-6 lg:grid-cols-[18rem_1fr]"
+                >
+                    <h3 className="font-kufi text-2xl leading-tight font-bold lg:sticky lg:top-28 lg:self-start">
                         {monthLabel(month)}
                     </h3>
 
-                    <ul className="mt-6">
+                    <ul>
                         {items
                             .filter((item) => item.date.startsWith(month))
-                            .map((item) => {
-                                const parts = dateParts(item.date);
-
-                                return (
-                                    <li
-                                        key={`${item.date}-${item.title}`}
-                                        data-reveal
-                                        className="grid gap-4 py-6 sm:grid-cols-[120px_1fr] sm:gap-10"
-                                    >
-                                        <time
-                                            dateTime={item.date}
-                                            className="flex items-baseline gap-2 sm:block"
-                                        >
-                                            <span className="font-display text-4xl leading-none text-forest">
-                                                {parts.day}
-                                            </span>
-                                            <span className="text-sm text-ink/55 sm:mt-1 sm:block">
-                                                {parts.month} {parts.year}
-                                            </span>
-                                        </time>
-
-                                        <div>
-                                            <h4 className="font-display text-xl leading-tight tracking-tight md:text-2xl">
-                                                {item.title}
-                                            </h4>
-                                            <p className="mt-1 text-sm text-ink/60">
-                                                {[item.time, item.location]
-                                                    .filter(Boolean)
-                                                    .join(' · ')}
+                            .map((item) => (
+                                <li
+                                    key={`${item.date}-${item.title}`}
+                                    data-reveal
+                                    className="grid grid-cols-[4.75rem_1fr] gap-5 border-b border-abu py-7 first:pt-0 last:border-b-0 sm:gap-8"
+                                >
+                                    <DateTile
+                                        date={item.date}
+                                        className={
+                                            isPast ? 'bg-abu' : 'bg-kunyit'
+                                        }
+                                    />
+                                    <div>
+                                        <h4 className="font-kufi text-xl leading-snug font-bold md:text-2xl">
+                                            {item.title}
+                                        </h4>
+                                        <p className="mt-2 text-base font-semibold">
+                                            {[
+                                                dateParts(item.date).weekday,
+                                                item.time &&
+                                                    `pukul ${item.time}`,
+                                                item.location,
+                                            ]
+                                                .filter(Boolean)
+                                                .join(', ')}
+                                        </p>
+                                        {item.description && (
+                                            <p className="mt-2 max-w-2xl text-base leading-relaxed text-nila/85">
+                                                {item.description}
                                             </p>
-                                            {item.description && (
-                                                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/70">
-                                                    {item.description}
-                                                </p>
-                                            )}
-                                            {item.unit && (
-                                                <p className="mt-2 text-sm text-moss">
-                                                    {item.unit}
-                                                </p>
-                                            )}
-                                        </div>
-                                    </li>
-                                );
-                            })}
+                                        )}
+                                        {item.unit && (
+                                            <p className="mt-2 text-[15px] font-semibold text-laut">
+                                                {item.unit}
+                                            </p>
+                                        )}
+                                    </div>
+                                </li>
+                            ))}
                     </ul>
                 </div>
             ))}
@@ -144,43 +151,33 @@ export default function PublicAgenda({
                 lead="Kegiatan yang terbuka untuk orang tua, calon siswa, dan masyarakat. Jadwal dapat berubah; konfirmasi melalui panitia bila akan hadir."
             />
 
-            {units.length > 0 && (
-                <div className="mx-auto flex max-w-6xl justify-end px-5 pt-10">
-                    <UnitFilter
-                        units={units}
-                        current={unitId}
-                        url={agendaIndex.url()}
-                    />
-                </div>
-            )}
+            <section className={cn(container, 'py-12 md:py-16')}>
+                <UnitFilter
+                    units={units}
+                    current={unitId}
+                    url={agendaIndex.url()}
+                />
 
-            <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-                <h2 className="font-display text-3xl leading-none tracking-tight md:text-4xl">
-                    Agenda mendatang
-                </h2>
-
+                <h2 className={cn(heading, 'mt-12')}>Agenda mendatang</h2>
                 <div className="mt-10">
                     {upcoming.length === 0 ? (
-                        <p className="text-sm text-ink/60">
-                            Belum ada agenda mendatang.
-                        </p>
+                        <EmptyState>Belum ada agenda mendatang.</EmptyState>
                     ) : (
                         <AgendaMonths items={upcoming} />
                     )}
                 </div>
-
-                {past.length > 0 && (
-                    <div className="mt-20 border-t border-line pt-16">
-                        <h2 className="font-display text-3xl leading-none tracking-tight md:text-4xl">
-                            Agenda yang sudah berlangsung
-                        </h2>
-
-                        <div className="mt-10 opacity-80">
-                            <AgendaMonths items={past} />
-                        </div>
-                    </div>
-                )}
             </section>
+
+            {past.length > 0 && (
+                <section className={cn(container, 'pt-8 pb-20 md:pb-28')}>
+                    <h2 className="font-kufi text-3xl leading-tight font-bold tracking-tight md:text-4xl">
+                        Agenda yang sudah berlangsung
+                    </h2>
+                    <div className="mt-10">
+                        <AgendaMonths items={past} isPast />
+                    </div>
+                </section>
+            )}
         </div>
     );
 }

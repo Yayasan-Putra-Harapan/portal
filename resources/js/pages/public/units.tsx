@@ -2,8 +2,20 @@ import type { MdmBangunan, MdmFacilities, MdmUnit } from '@/types/mdm';
 import { Head, usePage } from '@inertiajs/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useRef } from 'react';
-import { PortalMotif } from '@/components/portal/portal-motif';
+import { PageHero } from '@/components/portal/page-hero';
+import { UnitTileWall } from '@/components/portal/unit-tile-wall';
+import { CtaBand, MoreLink } from '@/components/portal/portal-blocks';
+import {
+    buttonDark,
+    buttonOutline,
+    container,
+    heading,
+    textLink,
+} from '@/lib/portal-ui';
+import { unitTone } from '@/lib/unit-tone';
+import { cn } from '@/lib/utils';
 import { useReveal } from '@/lib/gsap';
+import { program as programPage } from '@/routes/public';
 
 type Props = {
     mdmUnits?: MdmUnit[];
@@ -11,7 +23,7 @@ type Props = {
     buildings?: MdmBangunan[];
 };
 
-/** Match a portal unit to its MDM record by level code (e.g. SMP Boarding → SMP_BOARDING). */
+/** Match a portal unit to its MDM record by level code (e.g. SMP). */
 function findMdmUnit(
     mdmUnits: MdmUnit[],
     level: string,
@@ -41,233 +53,155 @@ export default function PublicUnits({
             <Head title="Unit Pendidikan">
                 <meta
                     name="description"
-                    content="Unit pendidikan Putra Harapan Purwokerto: TPA, PG, TK, SD, SMP, SMP Boarding, SMA, dan SMA Boarding School. Usia, program, alamat, dan kontak setiap jenjang."
+                    content="Unit pendidikan Putra Harapan Purwokerto: TPA, PG, TK, SD, SMP, dan SMA, dengan pilihan boarding di SMP dan SMA. Usia, program, alamat, dan kontak setiap jenjang."
                 />
             </Head>
 
-            {/* HERO — galeri tiga unit dan tautan cepat jenjang */}
-            <section className="relative isolate overflow-hidden bg-forest-deep text-bone">
-                <PortalMotif
-                    variant="star"
-                    className="-z-10 text-brass/[0.07]"
-                />
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-1/2 -right-[60%] -z-10 aspect-square w-[130vw] -translate-y-1/2 rounded-full border border-brass/15 sm:-right-[38%] sm:w-[95vw] lg:-right-[12%] lg:w-[52vw]"
+            <PageHero
+                title="Enam jenjang, satu arah."
+                lead="Usia dan ritmenya berbeda, arah pembinaannya sama. Kenali setiap jenjang sebelum memilih."
+                art={<UnitTileWall units={units} />}
+            >
+                <a
+                    href={contact.ppdb_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonDark}
                 >
-                    <div className="absolute inset-[14%] rounded-full border border-brass/20" />
-                    <div className="absolute inset-[32%] rounded-full border border-dashed border-brass/35" />
-                    <div className="absolute inset-[48%] rounded-full bg-brass/10" />
-                </div>
+                    Daftar PPDB
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+            </PageHero>
 
-                <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
-                    <div data-reveal>
-                        <p className="font-display text-lg text-brass md:text-xl">
-                            Jenjang pendidikan
-                        </p>
-                        <h1 className="mt-4 max-w-2xl font-display text-[clamp(2.5rem,5.6vw,4.6rem)] leading-[0.98] tracking-tight">
-                            Delapan unit, satu lingkaran pembinaan.
-                        </h1>
-                        <p className="mt-6 max-w-xl text-base leading-relaxed text-bone/75 md:text-lg">
-                            Usia dan ritmenya berbeda, arah pembinaannya sama.
-                            Kenali setiap jenjang sebelum memilih.
-                        </p>
+            <div className={cn(container, 'space-y-5 py-16 md:py-24')}>
+                {units.map((unit, index) => {
+                    const mdmUnit = findMdmUnit(
+                        mdmUnits,
+                        unit.level,
+                        unit.slug,
+                    );
+                    const name = mdmUnit?.nama || unit.name;
+                    const address = mdmUnit?.alamat || unit.address || null;
+                    const phone = mdmUnit?.telepon || unit.phone || null;
+                    const email = mdmUnit?.email || unit.email || null;
+                    const headmaster = mdmUnit?.kepala_sekolah ?? null;
 
-                        <nav
-                            aria-label="Langsung ke jenjang"
-                            className="mt-8 flex flex-wrap gap-2"
+                    return (
+                        <section
+                            key={unit.slug}
+                            id={unit.slug}
+                            className={cn(
+                                'grid scroll-mt-24 overflow-hidden rounded-3xl lg:grid-cols-2',
+                                unitTone(unit.slug),
+                                unit.slug === 'sma' &&
+                                    'ring-2 ring-nila ring-inset',
+                            )}
                         >
-                            {units.map((unit) => (
-                                <a
-                                    key={unit.slug}
-                                    href={`#${unit.slug}`}
-                                    className="rounded-full border border-bone/20 bg-bone/5 px-4 py-2 text-sm text-bone/80 transition-colors hover:border-brass hover:bg-brass hover:text-ink"
-                                >
-                                    {unit.level}
-                                </a>
-                            ))}
-                        </nav>
-                    </div>
-
-                    <div
-                        data-reveal
-                        className="relative mx-auto grid w-full max-w-md grid-cols-3 items-end gap-3"
-                    >
-                        <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-x-4 bottom-4 -z-10 aspect-square rounded-[3rem] border border-brass/20"
-                        />
-                        {units.slice(0, 3).map((unit, index) => (
                             <figure
-                                key={unit.slug}
-                                className={index === 1 ? 'translate-y-5' : ''}
+                                className={cn(
+                                    'relative min-h-[16rem] sm:min-h-[24rem]',
+                                    index % 2 === 1 && 'lg:order-2',
+                                )}
                             >
-                                <div className="overflow-hidden rounded-t-[999px] rounded-b-2xl border border-brass/25 bg-sand/20">
-                                    <img
-                                        src={unit.photo}
-                                        alt={unit.photoAlt ?? ''}
-                                        loading="lazy"
-                                        className="aspect-[3/4] w-full object-cover"
-                                    />
-                                </div>
-                            </figure>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {units.map((unit, index) => {
-                const mdmUnit = findMdmUnit(mdmUnits, unit.level, unit.slug);
-
-                const name = mdmUnit?.nama || unit.name;
-                const address = mdmUnit?.alamat || unit.address || null;
-                const phone = mdmUnit?.telepon || unit.phone || null;
-                const email = mdmUnit?.email || unit.email || null;
-                const headmaster = mdmUnit?.kepala_sekolah ?? null;
-                const useArch = index % 2 === 0;
-
-                return (
-                    <section
-                        key={unit.slug}
-                        id={unit.slug}
-                        className={
-                            'relative isolate scroll-mt-24 overflow-hidden ' +
-                            (index % 2 === 1 ? 'bg-paper' : 'bg-bone')
-                        }
-                    >
-                        <PortalMotif
-                            variant="dots"
-                            className="-z-10 text-forest/[0.05]"
-                        />
-
-                        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:py-24 lg:grid-cols-2 lg:items-center lg:gap-16">
-                            <figure
-                                data-reveal
-                                className={
-                                    'relative ' +
-                                    (index % 2 === 1 ? 'lg:order-2' : '')
-                                }
-                            >
-                                <div
-                                    aria-hidden="true"
-                                    className="pointer-events-none absolute -right-4 -bottom-4 -z-10 size-32 rounded-full border border-brass/55 sm:size-44"
+                                <img
+                                    src={unit.photo}
+                                    alt={unit.photoAlt ?? ''}
+                                    loading="lazy"
+                                    className="absolute inset-0 size-full object-cover"
                                 />
-                                <div
-                                    className={
-                                        'overflow-hidden border border-line bg-sand ' +
-                                        (useArch
-                                            ? 'rounded-t-[999px] rounded-b-[2.5rem]'
-                                            : 'rounded-[2.5rem]')
-                                    }
-                                >
-                                    <img
-                                        src={unit.photo}
-                                        alt={unit.photoAlt ?? ''}
-                                        loading="lazy"
-                                        className="aspect-[4/3] w-full object-cover"
-                                    />
-                                </div>
-                                <figcaption className="mt-4 max-w-md text-sm leading-relaxed text-ink/55">
-                                    {unit.caption}
-                                </figcaption>
+                                {unit.caption && (
+                                    <figcaption className="absolute bottom-0 left-0 max-w-[90%] rounded-tr-xl bg-nila px-4 py-2.5 text-sm text-white">
+                                        {unit.caption}
+                                    </figcaption>
+                                )}
                             </figure>
 
-                            <div data-reveal>
-                                <span className="inline-flex items-center gap-2 rounded-full border border-forest/15 bg-sand/60 px-3 py-1 text-xs font-medium tracking-wide text-forest">
-                                    <span
-                                        aria-hidden="true"
-                                        className="ring-bullet"
-                                    />
-                                    {unit.level}
-                                </span>
-                                <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight md:text-5xl">
+                            <div className="p-6 sm:p-9 lg:p-12">
+                                <p className="text-base font-semibold">
+                                    {unit.level}, {unit.ages}
+                                </p>
+                                <h2 className="mt-2 font-kufi text-3xl leading-[1.12] font-bold tracking-tight md:text-[2.6rem]">
                                     {name}
                                 </h2>
-                                <p className="mt-3 text-sm text-moss md:text-base">
-                                    {unit.ages} · {unit.tagline}
+                                <p className="mt-4 text-lg font-semibold">
+                                    {unit.tagline}
                                 </p>
-                                <p className="mt-5 text-base leading-relaxed text-ink/75">
+                                <p className="mt-3 text-base leading-relaxed md:text-lg">
                                     {unit.description}
                                 </p>
 
-                                <h3 className="mt-8 text-sm font-medium text-ink">
+                                <h3 className="mt-8 font-kufi text-lg font-bold">
                                     Program khas
                                 </h3>
-                                <ul className="mt-3 flex flex-wrap gap-2 text-sm text-ink/75">
+                                <ul className="mt-3 grid gap-x-6 gap-y-2 text-base leading-snug sm:grid-cols-2">
                                     {unit.programs.map((program) => (
                                         <li
                                             key={program}
-                                            className="inline-flex items-center gap-2 rounded-full border border-line bg-bone/70 px-3 py-1.5"
+                                            className="flex gap-3"
                                         >
                                             <span
                                                 aria-hidden="true"
-                                                className="ring-bullet"
+                                                className="khatam mt-1 size-3.5 shrink-0 bg-current"
                                             />
                                             {program}
                                         </li>
                                     ))}
                                 </ul>
 
-                                <dl className="mt-8 grid gap-4 rounded-2xl border border-line/80 bg-bone/70 p-5 text-sm sm:grid-cols-2">
-                                    {headmaster && (
-                                        <div className="sm:col-span-2">
-                                            <dt className="text-ink/50">
-                                                Kepala sekolah
-                                            </dt>
-                                            <dd className="mt-0.5 text-ink/80">
+                                {(headmaster || address || phone || email) && (
+                                    <dl className="mt-8 grid gap-5 border-t-2 border-current pt-6 text-base sm:grid-cols-2">
+                                        {headmaster && (
+                                            <UnitFact label="Kepala sekolah">
                                                 {headmaster}
-                                            </dd>
-                                        </div>
-                                    )}
-                                    {address && (
-                                        <div>
-                                            <dt className="text-ink/50">
-                                                Alamat
-                                            </dt>
-                                            <dd className="mt-0.5 leading-relaxed text-ink/80">
+                                            </UnitFact>
+                                        )}
+                                        {address && (
+                                            <UnitFact label="Alamat">
                                                 {address}
-                                            </dd>
-                                        </div>
-                                    )}
-                                    {phone && (
-                                        <div>
-                                            <dt className="text-ink/50">
-                                                Telepon
-                                            </dt>
-                                            <dd className="mt-0.5 text-ink/80">
+                                            </UnitFact>
+                                        )}
+                                        {phone && (
+                                            <UnitFact label="Telepon">
                                                 <a
                                                     href={`tel:${phone.replace(/\D/g, '')}`}
-                                                    className="transition-colors hover:text-forest"
+                                                    className="underline-offset-4 hover:underline"
                                                 >
                                                     {phone}
                                                 </a>
-                                            </dd>
-                                        </div>
-                                    )}
-                                    {email && (
-                                        <div className="sm:col-span-2">
-                                            <dt className="text-ink/50">
-                                                Email
-                                            </dt>
-                                            <dd className="mt-0.5 break-all text-ink/80">
+                                            </UnitFact>
+                                        )}
+                                        {email && (
+                                            <UnitFact label="Email" wide>
                                                 <a
                                                     href={`mailto:${email}`}
-                                                    className="transition-colors hover:text-forest"
+                                                    className="break-all underline-offset-4 hover:underline"
                                                 >
                                                     {email}
                                                 </a>
-                                            </dd>
-                                        </div>
-                                    )}
-                                </dl>
+                                            </UnitFact>
+                                        )}
+                                    </dl>
+                                )}
 
-                                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+                                <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-base font-semibold">
+                                    <a
+                                        href={contact.ppdb_url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={buttonOutline}
+                                    >
+                                        Daftar PPDB
+                                    </a>
                                     {unit.website && (
                                         <a
                                             href={unit.website}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="inline-flex items-center gap-1.5 font-medium text-forest underline decoration-brass underline-offset-4 transition-colors hover:text-moss"
+                                            className={cn(
+                                                'inline-flex items-center gap-1.5 py-1',
+                                                textLink,
+                                                'decoration-current',
+                                            )}
                                         >
                                             Kunjungi situs {unit.level}
                                             <ArrowUpRight
@@ -276,90 +210,82 @@ export default function PublicUnits({
                                             />
                                         </a>
                                     )}
-                                    <a
-                                        href={contact.ppdb_url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="text-ink/60 transition-colors hover:text-ink"
-                                    >
-                                        Daftar PPDB
-                                    </a>
                                 </div>
                             </div>
+                        </section>
+                    );
+                })}
+            </div>
+
+            <section
+                id="boarding"
+                className={cn(container, 'scroll-mt-24 pb-20 md:pb-28')}
+            >
+                <div className="grid items-center gap-10 border-t-2 border-nila pt-12 md:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+                    <div>
+                        <h2 className={heading}>
+                            SMP dan SMA juga membuka boarding.
+                        </h2>
+                        <p className="mt-5 max-w-xl text-lg leading-relaxed">
+                            Boarding bukan unit tersendiri. Siswa tetap
+                            terdaftar di SMP atau SMA Putra Harapan, lalu
+                            tinggal di asrama dengan pendamping yang mengatur
+                            waktu belajar, ibadah, dan istirahat.
+                        </p>
+                        <div className="mt-7">
+                            <MoreLink
+                                href={`${programPage().url}#boarding-school`}
+                            >
+                                Baca program boarding
+                            </MoreLink>
                         </div>
-                    </section>
-                );
-            })}
+                    </div>
+                    <img
+                        src="/images/portal/sma-1.jpg"
+                        alt="Siswa boarding SMA Putra Harapan mengikuti Khotmil Qur’an"
+                        loading="lazy"
+                        className="aspect-[16/10] w-full rounded-2xl object-cover"
+                    />
+                </div>
+            </section>
 
             {buildings.length > 0 && (
-                <section
-                    id="fasilitas"
-                    className="relative isolate scroll-mt-24 overflow-hidden bg-sand/70"
-                >
-                    <PortalMotif
-                        variant="grid"
-                        className="-z-10 text-forest/[0.08]"
-                    />
-                    <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-                        <div data-reveal className="max-w-2xl">
-                            <h2 className="font-display text-3xl leading-tight tracking-tight md:text-5xl">
+                <section id="fasilitas" className="scroll-mt-20 bg-awan">
+                    <div
+                        className={cn(
+                            container,
+                            'grid gap-12 py-20 md:py-28 lg:grid-cols-[1fr_1.2fr] lg:gap-20',
+                        )}
+                    >
+                        <div className="lg:sticky lg:top-28 lg:self-start">
+                            <h2 className={heading}>
                                 Sarana yang menopang kegiatan harian.
                             </h2>
-                            <p className="mt-4 text-sm leading-relaxed text-ink/65 md:text-base">
+                            <p className="mt-5 max-w-lg text-lg leading-relaxed">
                                 {facilities
                                     ? `${facilities.bangunan} gedung dengan ${facilities.ruang} ruang, termasuk ${facilities.laboratorium} laboratorium dan ${facilities.kelas} ruang kelas.`
                                     : `${buildings.length} gedung menopang kegiatan belajar dan asrama.`}
                             </p>
                         </div>
-
-                        {facilities && (
-                            <dl className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
-                                {[
-                                    ['Gedung', facilities.bangunan],
-                                    ['Ruang', facilities.ruang],
-                                    ['Luas lahan (m²)', facilities.luas],
-                                    ['Laboratorium', facilities.laboratorium],
-                                ].map(([label, value]) => (
-                                    <div
-                                        key={String(label)}
-                                        data-reveal
-                                        className="rounded-2xl border border-line/80 bg-bone p-5 md:p-6"
-                                    >
-                                        <dt className="text-sm text-ink/60">
-                                            {String(label)}
-                                        </dt>
-                                        <dd className="mt-3 font-display text-4xl leading-none text-forest md:text-5xl">
-                                            {Number(value).toLocaleString(
-                                                'id-ID',
-                                            )}
-                                        </dd>
-                                    </div>
-                                ))}
-                            </dl>
-                        )}
-
-                        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+                        <ul className="border-t-2 border-nila">
                             {buildings.map((building) => (
                                 <li
                                     key={building.id}
-                                    data-reveal
-                                    className="rounded-2xl border border-line/80 bg-bone p-5"
+                                    className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-nila/20 py-5"
                                 >
-                                    <span className="flex items-center gap-3 text-base text-ink">
-                                        <span
-                                            aria-hidden="true"
-                                            className="ring-bullet shrink-0"
-                                        />
+                                    <span className="font-kufi text-lg leading-snug font-bold">
                                         {building.nama}
                                     </span>
-                                    <span className="mt-2 block pl-5 text-sm text-ink/55">
-                                        {building.lantai} lantai
-                                        {building.luas
-                                            ? ` · ${building.luas.toLocaleString('id-ID')} m²`
-                                            : ''}
-                                        {building.total_ruang > 0
-                                            ? ` · ${building.total_ruang} ruang`
-                                            : ''}
+                                    <span className="text-base text-nila/85">
+                                        {[
+                                            `${building.lantai} lantai`,
+                                            building.luas &&
+                                                `${building.luas.toLocaleString('id-ID')} m²`,
+                                            building.total_ruang > 0 &&
+                                                `${building.total_ruang} ruang`,
+                                        ]
+                                            .filter(Boolean)
+                                            .join(', ')}
                                     </span>
                                 </li>
                             ))}
@@ -368,52 +294,43 @@ export default function PublicUnits({
                 </section>
             )}
 
-            <section className="relative isolate overflow-hidden bg-forest-deep text-bone">
-                <img
-                    src="/images/portal/tekstur-abstrak.png"
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    className="pointer-events-none absolute inset-0 -z-20 size-full object-cover opacity-45"
-                />
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -z-10 bg-forest-deep/70"
-                />
-                <PortalMotif
-                    variant="star"
-                    className="-z-10 text-brass/[0.07]"
-                />
+            <CtaBand
+                title="Masih ragu memilih jenjang?"
+                lead="Panitia PPDB bisa membantu mencocokkan usia, kebutuhan, dan jarak tempuh dengan unit yang sesuai."
+            >
+                <a
+                    href={contact.ppdb_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonDark}
+                >
+                    Daftar PPDB
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+                <a
+                    href={`tel:${contact.ppdb_phone.replace(/\D/g, '')}`}
+                    className={buttonOutline}
+                >
+                    {contact.ppdb_phone}
+                </a>
+            </CtaBand>
+        </div>
+    );
+}
 
-                <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 py-16 md:flex-row md:items-end md:py-20">
-                    <div data-reveal>
-                        <h2 className="max-w-xl font-display text-3xl leading-tight tracking-tight md:text-5xl">
-                            Masih ragu memilih jenjang?
-                        </h2>
-                        <p className="mt-4 max-w-lg text-sm leading-relaxed text-bone/70 md:text-base">
-                            Panitia PPDB bisa membantu mencocokkan usia,
-                            kebutuhan, dan jarak tempuh dengan unit yang sesuai.
-                        </p>
-                    </div>
-                    <div data-reveal className="flex flex-wrap gap-3">
-                        <a
-                            href={`tel:${contact.ppdb_phone.replace(/\D/g, '')}`}
-                            className="inline-flex items-center gap-2 rounded-full border border-bone/25 px-5 py-3 text-sm transition-colors hover:border-bone hover:bg-bone hover:text-forest"
-                        >
-                            {contact.ppdb_phone}
-                        </a>
-                        <a
-                            href={contact.ppdb_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 rounded-full bg-brass px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-bone"
-                        >
-                            Daftar PPDB
-                            <ArrowRight className="size-4" aria-hidden="true" />
-                        </a>
-                    </div>
-                </div>
-            </section>
+function UnitFact({
+    label,
+    wide = false,
+    children,
+}: {
+    label: string;
+    wide?: boolean;
+    children: React.ReactNode;
+}) {
+    return (
+        <div className={wide ? 'sm:col-span-2' : undefined}>
+            <dt className="text-[15px]">{label}</dt>
+            <dd className="mt-0.5 leading-relaxed font-semibold">{children}</dd>
         </div>
     );
 }
