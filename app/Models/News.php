@@ -100,7 +100,7 @@ class News extends Model implements IndexableContent
     public function ragBody(): string
     {
         $date = $this->published_at !== null
-            ? 'Tanggal terbit: '.$this->published_at->locale('id')->translatedFormat('d F Y')
+            ? 'Tanggal terbit: '.$this->published_at->settings(['locale' => 'id'])->translatedFormat('d F Y')
             : null;
 
         return implode("\n", array_filter([$this->body, $date]));

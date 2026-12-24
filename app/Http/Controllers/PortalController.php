@@ -69,7 +69,7 @@ class PortalController extends Controller
      */
     private function programCards(): array
     {
-        return Program::query()
+        return array_values(Program::query()
             ->published()
             ->orderBy('sort_order')
             ->orderBy('id')
@@ -80,8 +80,7 @@ class PortalController extends Controller
                 'summary' => $program->excerpt,
                 'unit' => $program->unit,
             ])
-            ->values()
-            ->all();
+            ->all());
     }
 
     /**
@@ -91,7 +90,7 @@ class PortalController extends Controller
      */
     private function programDetails(): array
     {
-        return Program::query()
+        return array_values(Program::query()
             ->published()
             ->orderBy('sort_order')
             ->orderBy('id')
@@ -103,8 +102,7 @@ class PortalController extends Controller
                 'unit' => $program->unit,
                 'body_html' => $this->sanitizer->clean($program->body),
             ])
-            ->values()
-            ->all();
+            ->all());
     }
 
     public function news(Request $request): Response
@@ -295,7 +293,9 @@ class PortalController extends Controller
      * New rows carry resolved `unit_codes`; older rows without the JSON list
      * fall back to the legacy label match.
      *
-     * @param  Builder<News|Announcement|AgendaEvent>  $query
+     * @template TModel of News|Announcement|AgendaEvent
+     *
+     * @param  Builder<TModel>  $query
      */
     private function applyUnitFilter(Builder $query, ?int $unitId): void
     {
@@ -376,17 +376,22 @@ class PortalController extends Controller
      */
     private function relatedContent(News|Announcement $current, bool $announcement): array
     {
-        $query = $announcement ? $this->announcementQuery() : $this->newsQuery();
+        if ($announcement) {
+            return $this->announcementQuery()
+                ->whereKeyNot($current->getKey())
+                ->reorder('published_at', 'desc')
+                ->limit(2)
+                ->get()
+                ->map(fn (Announcement $item): array => $this->announcementPayload($item))
+                ->all();
+        }
 
-        return $query
+        return $this->newsQuery()
             ->whereKeyNot($current->getKey())
             ->reorder('published_at', 'desc')
             ->limit(2)
             ->get()
-            ->map(fn (News|Announcement $item): array => $announcement
-                ? $this->announcementPayload($item)
-                : $this->newsPayload($item))
-            ->values()
+            ->map(fn (News $item): array => $this->newsPayload($item))
             ->all();
     }
 

@@ -47,7 +47,9 @@ class HumasContentController extends Controller
     }
 
     /**
-     * @param  Builder<News|Announcement|AgendaEvent>  $query
+     * @template TModel of News|Announcement|AgendaEvent
+     *
+     * @param  Builder<TModel>  $query
      */
     private function listing(Request $request, string $viewDir, string $label, Builder $query, string $publicUrl): Response
     {
@@ -89,10 +91,10 @@ class HumasContentController extends Controller
             'unit' => $item->unit,
             'excerpt' => $item->excerpt,
             'date' => $isAgenda
-                ? $item->event_starts_at?->toIso8601String()
+                ? $item->event_starts_at->toIso8601String()
                 : $item->published_at?->toIso8601String(),
             'meta' => $isAgenda ? $item->event_location : null,
-            'indexing_status' => $item->indexing_status?->value,
+            'indexing_status' => $item->indexing_status->value,
         ];
     }
 }

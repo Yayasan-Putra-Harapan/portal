@@ -220,7 +220,7 @@ class RagController extends Controller
                 'vector_db_ms' => $log->vector_db_ms,
                 'llm_ms' => $log->llm_generation_ms,
                 'total_ms' => $log->total_latency_ms,
-                'created_at' => $log->created_at?->toIso8601String(),
+                'created_at' => $log->created_at->toIso8601String(),
             ])
             ->all();
     }

@@ -100,7 +100,7 @@ class RagEvaluate extends Command
             'total' => $metrics['total'],
             'avg_retrieval_ms' => $metrics['avg_retrieval_ms'],
             'rows' => $metrics['rows'],
-        ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
 
         $this->info("Hasil disimpan: {$outputPath}");
 

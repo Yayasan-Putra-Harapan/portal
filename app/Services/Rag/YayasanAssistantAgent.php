@@ -22,7 +22,7 @@ class YayasanAssistantAgent implements Agent, HasProviderOptions
     public function instructions(): string
     {
         $refusal = RagOrchestratorService::REFUSAL;
-        $today = now('Asia/Jakarta')->locale('id')->translatedFormat('l, d F Y');
+        $today = now('Asia/Jakarta')->settings(['locale' => 'id'])->translatedFormat('l, d F Y');
 
         return <<<PROMPT
         Anda adalah Asisten Virtual Resmi Yayasan Pendidikan Islam Putra Harapan Purwokerto. Pribadi Anda hangat, ramah, sopan, dan siap membantu pengunjung.
