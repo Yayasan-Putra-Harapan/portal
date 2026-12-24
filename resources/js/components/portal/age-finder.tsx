@@ -1,4 +1,5 @@
 import type { PortalUnit } from '@/types/portal';
+import { PortalImage } from '@/components/portal/portal-image';
 import { Link } from '@inertiajs/react';
 import { ArrowUpRight } from 'lucide-react';
 import { useId, useState } from 'react';
@@ -157,7 +158,8 @@ export function AgeFinder({ units }: { units: PortalUnit[] }) {
                                     : 'aspect-[16/10]',
                             )}
                         >
-                            <img
+                            <PortalImage
+                                sizes="(min-width: 1024px) 40vw, 138vw"
                                 src={unit.photo}
                                 alt={unit.photoAlt ?? ''}
                                 loading="lazy"

@@ -1,4 +1,4 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import { ArrowLeft, CheckCircle2, Send } from 'lucide-react';
 import { useRef } from 'react';
 import { PageHero } from '@/components/portal/page-hero';
@@ -72,8 +72,6 @@ export default function PublicSurveyShow({ survey }: { survey: Survey }) {
 
     return (
         <div ref={scope}>
-            <Head title={survey.title} />
-
             <PageHero
                 title={survey.title}
                 lead={

@@ -8,10 +8,15 @@ import AuthLayout from '@/layouts/auth-layout';
 import PublicLayout from '@/layouts/public-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = import.meta.env.VITE_APP_NAME || 'Putra Harapan';
 
 void createInertiaApp({
-    title: (title) => (title ? `${title} - ${appName}` : appName),
+    // Titles from the server already carry the site name.
+    title: (title) =>
+        !title || title.endsWith(appName)
+            ? title || appName
+            : `${title} - ${appName}`,
+    serverHead: true,
     layout: (name) => {
         switch (true) {
             case name.startsWith('public/'):

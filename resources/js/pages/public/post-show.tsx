@@ -1,11 +1,12 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
+import { PortalImage } from '@/components/portal/portal-image';
 import { ArrowLeft } from 'lucide-react';
 import { useRef } from 'react';
 import { formatDate } from '@/data/portal';
 import { PortalMotif } from '@/components/portal/portal-motif';
 import { MoreLink } from '@/components/portal/portal-blocks';
 import { useReveal } from '@/lib/gsap';
-import { container, heading } from '@/lib/portal-ui';
+import { container } from '@/lib/portal-ui';
 import { cn } from '@/lib/utils';
 import {
     index as beritaIndex,
@@ -33,7 +34,7 @@ type DbPost = {
 type Props = {
     slug: string;
     kind: 'berita' | 'pengumuman';
-    post: DbPost | null;
+    post: DbPost;
     related: DbPost[];
 };
 
@@ -41,27 +42,6 @@ export default function PublicPostShow({ kind, post, related }: Props) {
     const scope = useRef<HTMLDivElement>(null);
 
     useReveal(scope);
-
-    if (!post) {
-        return (
-            <>
-                <Head title="Halaman tidak ditemukan" />
-                <section className={cn(container, 'py-24 md:py-32')}>
-                    <h1 className={heading}>Halaman tidak ditemukan.</h1>
-                    <p className="mt-5 max-w-xl text-lg leading-relaxed">
-                        Tautan yang Anda buka mungkin sudah dipindahkan atau
-                        tidak pernah ada.
-                    </p>
-                    <div className="mt-8 flex flex-wrap gap-7">
-                        <MoreLink href={beritaIndex()}>Lihat berita</MoreLink>
-                        <MoreLink href={pengumumanIndex()}>
-                            Lihat pengumuman
-                        </MoreLink>
-                    </div>
-                </section>
-            </>
-        );
-    }
 
     const isAnnouncement = kind === 'pengumuman';
     const backHref = isAnnouncement ? pengumumanIndex() : beritaIndex();
@@ -72,10 +52,6 @@ export default function PublicPostShow({ kind, post, related }: Props) {
 
     return (
         <div ref={scope}>
-            <Head title={post.title}>
-                <meta name="description" content={post.excerpt ?? ''} />
-            </Head>
-
             <article>
                 <header
                     className={cn(
@@ -112,7 +88,8 @@ export default function PublicPostShow({ kind, post, related }: Props) {
 
                 <div className={container}>
                     {post.image && (
-                        <img
+                        <PortalImage
+                            sizes="(min-width: 1312px) 1250px, 124vw"
                             src={post.image}
                             alt={post.image_alt ?? post.title}
                             className="relative -mt-24 aspect-[16/9] w-full rounded-2xl bg-abu object-cover md:-mt-36"

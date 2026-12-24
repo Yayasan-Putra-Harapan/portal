@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Models\ContactSetting;
 use App\Models\EducationUnit;
+use App\Services\SeoService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -39,6 +40,7 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
+            'head' => fn (): array => app(SeoService::class)->forRequest($request),
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),

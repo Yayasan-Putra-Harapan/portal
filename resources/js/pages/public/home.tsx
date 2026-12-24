@@ -1,6 +1,7 @@
 import type { MdmBangunan, MdmFacilities } from '@/types/mdm';
+import { PortalImage } from '@/components/portal/portal-image';
 import type { PortalProgram } from '@/types/portal';
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { AgeFinder } from '@/components/portal/age-finder';
@@ -161,13 +162,6 @@ export default function PublicHome({
 
     return (
         <div ref={scope} className="bg-white text-nila">
-            <Head title="Yayasan Pendidikan Islam Putra Harapan">
-                <meta
-                    name="description"
-                    content="Portal resmi Yayasan Pendidikan Islam Putra Harapan Purwokerto: TPA, PG, TK, SD, SMP, dan SMA dalam satu lingkaran pendidikan, dengan pilihan boarding di SMP dan SMA."
-                />
-            </Head>
-
             {/* HERO: bintang unit pendidikan */}
             <section
                 ref={heroRef}
@@ -234,7 +228,8 @@ export default function PublicHome({
                 ref={verseRef}
                 className="relative isolate overflow-hidden bg-nila text-white"
             >
-                <img
+                <PortalImage
+                    sizes="100vw"
                     data-verse-wall
                     src="/images/portal/tekstur-abstrak.png"
                     alt=""
@@ -287,7 +282,8 @@ export default function PublicHome({
                             <MoreLink href={program()}>Semua program</MoreLink>
                         </div>
                         <div className="khatam mt-10 hidden aspect-square w-full max-w-[22rem] lg:block">
-                            <img
+                            <PortalImage
+                                sizes="845px"
                                 src="/images/portal/sd-6.jpg"
                                 alt="Siswa Putra Harapan menulis di kelas"
                                 loading="lazy"
@@ -566,7 +562,8 @@ function PhotoTile({
                 className,
             )}
         >
-            <img
+            <PortalImage
+                sizes="(min-width: 768px) 50vw, 130vw"
                 src={photo.src}
                 alt={photo.alt}
                 loading="lazy"

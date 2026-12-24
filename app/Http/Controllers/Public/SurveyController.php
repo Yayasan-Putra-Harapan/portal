@@ -4,14 +4,19 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Services\HumasClient;
+use App\Services\SeoService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class SurveyController extends Controller
 {
-    public function __construct(private readonly HumasClient $humas) {}
+    public function __construct(
+        private readonly HumasClient $humas,
+        private readonly SeoService $seo,
+    ) {}
 
     public function index(Request $request): Response
     {
@@ -35,10 +40,17 @@ class SurveyController extends Controller
 
         abort_if($survey === null, 404);
 
+        $title = (string) ($survey['judul'] ?? $survey['nama'] ?? 'Survei');
+
         return Inertia::render('public/survey-show', [
+            'head' => $this->seo->tags(
+                title: $title,
+                description: Str::limit(Str::squish(strip_tags((string) ($survey['deskripsi'] ?? ''))) ?: 'Survei layanan Yayasan Putra Harapan Purwokerto.', 200),
+                canonical: route('public.survey.show', $id),
+            ),
             'survey' => [
                 'id' => $id,
-                'title' => (string) ($survey['judul'] ?? $survey['nama'] ?? 'Survei'),
+                'title' => $title,
                 'description' => $survey['deskripsi'] ?? null,
                 'questions' => $this->questions($survey),
             ],

@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import { PortalImage } from '@/components/portal/portal-image';
 import { formatDate } from '@/data/portal';
 import { cn } from '@/lib/utils';
 import { show as beritaShow } from '@/routes/public/berita';
@@ -51,7 +52,12 @@ export function NewsCard({
             )}
         >
             {post.image ? (
-                <img
+                <PortalImage
+                    sizes={
+                        featured
+                            ? '(min-width: 1312px) 870px, 92vw'
+                            : '(min-width: 1024px) 42vw, (min-width: 768px) 62vw, 124vw'
+                    }
                     src={post.image}
                     alt={post.image_alt ?? post.title}
                     loading="lazy"

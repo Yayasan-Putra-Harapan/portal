@@ -1,4 +1,3 @@
-import { Head } from '@inertiajs/react';
 import { useRef } from 'react';
 import { NewsCard, newsTone } from '@/components/portal/news-card';
 import { PageHero } from '@/components/portal/page-hero';
@@ -45,13 +44,6 @@ export default function PublicNewsIndex({
 
     return (
         <div ref={scope}>
-            <Head title="Berita">
-                <meta
-                    name="description"
-                    content="Berita kegiatan, prestasi, dan kabar terbaru dari unit pendidikan Putra Harapan Purwokerto."
-                />
-            </Head>
-
             <PageHero
                 title="Kabar dari unit-unit kami."
                 lead="Kegiatan belajar, prestasi siswa, dan catatan dari asrama. Semua ditulis dari lingkungan Putra Harapan."

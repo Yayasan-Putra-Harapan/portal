@@ -1,6 +1,6 @@
 import type { PortalUnit } from '@/types/portal';
 import { Link, usePage } from '@inertiajs/react';
-import { ArrowUpRight, ChevronDown, Menu, Phone } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, Phone, Search } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import {
     Sheet,
@@ -16,7 +16,7 @@ import {
 } from '@/lib/portal-nav';
 import { container } from '@/lib/portal-ui';
 import { home } from '@/routes';
-import { units as unitsPage } from '@/routes/public';
+import { search, units as unitsPage } from '@/routes/public';
 import { pageTone, toneClasses, type PageTone } from '@/lib/page-tone';
 import { unitTone } from '@/lib/unit-tone';
 import { cn } from '@/lib/utils';
@@ -320,9 +320,17 @@ function MobileMenu({
                         <Wordmark />
                     </div>
                     <div className="flex-1 overflow-y-auto px-5 pb-8">
+                        <Link
+                            href={search()}
+                            onClick={close}
+                            className="mt-4 flex items-center gap-3 rounded-xl border-2 border-white px-4 py-3 text-base font-semibold"
+                        >
+                            <Search className="size-5" aria-hidden="true" />
+                            Cari di portal
+                        </Link>
                         <nav
                             aria-label="Navigasi seluler"
-                            className="mt-4 space-y-7"
+                            className="mt-7 space-y-7"
                         >
                             {navEntries.map((entry) =>
                                 isGroup(entry) ? (
@@ -379,7 +387,7 @@ function MobileMenu({
 }
 
 export function SiteHeader() {
-    const { url, props, component } = usePage();
+    const { url, props } = usePage();
     const { contact, portalUnits: units } = props;
     const [scrolled, setScrolled] = useState(false);
 
@@ -387,9 +395,8 @@ export function SiteHeader() {
         match === '/' ? url.split(/[?#]/)[0] === '/' : url.startsWith(match);
 
     // Di puncak halaman header menyatu dengan warna hero; setelah digulir
-    // (dan di berita yang tidak ditemukan, tanpa hero) latarnya putih.
-    const hasHero = component !== 'public/post-show' || Boolean(props.post);
-    const tone: HeaderTone = scrolled || !hasHero ? 'putih' : pageTone(url);
+    // latarnya putih.
+    const tone: HeaderTone = scrolled ? 'putih' : pageTone(url);
     const ppdbTone =
         tone === 'kunyit'
             ? 'bg-nila text-white hover:bg-laut'
@@ -456,6 +463,13 @@ export function SiteHeader() {
                 </nav>
 
                 <div className="flex items-center gap-2 lg:gap-6">
+                    <Link
+                        href={search()}
+                        aria-label="Cari di portal"
+                        className="grid size-11 place-items-center rounded-xl transition-colors hover:bg-current/10 max-sm:hidden lg:-mr-3"
+                    >
+                        <Search className="size-5" aria-hidden="true" />
+                    </Link>
                     <a
                         href={`tel:${contact.ppdb_phone.replace(/\D/g, '')}`}
                         className="hidden items-center gap-2 text-base font-medium underline-offset-4 hover:underline xl:flex"

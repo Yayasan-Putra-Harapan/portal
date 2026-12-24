@@ -1,4 +1,4 @@
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { ArrowUpRight } from 'lucide-react';
 import { useRef } from 'react';
 import { PageHero } from '@/components/portal/page-hero';
@@ -26,13 +26,6 @@ export default function PublicContact() {
 
     return (
         <div ref={scope}>
-            <Head title="Kontak">
-                <meta
-                    name="description"
-                    content="Alamat, telepon, email, dan kontak setiap unit Yayasan Pendidikan Islam Putra Harapan Purwokerto."
-                />
-            </Head>
-
             <PageHero
                 title="Hubungi kami."
                 lead="Kantor yayasan melayani informasi umum dan administrasi. Untuk pertanyaan akademik atau kunjungan sekolah, hubungi unit yang dituju."

@@ -9,6 +9,7 @@ use App\Models\ContactSetting;
 use App\Models\EducationUnit;
 use App\Models\FoundationProfile;
 use App\Models\ProfilePage;
+use App\Services\ErrorPageService;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Date;
@@ -16,6 +17,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Inertia\ExceptionResponse;
+use Inertia\Inertia;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -35,6 +38,17 @@ class AppServiceProvider extends ServiceProvider
         $this->configureDefaults();
         $this->configureMorphMap();
         $this->configureSiteKnowledgeSync();
+        $this->configureErrorPages();
+    }
+
+    /**
+     * Show failed requests in the portal's own design.
+     */
+    protected function configureErrorPages(): void
+    {
+        Inertia::handleExceptionsUsing(
+            fn (ExceptionResponse $response) => app(ErrorPageService::class)->render($response),
+        );
     }
 
     /**

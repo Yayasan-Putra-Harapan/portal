@@ -1,4 +1,5 @@
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
+import { PortalImage } from '@/components/portal/portal-image';
 import { ArrowRight } from 'lucide-react';
 import { useRef } from 'react';
 import { useReveal } from '@/lib/gsap';
@@ -58,13 +59,6 @@ export default function PublicProfil({ profile }: { profile: ProfileContent }) {
 
     return (
         <div ref={scope}>
-            <Head title="Profil Yayasan">
-                <meta
-                    name="description"
-                    content="Sejarah, visi, misi, nilai, pengurus, dan fasilitas Yayasan Pendidikan Islam Putra Harapan Purwokerto."
-                />
-            </Head>
-
             <PageHero
                 title={profile.heading}
                 lead="Enam unit pendidikan dari TPA hingga SMA berjalan dalam satu arah pembinaan: iman, ilmu, amal, dan akhlak mulia."
@@ -128,19 +122,22 @@ export default function PublicProfil({ profile }: { profile: ProfileContent }) {
                     ))}
                 </div>
                 <div className="grid grid-cols-2 gap-3 self-start lg:sticky lg:top-28">
-                    <img
+                    <PortalImage
+                        sizes="(min-width: 1024px) 40vw, 92vw"
                         src="/images/portal/smp-3.jpeg"
                         alt="Siswa SMP Putra Harapan belajar di FMIPA UNSOED"
                         loading="lazy"
                         className="col-span-2 aspect-[16/10] w-full rounded-2xl object-cover"
                     />
-                    <img
+                    <PortalImage
+                        sizes="(min-width: 1024px) 20vw, 46vw"
                         src="/images/portal/smp-4.jpeg"
                         alt="Siswa Putra Harapan mengikuti presentasi di kelas"
                         loading="lazy"
                         className="aspect-square w-full rounded-2xl object-cover"
                     />
-                    <img
+                    <PortalImage
+                        sizes="(min-width: 1024px) 48vw, 110vw"
                         src="/images/portal/sd-6.jpg"
                         alt="Siswa Putra Harapan menulis di kelas"
                         loading="lazy"
@@ -151,7 +148,8 @@ export default function PublicProfil({ profile }: { profile: ProfileContent }) {
 
             {/* VISI */}
             <section className="relative isolate overflow-hidden bg-nila text-white">
-                <img
+                <PortalImage
+                    sizes="100vw"
                     src="/images/portal/tekstur-abstrak.png"
                     alt=""
                     loading="lazy"
@@ -293,7 +291,8 @@ export default function PublicProfil({ profile }: { profile: ProfileContent }) {
                                     {profile.facilities_intro}
                                 </p>
                             )}
-                            <img
+                            <PortalImage
+                                sizes="(min-width: 1024px) 45vw, 92vw"
                                 src="/images/portal/smp-1.jpeg"
                                 alt="Siswa Putra Harapan belajar dengan laptop di kelas"
                                 loading="lazy"

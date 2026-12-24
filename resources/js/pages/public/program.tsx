@@ -1,7 +1,7 @@
 import type { MdmEkstrakurikuler } from '@/types/mdm';
 import type { PortalProgramDetail } from '@/types/portal';
 import { groupEkstrakurikuler } from '@/types/mdm';
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { PageHero } from '@/components/portal/page-hero';
@@ -78,13 +78,6 @@ export default function PublicProgram({
 
     return (
         <div ref={scope}>
-            <Head title="Program">
-                <meta
-                    name="description"
-                    content="Program lintas jenjang Putra Harapan: tahfidz, boarding school, karakter, literasi numerasi, sains dan teknologi, serta beasiswa."
-                />
-            </Head>
-
             <PageHero
                 title="Program yang dirawat lintas jenjang."
                 lead="Sebagian dimulai sejak usia dini dan berlanjut sampai SMA. Semuanya bertujuan sama: pembiasaan yang bertahan."

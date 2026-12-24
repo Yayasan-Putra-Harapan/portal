@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import { useRef } from 'react';
 import { PageHero } from '@/components/portal/page-hero';
@@ -30,13 +30,6 @@ export default function PublicSurveyIndex({ surveys }: { surveys: Survey[] }) {
 
     return (
         <div ref={scope}>
-            <Head title="Survei">
-                <meta
-                    name="description"
-                    content="Survei kepuasan layanan Yayasan Putra Harapan Purwokerto."
-                />
-            </Head>
-
             <PageHero
                 title="Survei layanan."
                 lead="Suara Anda membantu yayasan memperbaiki layanan. Pilih survei yang tersedia, isi dengan jujur, dan bantu kami tumbuh."

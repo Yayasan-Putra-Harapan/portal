@@ -1,4 +1,5 @@
 import { Play } from 'lucide-react';
+import { PortalImage } from '@/components/portal/portal-image';
 import { useState } from 'react';
 import {
     Dialog,
@@ -39,7 +40,12 @@ export function PortalGallery({ items }: Props) {
                         }
                     >
                         {item.type === 'image' ? (
-                            <img
+                            <PortalImage
+                                sizes={
+                                    index === 0
+                                        ? '(min-width: 1312px) 1180px, 165vw'
+                                        : '(min-width: 1312px) 560px, (min-width: 768px) 43vw, 83vw'
+                                }
                                 src={item.src}
                                 alt={item.alt}
                                 loading="lazy"

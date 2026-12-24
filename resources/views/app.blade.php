@@ -31,15 +31,19 @@
             }
         </style>
 
-        <link rel="icon" type="image/jpeg" href="{{ asset('img/logo-yayasan.jpg') }}">
-        <link rel="apple-touch-icon" href="{{ asset('img/logo-yayasan.jpg') }}">
+        <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+        <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 
         @fonts
 
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         <x-inertia::head>
-            <title>{{ config('app.name', 'Laravel') }}</title>
+            @forelse ($page['props']['head'] ?? [] as $tag)
+                {!! $tag !!}
+            @empty
+                <title>{{ config('app.name', 'Putra Harapan') }}</title>
+            @endforelse
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">
