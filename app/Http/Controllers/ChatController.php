@@ -58,7 +58,11 @@ class ChatController extends Controller
 
                 yield $this->line(['type' => 'error', 'message' => self::UNAVAILABLE]);
             }
-        }, 200, ['Content-Type' => 'application/x-ndjson', 'Cache-Control' => 'no-cache, no-transform']);
+        }, 200, [
+            'Content-Type' => 'application/x-ndjson',
+            'Cache-Control' => 'no-cache, no-transform',
+            'X-Accel-Buffering' => 'no',
+        ]);
     }
 
     public function rate(Request $request, ChatQuestion $question): Response
