@@ -1,23 +1,36 @@
 import { Head, Link, router } from '@inertiajs/react';
 import {
-    ArrowLeft,
     ExternalLink,
-    FileText,
     ImageOff,
     Pencil,
     Pin,
     Plus,
-    Search,
     Trash2,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
 import {
     ContentForm,
     type ContentFormValues,
     type FieldDescriptor,
 } from '@/components/admin/content-form';
-import { Badge } from '@/components/ui/badge';
+import {
+    AdminPage,
+    EmptyState,
+    PageHeader,
+    Pager,
+    SearchField,
+    SelectField,
+    StatusDot,
+} from '@/components/admin/kit';
 import { Button } from '@/components/ui/button';
+import {
+    formatDate,
+    indexingStatus,
+    panelClass,
+    tableClass,
+    tbodyClass,
+    theadClass,
+} from '@/lib/admin-ui';
+import { cn } from '@/lib/utils';
 
 export type Row = {
     id: number;
@@ -52,33 +65,15 @@ type RouteKit = {
     publicUrl?: (row: Row) => string | null;
 };
 
-const indexingStyles: Record<string, string> = {
-    pending:
-        'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400',
-    processing:
-        'border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-400',
-    indexed:
-        'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
-    failed: 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400',
-};
+function confirmDelete(label: string, title: string): boolean {
+    return window.confirm(
+        `Hapus ${label} "${title}"? Tindakan ini tidak bisa dibatalkan.`,
+    );
+}
 
-const indexingLabels: Record<string, string> = {
-    pending: 'Menunggu indeks',
-    processing: 'Sedang indeks',
-    indexed: 'Terindeks',
-    failed: 'Gagal indeks',
-};
-
-function formatDate(value: string | null): string {
-    if (!value) {
-        return '—';
-    }
-
-    return new Date(value).toLocaleDateString('id-ID', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-    });
+/** FAQ keeps its capitals; other labels read as ordinary words. */
+function inSentence(label: string): string {
+    return label === label.toUpperCase() ? label : label.toLowerCase();
 }
 
 export function ContentIndexPage({
@@ -96,15 +91,7 @@ export function ContentIndexPage({
     routes: RouteKit;
     subtitleColumn?: (row: Row) => string | null;
 }) {
-    const [search, setSearch] = useState(filters.q ?? '');
-
-    useEffect(() => {
-        setSearch(filters.q ?? '');
-    }, [filters.q]);
-
-    const applyFilters = (
-        patch: Partial<{ q: string; status: string | null }>,
-    ) => {
+    const applyFilters = (patch: Partial<typeof filters>) => {
         const next = { ...filters, ...patch };
 
         router.get(
@@ -121,239 +108,212 @@ export function ContentIndexPage({
     };
 
     const remove = (row: Row) => {
-        if (
-            window.confirm(
-                `Hapus ${label.toLowerCase()} "${row.title}"? Tindakan ini tidak bisa dibatalkan.`,
-            )
-        ) {
+        if (confirmDelete(inSentence(label), row.title)) {
             router.delete(routes.destroyUrl(row.id), { preserveScroll: true });
         }
     };
 
     const hasFilters = Boolean(filters.q || filters.status);
+    const createButton = (
+        <Button asChild size="sm">
+            <Link href={routes.createUrl} prefetch>
+                <Plus />
+                Tambah {inSentence(label)}
+            </Link>
+        </Button>
+    );
 
     return (
         <>
             <Head title={`Kelola ${label}`} />
 
-            <div className="mx-auto w-full max-w-6xl space-y-6 p-4 md:p-6">
-                <div className="flex flex-wrap items-end justify-between gap-4">
-                    <div className="space-y-1">
-                        <h1 className="font-display text-3xl tracking-tight text-heading">
-                            Kelola {label}
-                        </h1>
-                        <p className="text-sm text-subtle">
-                            {rows.total} entri ·{' '}
-                            {rows.data.filter((row) => row.is_published).length}{' '}
-                            terbit di halaman ini
-                        </p>
-                    </div>
+            <AdminPage>
+                <PageHeader title={label} meta={`${rows.total} entri`}>
+                    {createButton}
+                </PageHeader>
 
-                    <Button asChild>
-                        <Link href={routes.createUrl} prefetch>
-                            <Plus className="size-4" />
-                            Tambah {label}
-                        </Link>
-                    </Button>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 rounded-xl border border-hairline bg-surface p-3">
-                    <form
-                        className="relative flex-1 md:max-w-xs"
-                        onSubmit={(event) => {
-                            event.preventDefault();
-                            applyFilters({ q: search });
-                        }}
-                    >
-                        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-subtle" />
-                        <input
-                            value={search}
-                            onChange={(event) => setSearch(event.target.value)}
-                            placeholder="Cari judul atau slug…"
-                            className="h-9 w-full rounded-md border border-hairline bg-surface-muted pr-3 pl-9 text-sm text-heading transition-colors outline-none focus:border-primary focus:ring-[3px] focus:ring-ring/30"
-                        />
-                    </form>
-
-                    <select
+                <div className="flex flex-wrap items-center gap-2">
+                    <SearchField
+                        value={filters.q}
+                        placeholder="Cari judul atau slug"
+                        onSearch={(q) => applyFilters({ q })}
+                    />
+                    <SelectField
+                        aria-label="Saring status"
                         value={filters.status ?? ''}
                         onChange={(event) =>
                             applyFilters({ status: event.target.value || null })
                         }
-                        className="h-9 rounded-md border border-hairline bg-surface-muted px-3 text-sm text-heading transition-colors outline-none focus:border-primary focus:ring-[3px] focus:ring-ring/30"
+                        className="h-8 w-auto"
                     >
                         <option value="">Semua status</option>
                         <option value="published">Terbit</option>
                         <option value="draft">Draf</option>
-                    </select>
-
+                    </SelectField>
                     {hasFilters && (
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setSearch('');
-                                router.get(
-                                    routes.indexUrl(),
-                                    {},
-                                    { preserveState: true, replace: true },
-                                );
-                            }}
-                            className="text-sm text-primary underline underline-offset-4"
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() =>
+                                applyFilters({ q: null, status: null })
+                            }
                         >
-                            Bersihkan filter
-                        </button>
+                            Hapus filter
+                        </Button>
                     )}
                 </div>
 
                 {rows.data.length === 0 ? (
-                    <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-hairline bg-surface px-6 py-16 text-center">
-                        <span className="flex size-12 items-center justify-center rounded-full bg-surface-muted text-primary">
-                            <FileText className="size-6" />
-                        </span>
-                        <p className="text-base font-medium text-heading">
-                            {hasFilters
-                                ? 'Tidak ada yang cocok.'
-                                : `Belum ada ${label.toLowerCase()}.`}
-                        </p>
-                        {!hasFilters && (
-                            <Button asChild className="mt-2">
-                                <Link href={routes.createUrl}>
-                                    <Plus className="size-4" />
-                                    Tambah {label}
-                                </Link>
-                            </Button>
-                        )}
-                    </div>
+                    <EmptyState action={hasFilters ? null : createButton}>
+                        {hasFilters
+                            ? 'Tidak ada yang cocok dengan pencarian ini.'
+                            : `Belum ada ${inSentence(label)}.`}
+                    </EmptyState>
                 ) : (
-                    <div className="overflow-hidden rounded-xl border border-hairline">
-                        <ul className="divide-y divide-hairline bg-surface">
-                            {rows.data.map((row) => (
-                                <li
-                                    key={row.id}
-                                    className="flex flex-col gap-4 p-4 transition-colors hover:bg-surface-muted md:flex-row md:items-center"
-                                >
-                                    {hasCover && (
-                                        <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-muted ring-1 ring-hairline">
-                                            {row.cover_url ? (
-                                                <img
-                                                    src={
-                                                        row.cover_url as string
+                    <div className={cn(panelClass, 'overflow-hidden')}>
+                        <table className={cn(tableClass, 'table-fixed')}>
+                            <thead className={theadClass}>
+                                <tr>
+                                    <th>Judul</th>
+                                    <th className="w-24">Status</th>
+                                    <th className="w-28 max-md:hidden">
+                                        Indeks AI
+                                    </th>
+                                    <th className="w-32 max-md:hidden">
+                                        Diperbarui
+                                    </th>
+                                    <th className="w-24">
+                                        <span className="sr-only">Aksi</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody className={tbodyClass}>
+                                {rows.data.map((row) => {
+                                    const indexing = indexingStatus(
+                                        row.indexing_status,
+                                    );
+                                    const subtitle = subtitleColumn?.(row);
+
+                                    return (
+                                        <tr key={row.id}>
+                                            <td>
+                                                <div className="flex items-center gap-3">
+                                                    {hasCover && (
+                                                        <Cover
+                                                            url={
+                                                                row.cover_url as
+                                                                    | string
+                                                                    | null
+                                                            }
+                                                        />
+                                                    )}
+                                                    <div className="min-w-0">
+                                                        <Link
+                                                            href={routes.editUrl(
+                                                                row.id,
+                                                            )}
+                                                            className="font-medium hover:text-primary max-md:line-clamp-2 md:block md:truncate"
+                                                        >
+                                                            {Boolean(
+                                                                row.is_pinned,
+                                                            ) && (
+                                                                <Pin
+                                                                    aria-label="Disematkan"
+                                                                    className="mr-1 inline size-3.5 text-primary"
+                                                                />
+                                                            )}
+                                                            {row.title}
+                                                        </Link>
+                                                        <p className="truncate text-[13px] text-muted-foreground">
+                                                            {subtitle ??
+                                                                `/${row.slug}`}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <StatusDot
+                                                    tone={
+                                                        row.is_published
+                                                            ? 'ok'
+                                                            : 'neutral'
                                                     }
-                                                    alt=""
-                                                    className="size-full object-cover"
-                                                />
-                                            ) : (
-                                                <ImageOff className="size-5 text-subtle" />
-                                            )}
-                                        </div>
-                                    )}
-
-                                    <div className="min-w-0 flex-1">
-                                        <div className="flex flex-wrap items-center gap-2">
-                                            {!row.is_published && (
-                                                <Badge
-                                                    variant="outline"
-                                                    className="border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400"
                                                 >
-                                                    Draf
-                                                </Badge>
-                                            )}
-                                            {Boolean(row.is_pinned) && (
-                                                <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">
-                                                    <Pin className="size-3" />
-                                                    Disematkan
-                                                </span>
-                                            )}
-                                        </div>
-                                        <Link
-                                            href={routes.editUrl(row.id)}
-                                            className="mt-1.5 block truncate font-medium text-heading hover:text-primary"
-                                        >
-                                            {row.title}
-                                        </Link>
-                                        <p className="truncate text-sm text-subtle">
-                                            /{row.slug}
-                                            {subtitleColumn?.(row)
-                                                ? ` · ${subtitleColumn(row)}`
-                                                : ''}
-                                        </p>
-                                    </div>
-
-                                    <div className="flex shrink-0 items-center gap-2 md:flex-col md:items-end">
-                                        {row.indexing_status && (
-                                            <span
-                                                className={
-                                                    'rounded-full border px-2 py-0.5 text-xs font-medium ' +
-                                                    (indexingStyles[
-                                                        row.indexing_status
-                                                    ] ?? 'border-hairline')
-                                                }
-                                            >
-                                                {indexingLabels[
-                                                    row.indexing_status
-                                                ] ?? row.indexing_status}
-                                            </span>
-                                        )}
-                                        <span className="text-xs text-subtle">
-                                            {formatDate(row.updated_at)}
-                                        </span>
-                                    </div>
-
-                                    <div className="flex shrink-0 gap-2">
-                                        <Button
-                                            variant="outline"
-                                            size="sm"
-                                            asChild
-                                        >
-                                            <Link
-                                                href={routes.editUrl(row.id)}
-                                                prefetch
-                                            >
-                                                <Pencil className="size-3.5" />
-                                                Edit
-                                            </Link>
-                                        </Button>
-                                        <Button
-                                            variant="ghost"
-                                            size="sm"
-                                            onClick={() => remove(row)}
-                                            className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                                        >
-                                            <Trash2 className="size-3.5" />
-                                            <span className="sr-only">
-                                                Hapus
-                                            </span>
-                                        </Button>
-                                    </div>
-                                </li>
-                            ))}
-                        </ul>
+                                                    {row.is_published
+                                                        ? 'Terbit'
+                                                        : 'Draf'}
+                                                </StatusDot>
+                                            </td>
+                                            <td className="max-md:hidden">
+                                                {row.indexing_status ? (
+                                                    <StatusDot
+                                                        tone={indexing.tone}
+                                                    >
+                                                        {indexing.label}
+                                                    </StatusDot>
+                                                ) : (
+                                                    '—'
+                                                )}
+                                            </td>
+                                            <td className="text-[13px] text-muted-foreground max-md:hidden">
+                                                {formatDate(row.updated_at)}
+                                            </td>
+                                            <td>
+                                                <div className="flex justify-end gap-0.5">
+                                                    <Button
+                                                        variant="ghost"
+                                                        size="icon"
+                                                        className="size-8"
+                                                        asChild
+                                                    >
+                                                        <Link
+                                                            href={routes.editUrl(
+                                                                row.id,
+                                                            )}
+                                                            prefetch
+                                                            aria-label={`Edit ${row.title}`}
+                                                            title="Edit"
+                                                        >
+                                                            <Pencil />
+                                                        </Link>
+                                                    </Button>
+                                                    <Button
+                                                        variant="ghost"
+                                                        size="icon"
+                                                        className="size-8 text-muted-foreground hover:text-destructive"
+                                                        aria-label={`Hapus ${row.title}`}
+                                                        title="Hapus"
+                                                        onClick={() =>
+                                                            remove(row)
+                                                        }
+                                                    >
+                                                        <Trash2 />
+                                                    </Button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
                     </div>
                 )}
 
-                <div className="flex items-center justify-between text-sm text-subtle">
-                    <span>
-                        {rows.from ?? 0}–{rows.to ?? 0} dari {rows.total}
-                    </span>
-
-                    <div className="flex gap-2">
-                        {rows.prev_page_url && (
-                            <Button variant="outline" size="sm" asChild>
-                                <Link href={rows.prev_page_url}>
-                                    Sebelumnya
-                                </Link>
-                            </Button>
-                        )}
-                        {rows.next_page_url && (
-                            <Button variant="outline" size="sm" asChild>
-                                <Link href={rows.next_page_url}>
-                                    Berikutnya
-                                </Link>
-                            </Button>
-                        )}
-                    </div>
-                </div>
-            </div>
+                <Pager page={rows} />
+            </AdminPage>
         </>
+    );
+}
+
+function Cover({ url }: { url: string | null }) {
+    return (
+        <div className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-md bg-muted">
+            {url ? (
+                <img src={url} alt="" className="size-full object-cover" />
+            ) : (
+                <ImageOff className="size-4 text-muted-foreground" />
+            )}
+        </div>
     );
 }
 
@@ -377,24 +337,11 @@ export function ContentCreatePage({
     return (
         <>
             <Head title={`Tambah ${label}`} />
-            <div className="mx-auto w-full max-w-6xl space-y-6 p-4 md:p-6">
-                <div className="space-y-2">
-                    <a
-                        href={routes.indexUrl()}
-                        className="inline-flex items-center gap-1.5 text-sm text-subtle transition-colors hover:text-heading"
-                    >
-                        <ArrowLeft className="size-4" />
-                        Kembali
-                    </a>
-                    <h1 className="font-display text-3xl tracking-tight text-heading">
-                        Tambah {label}
-                    </h1>
-                </div>
-
+            <AdminPage>
+                <PageHeader title={`Tambah ${inSentence(label)}`} />
                 <ContentForm
                     action={routes.storeUrl}
                     method="post"
-                    label={label}
                     hasCover={hasCover}
                     cancelHref={routes.indexUrl()}
                     extras={extras}
@@ -403,7 +350,7 @@ export function ContentCreatePage({
                     bodyLabel={bodyLabel}
                     submitLabel="Simpan"
                 />
-            </div>
+            </AdminPage>
         </>
     );
 }
@@ -428,11 +375,7 @@ export function ContentEditPage({
     const publicUrl = routes.publicUrl?.(record);
 
     const remove = () => {
-        if (
-            window.confirm(
-                `Hapus ${label.toLowerCase()} "${record.title}"? Tindakan ini tidak bisa dibatalkan.`,
-            )
-        ) {
+        if (confirmDelete(inSentence(label), record.title)) {
             router.delete(routes.destroyUrl(record.id));
         }
     };
@@ -440,59 +383,42 @@ export function ContentEditPage({
     return (
         <>
             <Head title={`Edit ${label}`} />
-            <div className="mx-auto w-full max-w-6xl space-y-6 p-4 md:p-6">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div className="space-y-2">
-                        <a
-                            href={routes.indexUrl()}
-                            className="inline-flex items-center gap-1.5 text-sm text-subtle transition-colors hover:text-heading"
-                        >
-                            <ArrowLeft className="size-4" />
-                            Kembali
-                        </a>
-                        <h1 className="font-display text-3xl tracking-tight text-heading">
-                            Edit {label}
-                        </h1>
-                    </div>
-
-                    <div className="flex gap-2">
-                        {publicUrl && record.is_published && (
-                            <Button asChild variant="outline" size="sm">
-                                <a
-                                    href={publicUrl}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                >
-                                    <ExternalLink className="size-3.5" />
-                                    Lihat di portal
-                                </a>
-                            </Button>
-                        )}
-                        <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={remove}
-                            className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                        >
-                            <Trash2 className="size-3.5" />
-                            Hapus
+            <AdminPage>
+                <PageHeader title={`Edit ${inSentence(label)}`}>
+                    {publicUrl && record.is_published && (
+                        <Button asChild variant="outline" size="sm">
+                            <a
+                                href={publicUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                Lihat di portal
+                                <ExternalLink />
+                            </a>
                         </Button>
-                    </div>
-                </div>
-
+                    )}
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={remove}
+                        className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                    >
+                        <Trash2 />
+                        Hapus
+                    </Button>
+                </PageHeader>
                 <ContentForm
                     action={routes.updateUrl(record.id)}
                     method="put"
-                    label={label}
                     hasCover={hasCover}
                     cancelHref={routes.indexUrl()}
                     extras={extras}
                     defaults={record}
                     titleLabel={titleLabel}
                     bodyLabel={bodyLabel}
-                    submitLabel="Perbarui"
+                    submitLabel="Simpan perubahan"
                 />
-            </div>
+            </AdminPage>
         </>
     );
 }

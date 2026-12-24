@@ -1,5 +1,6 @@
 import { ContentCreatePage } from '@/components/admin/content-pages';
 import { profileConfig } from '@/components/admin/content-config';
+import { index } from '@/routes/admin/profile';
 
 export default function Create(props: {
     label: string;
@@ -15,3 +16,10 @@ export default function Create(props: {
         />
     );
 }
+
+Create.layout = {
+    breadcrumbs: [
+        { title: 'Profil', href: index() },
+        { title: 'Tambah', href: index() },
+    ],
+};

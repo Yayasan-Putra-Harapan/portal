@@ -1,5 +1,6 @@
 import { ContentCreatePage } from '@/components/admin/content-pages';
 import { programConfig } from '@/components/admin/content-config';
+import { index } from '@/routes/admin/programs';
 
 export default function Create(props: {
     label: string;
@@ -15,3 +16,10 @@ export default function Create(props: {
         />
     );
 }
+
+Create.layout = {
+    breadcrumbs: [
+        { title: 'Program', href: index() },
+        { title: 'Tambah', href: index() },
+    ],
+};
