@@ -1,7 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useRef } from 'react';
-import { findPost, formatDate, posts } from '@/data/portal';
+import { formatDate } from '@/data/portal';
 import { useReveal } from '@/lib/gsap';
 import {
     index as beritaIndex,
@@ -33,14 +33,12 @@ type Props = {
     related: DbPost[];
 };
 
-export default function PublicPostShow({ slug, kind, post, related }: Props) {
+export default function PublicPostShow({ kind, post, related }: Props) {
     const scope = useRef<HTMLDivElement>(null);
 
     useReveal(scope);
 
-    const fallbackPost = post ? null : findPost(slug);
-
-    if (!post && !fallbackPost) {
+    if (!post) {
         return (
             <>
                 <Head title="Halaman tidak ditemukan" />
@@ -71,46 +69,12 @@ export default function PublicPostShow({ slug, kind, post, related }: Props) {
         );
     }
 
-    const resolved: DbPost = post ?? {
-        id: 0,
-        slug: fallbackPost!.slug,
-        category: fallbackPost!.category,
-        title: fallbackPost!.title,
-        unit: fallbackPost!.unit,
-        date: fallbackPost!.date,
-        image: fallbackPost!.image,
-        image_alt: fallbackPost!.imageAlt ?? null,
-        excerpt: fallbackPost!.excerpt,
-        pinned: Boolean(fallbackPost!.pinned),
-    };
-
+    const resolved: DbPost = post;
     const isAnnouncement = kind === 'pengumuman';
     const backHref = isAnnouncement ? pengumumanIndex() : beritaIndex();
     const backLabel = isAnnouncement ? 'Semua pengumuman' : 'Semua berita';
-    const relatedItems: DbPost[] = post
-        ? related
-        : posts
-              .filter(
-                  (item) =>
-                      item.category === resolved.category &&
-                      item.slug !== resolved.slug,
-              )
-              .slice(0, 2)
-              .map((item) => ({
-                  id: 0,
-                  slug: item.slug,
-                  category: item.category,
-                  title: item.title,
-                  unit: item.unit,
-                  date: item.date,
-                  image: item.image,
-                  image_alt: item.imageAlt ?? null,
-                  excerpt: item.excerpt,
-                  pinned: Boolean(item.pinned),
-              }));
-
-    const bodyHtml = post?.body_html;
-    const bodyParagraphs = fallbackPost?.body ?? [];
+    const relatedItems: DbPost[] = related;
+    const bodyHtml = post.body_html;
 
     return (
         <div ref={scope}>
@@ -156,17 +120,11 @@ export default function PublicPostShow({ slug, kind, post, related }: Props) {
                 )}
 
                 <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_280px] lg:gap-16">
-                    {bodyHtml ? (
+                    {bodyHtml && (
                         <div
                             className="prose-portal max-w-2xl"
                             dangerouslySetInnerHTML={{ __html: bodyHtml }}
                         />
-                    ) : (
-                        <div className="max-w-2xl space-y-5 text-base leading-relaxed text-ink/80 md:text-lg">
-                            {bodyParagraphs.map((paragraph) => (
-                                <p key={paragraph}>{paragraph}</p>
-                            ))}
-                        </div>
                     )}
 
                     <aside className="lg:pt-1">

@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useRef } from 'react';
 import { PortalGallery, type GalleryItem } from '@/components/portal/gallery';
 import { UnitSwitcher } from '@/components/portal/unit-switcher';
-import { agenda, formatDate, ppdb, yayasan } from '@/data/portal';
+import { formatDate, ppdb, yayasan } from '@/data/portal';
 import {
     gsap,
     prefersReducedMotion,
@@ -33,12 +33,21 @@ type HomePost = {
     excerpt: string | null;
 };
 
+type HomeAgenda = {
+    id: number;
+    title: string;
+    date: string | null;
+    time: string | null;
+    location: string | null;
+};
+
 type Props = {
     facilities?: MdmFacilities | null;
     buildings?: MdmBangunan[];
     ekstrakurikulerCount?: number;
     gallery?: GalleryItem[];
     news?: HomePost[];
+    agenda?: HomeAgenda[];
     programs?: PortalProgram[];
 };
 
@@ -77,6 +86,7 @@ export default function PublicHome({
     ekstrakurikulerCount = 0,
     gallery: galleryItems = [],
     news = [],
+    agenda = [],
     programs = [],
 }: Props) {
     const { portalUnits: units, contact } = usePage().props;
@@ -531,27 +541,37 @@ export default function PublicHome({
                         </Link>
                     </div>
 
-                    <ul className="mt-10">
-                        {agenda.slice(0, 4).map((item) => (
-                            <li
-                                key={`${item.date}-${item.title}`}
-                                data-reveal
-                                className="grid gap-2 py-6 sm:grid-cols-[120px_1fr] sm:gap-8"
-                            >
-                                <p className="font-display text-xl text-brass">
-                                    {formatDate(item.date, 'short')}
-                                </p>
-                                <div>
-                                    <h3 className="text-lg font-medium">
-                                        {item.title}
-                                    </h3>
-                                    <p className="mt-1 text-sm text-bone/60">
-                                        {item.time} · {item.location}
+                    {agenda.length === 0 ? (
+                        <p className="mt-10 text-sm text-bone/60">
+                            Belum ada agenda terdekat.
+                        </p>
+                    ) : (
+                        <ul className="mt-10">
+                            {agenda.slice(0, 4).map((item) => (
+                                <li
+                                    key={`${item.date}-${item.title}`}
+                                    data-reveal
+                                    className="grid gap-2 py-6 sm:grid-cols-[120px_1fr] sm:gap-8"
+                                >
+                                    <p className="font-display text-xl text-brass">
+                                        {item.date
+                                            ? formatDate(item.date, 'short')
+                                            : '—'}
                                     </p>
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
+                                    <div>
+                                        <h3 className="text-lg font-medium">
+                                            {item.title}
+                                        </h3>
+                                        <p className="mt-1 text-sm text-bone/60">
+                                            {[item.time, item.location]
+                                                .filter(Boolean)
+                                                .join(' · ')}
+                                        </p>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                 </div>
             </section>
 

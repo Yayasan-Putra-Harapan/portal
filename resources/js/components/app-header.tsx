@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { ExternalLink, FileText, Menu, Search } from 'lucide-react';
+import { ExternalLink, GraduationCap, Menu, Search } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -32,7 +32,8 @@ import { UserMenuContent } from '@/components/user-menu-content';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { useInitials } from '@/hooks/use-initials';
 import { cn, toUrl } from '@/lib/utils';
-import { index as newsIndex } from '@/routes/admin/news';
+import { dashboard } from '@/routes/admin';
+import { index as programsIndex } from '@/routes/admin/programs';
 import type { BreadcrumbItem, NavItem } from '@/types';
 
 type Props = {
@@ -41,9 +42,9 @@ type Props = {
 
 const mainNavItems: NavItem[] = [
     {
-        title: 'Konten',
-        href: newsIndex(),
-        icon: FileText,
+        title: 'Program',
+        href: programsIndex(),
+        icon: GraduationCap,
     },
 ];
 
@@ -130,7 +131,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                     </div>
 
                     <Link
-                        href={newsIndex()}
+                        href={dashboard()}
                         prefetch
                         className="flex items-center space-x-2"
                     >
