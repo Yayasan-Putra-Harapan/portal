@@ -11,8 +11,8 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Unit pendidikan (kode MDM: TPA, PG, TK, SD, SMP, SMP_BOARDING, SMA,
- * SMA_BOARDING) displayed across the public portal.
+ * Unit pendidikan (kode MDM: TPA, PG, TK, SD, SMP, SMA) displayed across the
+ * public portal. Boarding is an option within SMP and SMA, not a unit.
  *
  * @property int $id
  * @property string $slug
@@ -312,6 +312,7 @@ class EducationUnit extends Model
                 'tagline' => 'Bekal kokoh untuk jenjang berikutnya.',
                 'description' => 'SMP Putra Harapan memadukan kurikulum nasional, pembinaan karakter, dan pembelajaran aktif. Literasi, numerasi, dan kemandirian dirawat lewat ritme harian yang tertata.',
                 'programs' => [
+                    'Pilihan boarding (tinggal di asrama)',
                     'Literasi numerasi lintas mapel',
                     'Pembinaan karakter dan kepemimpinan',
                     'Pramuka, panahan, dan PBB',
@@ -327,28 +328,6 @@ class EducationUnit extends Model
                 'sort_order' => 5,
             ],
             [
-                'slug' => 'smp-boarding',
-                'level' => 'SMP Boarding',
-                'name' => 'SMP Boarding School Putra Harapan',
-                'ages' => '12–15 tahun',
-                'tagline' => 'Boarding school dengan akar karakter.',
-                'description' => 'SMP Boarding School Putra Harapan memadukan kurikulum nasional, pendampingan asrama, dan pengalaman belajar di luar kelas. Literasi, numerasi, dan kemandirian dirawat lewat ritme harian yang tertata.',
-                'programs' => [
-                    'Boarding school dan pendampingan 24 jam',
-                    'Literasi numerasi lintas mapel',
-                    'Outdoor learning dan kunjungan kampus',
-                    'Pramuka, panahan, dan PBB',
-                ],
-                'address' => 'Pancurawis',
-                'phone' => '0281-635111',
-                'email' => 'smpboarding@putraharapan.sch.id',
-                'website' => null,
-                'photo_path' => '/images/portal/smp-3.jpeg',
-                'photo_alt' => 'Siswa SMP Boarding School belajar di FMIPA UNSOED',
-                'caption' => 'Outdoor Learning Experience siswa SMP Boarding School di FMIPA UNSOED.',
-                'sort_order' => 6,
-            ],
-            [
                 'slug' => 'sma',
                 'level' => 'SMA',
                 'name' => 'SMA Putra Harapan',
@@ -356,6 +335,7 @@ class EducationUnit extends Model
                 'tagline' => 'Menyiapkan langkah ke perguruan tinggi.',
                 'description' => 'SMA Putra Harapan menyiapkan siswa untuk studi lanjut dan hidup mandiri. Pembinaan akademik, riset, kepemimpinan, dan ibadah berjalan bersama dalam pembinaan yang terarah.',
                 'programs' => [
+                    'Pilihan boarding (tinggal di asrama)',
                     'Riset, olimpiade, dan literasi ilmiah',
                     'Kepemimpinan dan organisasi siswa',
                     'Coding, tataboga, dan tapak suci',
@@ -368,29 +348,7 @@ class EducationUnit extends Model
                 'photo_path' => '/images/portal/sma-2.jpg',
                 'photo_alt' => 'Siswa SMA Putra Harapan mengikuti kegiatan belajar di sekolah',
                 'caption' => 'Kegiatan belajar siswa SMA Putra Harapan.',
-                'sort_order' => 7,
-            ],
-            [
-                'slug' => 'sma-boarding',
-                'level' => 'SMA Boarding',
-                'name' => 'SMA Boarding School Putra Harapan',
-                'ages' => '15–18 tahun',
-                'tagline' => 'Asrama terarah, prestasi terjaga.',
-                'description' => 'SMA Boarding School Putra Harapan menyiapkan siswa untuk studi lanjut dan hidup mandiri. Pembinaan akademik, riset, kepemimpinan, dan ibadah berjalan dalam satu asrama yang terarah.',
-                'programs' => [
-                    'Boarding school dan pembinaan karier',
-                    'Riset, olimpiade, dan literasi ilmiah',
-                    'Coding, tataboga, dan tapak suci',
-                    'Khotmil Qur’an dan kepemimpinan siswa',
-                ],
-                'address' => 'Jl. Raya Baturraden KM 7, Purwokerto',
-                'phone' => '0281-635116',
-                'email' => 'smaboarding@putraharapan.sch.id',
-                'website' => null,
-                'photo_path' => '/images/portal/sma-1.jpg',
-                'photo_alt' => 'Siswa SMA Boarding School mengikuti Khotmil Qur’an dengan pakaian adat',
-                'caption' => 'Khotmil Qur’an angkatan XI SMA Boarding School.',
-                'sort_order' => 8,
+                'sort_order' => 6,
             ],
         ];
     }

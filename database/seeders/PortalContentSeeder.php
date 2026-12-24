@@ -50,7 +50,7 @@ class PortalContentSeeder extends Seeder
             [
                 'slug' => 'boarding-school',
                 'title' => 'Boarding School',
-                'unit' => 'SMP Boarding · SMA Boarding',
+                'unit' => 'SMP · SMA',
                 'level' => 'smp',
                 'sort_order' => 4,
                 'excerpt' => 'Asrama terarah untuk SMP dan SMA dengan ritme belajar, ibadah, dan kemandirian.',
