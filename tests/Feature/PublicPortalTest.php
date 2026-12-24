@@ -6,6 +6,7 @@ use App\Models\AgendaEvent;
 use App\Models\Announcement;
 use App\Models\News;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Vite;
 use Inertia\Testing\AssertableInertia;
 use Tests\TestCase;
 
@@ -35,6 +36,20 @@ class PublicPortalTest extends TestCase
                 ->assertInertia(fn (AssertableInertia $page) => $page
                     ->component($component));
         }
+    }
+
+    /**
+     * The production proxy answers 502 when response headers exceed about 4 KB.
+     */
+    public function test_preloaded_assets_do_not_inflate_response_headers(): void
+    {
+        $this->partialMock(Vite::class)
+            ->shouldReceive('preloadedAssets')
+            ->andReturn(['https://example.test/build/app.js' => ['rel="modulepreload"']]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertHeaderMissing('Link');
     }
 
     public function test_news_detail_passes_slug_and_kind_to_post_show(): void
