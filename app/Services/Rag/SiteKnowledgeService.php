@@ -53,6 +53,7 @@ class SiteKnowledgeService
         $overview = $this->document('units', 'Daftar Jenjang dan Unit Pendidikan', 'Unit Pendidikan', [
             'Yayasan memiliki '.count($units).' unit pendidikan:',
             ...array_map(fn (array $unit): string => "- {$unit['name']} ({$unit['level']}), usia {$unit['ages']}", $units),
+            'SMP dan SMA juga membuka pilihan boarding (tinggal di asrama). Boarding bukan unit pendidikan tersendiri.',
         ]);
 
         return [$overview, ...array_map(fn (array $unit): array => $this->document(
