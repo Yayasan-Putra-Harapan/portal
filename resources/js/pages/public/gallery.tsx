@@ -2,7 +2,10 @@ import { Head } from '@inertiajs/react';
 import { useRef } from 'react';
 import { PortalGallery, type GalleryItem } from '@/components/portal/gallery';
 import { PageHero } from '@/components/portal/page-hero';
+import { EmptyState } from '@/components/portal/portal-blocks';
 import { useReveal } from '@/lib/gsap';
+import { container } from '@/lib/portal-ui';
+import { cn } from '@/lib/utils';
 
 export default function PublicGallery({ items }: { items: GalleryItem[] }) {
     const scope = useRef<HTMLDivElement>(null);
@@ -23,13 +26,13 @@ export default function PublicGallery({ items }: { items: GalleryItem[] }) {
                 lead="Kumpulan foto dan video kegiatan belajar, prestasi, dan kebersamaan di lingkungan Putra Harapan."
             />
 
-            <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">
+            <section className={cn(container, 'py-12 md:py-16')}>
                 {items.length > 0 ? (
                     <PortalGallery items={items} />
                 ) : (
-                    <p className="text-base text-ink/60">
+                    <EmptyState>
                         Belum ada foto atau video di galeri.
-                    </p>
+                    </EmptyState>
                 )}
             </section>
         </div>

@@ -2,9 +2,20 @@ import type { MdmEkstrakurikuler } from '@/types/mdm';
 import type { PortalProgramDetail } from '@/types/portal';
 import { groupEkstrakurikuler } from '@/types/mdm';
 import { Head, Link, usePage } from '@inertiajs/react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { PortalMotif } from '@/components/portal/portal-motif';
+import { PageHero } from '@/components/portal/page-hero';
+import { PhotoTileWall } from '@/components/portal/tile-wall';
+import { CtaBand, EmptyState } from '@/components/portal/portal-blocks';
+import {
+    buttonAccent,
+    buttonDark,
+    buttonOutline,
+    chip,
+    container,
+    heading,
+} from '@/lib/portal-ui';
+import { cn } from '@/lib/utils';
 import { useReveal } from '@/lib/gsap';
 import { units as unitsPage } from '@/routes/public';
 
@@ -12,6 +23,19 @@ type Props = {
     ekstrakurikuler?: MdmEkstrakurikuler[];
     programs?: PortalProgramDetail[];
 };
+
+/** True when the body already opens with the (possibly cut-off) summary. */
+function repeatsSummary(program: PortalProgramDetail): boolean {
+    const plain = (text: string) =>
+        text
+            .replace(/<[^>]*>/g, ' ')
+            .replace(/&nbsp;/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    const summary = plain(program.summary ?? '').replace(/(\.{3}|…)$/, '');
+
+    return plain(program.body_html).startsWith(summary);
+}
 
 export default function PublicProgram({
     ekstrakurikuler = [],
@@ -61,235 +85,157 @@ export default function PublicProgram({
                 />
             </Head>
 
-            {/* HERO — ringkasan program dan jumlah kegiatan */}
-            <section className="relative isolate overflow-hidden bg-forest-deep text-bone">
-                <img
-                    src="/images/portal/tekstur-abstrak.png"
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    className="pointer-events-none absolute inset-0 -z-20 size-full object-cover opacity-45"
-                />
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -z-10 bg-forest-deep/70"
-                />
-                <PortalMotif
-                    variant="star"
-                    className="-z-10 text-brass/[0.06]"
-                />
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-[55%] -left-[25%] -z-10 aspect-square w-[70vw] rounded-full border border-bone/10"
-                >
-                    <div className="absolute inset-[18%] rounded-full border border-brass/15" />
-                </div>
+            <PageHero
+                title="Program yang dirawat lintas jenjang."
+                lead="Sebagian dimulai sejak usia dini dan berlanjut sampai SMA. Semuanya bertujuan sama: pembiasaan yang bertahan."
+                art={
+                    <PhotoTileWall
+                        src="/images/portal/sma-3.jpg"
+                        alt="Siswa SMA Putra Harapan berlatih panahan"
+                        focus="xMin"
+                        colors={{
+                            'cross-0-0': null,
+                            'cross-0-1': null,
+                            'cross-0-2': null,
+                            'cross-0-3': null,
+                            'star-0-0': 'fill-laut',
+                            'star-0-1': null,
+                            'star-0-2': 'fill-kunyit',
+                            'cross-1-0': 'fill-langit',
+                            'cross-1-3': 'fill-laut',
+                            'star-1-2': 'fill-delima',
+                            'cross-2-0': 'fill-kunyit',
+                            'star-3-0': 'fill-laut',
+                            'cross-3-3': 'fill-langit',
+                            'star-3-2': 'fill-kunyit-tua',
+                        }}
+                    />
+                }
+            >
+                <a href="#ekstrakurikuler" className={buttonAccent}>
+                    Lihat ekstrakurikuler
+                    <ArrowDown className="size-4" aria-hidden="true" />
+                </a>
+            </PageHero>
 
-                <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:py-24 lg:grid-cols-[1.12fr_0.88fr] lg:items-end">
-                    <div data-reveal>
-                        <p className="font-display text-lg text-brass md:text-xl">
-                            Program yayasan
-                        </p>
-                        <h1 className="mt-4 max-w-2xl font-display text-[clamp(2.5rem,5.6vw,4.6rem)] leading-[0.98] tracking-tight">
-                            Program yang dirawat lintas jenjang.
-                        </h1>
-                        <p className="mt-6 max-w-xl text-base leading-relaxed text-bone/75 md:text-lg">
-                            Sebagian program dimulai sejak TPA, PG, dan TK lalu
-                            berlanjut sampai SMA. Sebagian lain baru relevan
-                            ketika anak masuk asrama. Semuanya bertujuan sama:
-                            pembiasaan yang bertahan.
-                        </p>
-
-                        {programs.length > 0 && (
-                            <nav
-                                aria-label="Daftar program"
-                                className="mt-8 flex flex-wrap gap-2"
-                            >
-                                {programs.map((program) => (
-                                    <a
-                                        key={program.slug}
-                                        href={`#${program.slug}`}
-                                        className="rounded-full border border-bone/20 bg-bone/5 px-3.5 py-1.5 text-sm text-bone/80 transition-colors hover:border-brass hover:bg-brass hover:text-ink"
-                                    >
-                                        {program.title}
-                                    </a>
-                                ))}
-                            </nav>
+            {programs.length > 0 && (
+                <nav aria-label="Daftar program" className="bg-awan">
+                    <ul
+                        className={cn(
+                            container,
+                            'flex flex-wrap gap-x-8 gap-y-3 py-6',
                         )}
-                    </div>
-
-                    <dl
-                        data-reveal
-                        className="grid grid-cols-2 gap-4 rounded-[2rem] border border-brass/25 bg-forest-deep/75 p-6 backdrop-blur-sm md:p-8"
                     >
-                        <div>
-                            <dt className="text-sm text-bone/65">
-                                Program dirawat
-                            </dt>
-                            <dd className="mt-2 font-display text-5xl leading-none text-brass md:text-6xl">
-                                {programs.length}
-                            </dd>
-                        </div>
-                        <div>
-                            <dt className="text-sm text-bone/65">
-                                Kegiatan aktif
-                            </dt>
-                            <dd className="mt-2 font-display text-5xl leading-none text-brass md:text-6xl">
-                                {ekstrakurikuler.length}
-                            </dd>
-                        </div>
-                    </dl>
-                </div>
-            </section>
-
-            {/* PROGRAM — kartu editorial per program */}
-            <section className="relative isolate overflow-hidden bg-bone">
-                <PortalMotif
-                    variant="dots"
-                    className="-z-10 text-forest/[0.06]"
-                />
-                <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-                    {programs.length === 0 ? (
-                        <p className="text-sm text-ink/60">
-                            Belum ada program yang ditampilkan.
-                        </p>
-                    ) : (
-                        <div className="space-y-6 md:space-y-8">
-                            {programs.map((program, index) => (
-                                <article
-                                    key={program.slug}
-                                    id={program.slug}
-                                    data-reveal
-                                    className={
-                                        'grid scroll-mt-24 gap-6 rounded-[2.5rem] border border-line/80 p-6 md:p-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12 ' +
-                                        (index % 2 === 0
-                                            ? 'bg-paper'
-                                            : 'bg-sand/45')
-                                    }
+                        {programs.map((program) => (
+                            <li key={program.slug}>
+                                <a
+                                    href={`#${program.slug}`}
+                                    className="block py-1 text-base font-semibold decoration-kunyit decoration-2 underline-offset-[6px] hover:underline"
                                 >
-                                    <div>
-                                        <span
-                                            aria-hidden="true"
-                                            className="ring-bullet"
-                                        />
-                                        <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight md:text-4xl">
-                                            {program.title}
-                                        </h2>
-                                        {program.unit && (
-                                            <p className="mt-3 inline-flex rounded-full border border-forest/15 bg-bone px-3 py-1 text-xs font-medium text-forest">
-                                                {program.unit}
-                                            </p>
-                                        )}
-                                        {program.summary && (
-                                            <p className="mt-4 text-sm leading-relaxed text-ink/60 md:text-base">
-                                                {program.summary}
-                                            </p>
-                                        )}
-                                    </div>
+                                    {program.title}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            )}
 
-                                    <div
-                                        className="prose-portal"
-                                        dangerouslySetInnerHTML={{
-                                            __html: program.body_html,
-                                        }}
-                                    />
-                                </article>
-                            ))}
-                        </div>
-                    )}
-                </div>
+            <section className={cn(container, 'py-16 md:py-24')}>
+                {programs.length === 0 ? (
+                    <EmptyState>Belum ada program yang ditampilkan.</EmptyState>
+                ) : (
+                    programs.map((program) => (
+                        <article
+                            key={program.slug}
+                            id={program.slug}
+                            className="grid scroll-mt-20 gap-x-20 gap-y-6 border-t-2 border-nila py-12 md:py-16 lg:grid-cols-[1fr_1.25fr]"
+                        >
+                            <div className="lg:sticky lg:top-28 lg:self-start">
+                                <h2 className="font-kufi text-3xl leading-[1.15] font-bold tracking-tight md:text-4xl">
+                                    {program.title}
+                                </h2>
+                                {program.unit && (
+                                    <p className="mt-3 text-base font-semibold text-laut">
+                                        {program.unit}
+                                    </p>
+                                )}
+                                {program.summary &&
+                                    !repeatsSummary(program) && (
+                                        <p className="mt-4 max-w-md text-lg leading-relaxed text-nila/85">
+                                            {program.summary}
+                                        </p>
+                                    )}
+                            </div>
+                            <div
+                                className="prose-portal max-w-[42rem] text-lg!"
+                                dangerouslySetInnerHTML={{
+                                    __html: program.body_html,
+                                }}
+                            />
+                        </article>
+                    ))
+                )}
             </section>
 
             {ekstrakurikuler.length > 0 && (
-                <section
-                    id="ekstrakurikuler"
-                    className="relative isolate scroll-mt-24 overflow-hidden bg-sand/70"
-                >
-                    <PortalMotif
-                        variant="grid"
-                        className="-z-10 text-forest/[0.08]"
-                    />
-                    <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-                        <div
-                            data-reveal
-                            className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"
-                        >
-                            <div className="max-w-2xl">
-                                <h2 className="font-display text-3xl leading-tight tracking-tight md:text-5xl">
-                                    {ekstrakurikuler.length} kegiatan, dari
-                                    tahfidz sampai robotika.
-                                </h2>
-                                <p className="mt-4 text-sm leading-relaxed text-ink/65 md:text-base">
-                                    Setiap unit punya daftar kegiatannya
-                                    sendiri. Pilih jenjang untuk melihat apa
-                                    saja yang bisa diikuti siswa di luar jam
-                                    belajar.
-                                </p>
-                            </div>
-
-                            <div className="flex flex-wrap gap-2">
-                                {availableUnits.map((filter) => {
-                                    const active = unitFilter === filter.code;
-
-                                    return (
-                                        <button
-                                            key={filter.label}
-                                            type="button"
-                                            onClick={() =>
-                                                setUnitFilter(filter.code)
-                                            }
-                                            aria-pressed={active}
-                                            className={
-                                                'rounded-full border px-4 py-2 text-sm transition-colors ' +
-                                                (active
-                                                    ? 'border-forest bg-forest text-bone'
-                                                    : 'border-line bg-bone/80 text-ink/75 hover:bg-bone hover:text-ink')
-                                            }
-                                        >
-                                            {filter.label}
-                                        </button>
-                                    );
-                                })}
-                            </div>
+                <section id="ekstrakurikuler" className="scroll-mt-20 bg-awan">
+                    <div className={cn(container, 'py-20 md:py-28')}>
+                        <h2 className={cn(heading, 'max-w-3xl')}>
+                            {ekstrakurikuler.length} kegiatan, dari tahfidz
+                            sampai robotika.
+                        </h2>
+                        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-nila/85">
+                            Setiap unit punya daftar kegiatannya sendiri. Pilih
+                            jenjang untuk melihat apa saja yang bisa diikuti
+                            siswa di luar jam belajar.
+                        </p>
+                        <div className="mt-8 flex flex-wrap gap-2">
+                            {availableUnits.map((filter) => (
+                                <button
+                                    key={filter.label}
+                                    type="button"
+                                    onClick={() => setUnitFilter(filter.code)}
+                                    aria-pressed={unitFilter === filter.code}
+                                    className={chip(unitFilter === filter.code)}
+                                >
+                                    {filter.label}
+                                </button>
+                            ))}
                         </div>
 
-                        <div className="mt-10 space-y-5">
+                        <div className="mt-14 space-y-14">
                             {groups.map((group) => (
-                                <div
-                                    key={group.key}
-                                    data-reveal
-                                    className="rounded-[2rem] border border-line/80 bg-bone p-6 md:p-8"
-                                >
-                                    <div className="flex flex-wrap items-center justify-between gap-3">
-                                        <h3 className="text-sm font-medium tracking-wide text-forest uppercase">
+                                <div key={group.key}>
+                                    <h3 className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-nila pb-4">
+                                        <span className="font-kufi text-2xl font-bold">
                                             {group.label}
-                                        </h3>
-                                        <span className="text-xs text-ink/45">
+                                        </span>
+                                        <span className="text-base">
                                             {group.items.length} kegiatan
                                         </span>
-                                    </div>
-                                    <ul className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+                                    </h3>
+                                    <ul className="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
                                         {group.items.map((item) => (
                                             <li
                                                 key={item.id}
-                                                className="flex gap-3"
+                                                className="flex gap-3.5"
                                             >
                                                 <span
                                                     aria-hidden="true"
-                                                    className="ring-bullet mt-2 shrink-0"
+                                                    className="khatam mt-1.5 size-4 shrink-0 bg-laut"
                                                 />
                                                 <div>
-                                                    <p className="text-base text-ink">
+                                                    <p className="text-lg leading-snug font-semibold">
                                                         {item.nama}
                                                     </p>
                                                     {item.deskripsi && (
-                                                        <p className="mt-1 text-sm leading-relaxed text-ink/60">
+                                                        <p className="mt-1 text-base leading-relaxed text-nila/80">
                                                             {item.deskripsi}
                                                         </p>
                                                     )}
                                                     {unitFilter === null &&
                                                         item.unit && (
-                                                            <p className="mt-1 text-sm text-moss">
+                                                            <p className="mt-1 text-[15px] font-semibold text-laut">
                                                                 {unitLabel(
                                                                     item.unit,
                                                                 )}
@@ -306,47 +252,23 @@ export default function PublicProgram({
                 </section>
             )}
 
-            <section className="relative isolate overflow-hidden bg-forest-deep text-bone">
-                <PortalMotif
-                    variant="star"
-                    className="-z-10 text-brass/[0.07]"
-                />
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-[70%] -right-[22%] -z-10 aspect-square w-[75vw] rounded-full border border-brass/15"
+            <CtaBand
+                title="Lihat program di tiap jenjang."
+                lead="Setiap unit menjalankan program bersama dengan penekanan dan pendampingan sesuai usia siswa."
+            >
+                <Link href={unitsPage()} className={buttonDark}>
+                    Unit pendidikan
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+                <a
+                    href={contact.ppdb_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonOutline}
                 >
-                    <div className="absolute inset-[20%] rounded-full border border-brass/10" />
-                </div>
-
-                <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 py-16 md:flex-row md:items-end md:py-20">
-                    <div data-reveal>
-                        <h2 className="max-w-xl font-display text-3xl leading-tight tracking-tight md:text-5xl">
-                            Lihat program di tiap jenjang.
-                        </h2>
-                        <p className="mt-4 max-w-lg text-sm leading-relaxed text-bone/70 md:text-base">
-                            Setiap unit menjalankan program bersama dengan
-                            penekanan dan pendampingan sesuai usia siswa.
-                        </p>
-                    </div>
-                    <div data-reveal className="flex flex-wrap gap-3">
-                        <Link
-                            href={unitsPage()}
-                            className="inline-flex items-center gap-2 rounded-full border border-bone/25 px-5 py-3 text-sm transition-colors hover:border-bone hover:bg-bone hover:text-forest"
-                        >
-                            Unit pendidikan
-                        </Link>
-                        <a
-                            href={contact.ppdb_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 rounded-full bg-brass px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-bone"
-                        >
-                            Daftar PPDB
-                            <ArrowRight className="size-4" aria-hidden="true" />
-                        </a>
-                    </div>
-                </div>
-            </section>
+                    Daftar PPDB
+                </a>
+            </CtaBand>
         </div>
     );
 }

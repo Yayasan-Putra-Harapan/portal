@@ -1,11 +1,13 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Pin } from 'lucide-react';
 import { useRef } from 'react';
 import { PageHero } from '@/components/portal/page-hero';
 import { PortalPagination } from '@/components/portal/pagination';
+import { DateTile, EmptyState } from '@/components/portal/portal-blocks';
 import { UnitFilter, type UnitOption } from '@/components/portal/unit-filter';
-import { formatDate } from '@/data/portal';
 import { useReveal } from '@/lib/gsap';
+import { container } from '@/lib/portal-ui';
+import { cn } from '@/lib/utils';
 import { index as pengumumanIndex, show } from '@/routes/public/pengumuman';
 import type { PortalPagination as PaginationMeta } from '@/types';
 
@@ -18,15 +20,6 @@ type DbPost = {
     date: string | null;
     image: string | null;
     image_alt: string | null;
-    excerpt: string | null;
-    pinned: boolean;
-};
-
-type PostCard = {
-    slug: string;
-    title: string;
-    unit: string | null;
-    date: string | null;
     excerpt: string | null;
     pinned: boolean;
 };
@@ -46,22 +39,13 @@ export default function PublicAnnouncements({
 
     useReveal(scope);
 
-    const source: PostCard[] = posts
-        .map((post) => ({
-            slug: post.slug,
-            title: post.title,
-            unit: post.unit,
-            date: post.date,
-            excerpt: post.excerpt,
-            pinned: post.pinned,
-        }))
-        .sort((a, b) => {
-            if (a.pinned !== b.pinned) {
-                return a.pinned ? -1 : 1;
-            }
+    const sorted = [...posts].sort((a, b) => {
+        if (a.pinned !== b.pinned) {
+            return a.pinned ? -1 : 1;
+        }
 
-            return (b.date ?? '').localeCompare(a.date ?? '');
-        });
+        return (b.date ?? '').localeCompare(a.date ?? '');
+    });
 
     return (
         <div ref={scope}>
@@ -77,57 +61,75 @@ export default function PublicAnnouncements({
                 lead="Informasi yang berlaku untuk seluruh unit atau salah satu jenjang. Baca sampai selesai sebelum bertanya ke panitia."
             />
 
-            {units.length > 0 && (
-                <div className="mx-auto flex max-w-6xl justify-end px-5 pt-10">
-                    <UnitFilter
-                        units={units}
-                        current={unitId}
-                        url={pengumumanIndex.url()}
-                    />
-                </div>
-            )}
+            <section className={cn(container, 'py-12 md:py-16')}>
+                <UnitFilter
+                    units={units}
+                    current={unitId}
+                    url={pengumumanIndex.url()}
+                />
 
-            <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-                {source.length === 0 ? (
-                    <p className="text-sm text-ink/60">Belum ada pengumuman.</p>
-                ) : (
-                    <ul className="space-y-4">
-                        {source.map((post) => (
-                            <li key={post.slug} data-reveal>
-                                <Link
-                                    href={show(post.slug)}
-                                    className={
-                                        'group block rounded-[2rem] py-8 transition-colors ' +
-                                        (post.pinned
-                                            ? 'bg-sand/60 px-6 md:px-8'
-                                            : 'px-0')
-                                    }
-                                >
-                                    <p className="text-sm text-ink/55">
-                                        {post.date && formatDate(post.date)}
-                                        {post.date && post.unit && ' · '}
-                                        {post.unit}
-                                    </p>
-                                    <h2 className="mt-2 font-display text-2xl leading-tight tracking-tight transition-colors group-hover:text-moss md:text-3xl">
-                                        {post.title}
-                                    </h2>
-                                    {post.excerpt && (
-                                        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink/70">
-                                            {post.excerpt}
-                                        </p>
-                                    )}
-                                    <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-forest">
-                                        Baca pengumuman
+                <div className="mt-8">
+                    {sorted.length === 0 ? (
+                        <EmptyState>
+                            {unitId === null
+                                ? 'Belum ada pengumuman.'
+                                : 'Belum ada pengumuman untuk unit ini. Coba pilih “Semua unit”.'}
+                        </EmptyState>
+                    ) : (
+                        <ul className="space-y-3">
+                            {sorted.map((post) => (
+                                <li key={post.slug} data-reveal>
+                                    <Link
+                                        href={show(post.slug)}
+                                        className={cn(
+                                            'group grid gap-x-8 gap-y-5 rounded-2xl p-6 transition-colors sm:grid-cols-[4.75rem_1fr_auto] md:p-8',
+                                            post.pinned
+                                                ? 'bg-nila text-white'
+                                                : 'bg-awan hover:bg-langit/50',
+                                        )}
+                                    >
+                                        <DateTile
+                                            date={post.date}
+                                            className={
+                                                post.pinned
+                                                    ? 'bg-kunyit'
+                                                    : 'bg-langit'
+                                            }
+                                        />
+                                        <div>
+                                            {(post.pinned || post.unit) && (
+                                                <p className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] font-semibold">
+                                                    {post.pinned && (
+                                                        <span className="inline-flex items-center gap-1.5">
+                                                            <Pin
+                                                                className="size-4"
+                                                                aria-hidden="true"
+                                                            />
+                                                            Disematkan
+                                                        </span>
+                                                    )}
+                                                    {post.unit}
+                                                </p>
+                                            )}
+                                            <h2 className="font-kufi text-xl leading-snug font-bold decoration-2 underline-offset-4 group-hover:underline md:text-2xl">
+                                                {post.title}
+                                            </h2>
+                                            {post.excerpt && (
+                                                <p className="mt-3 max-w-3xl text-base leading-relaxed">
+                                                    {post.excerpt}
+                                                </p>
+                                            )}
+                                        </div>
                                         <ArrowRight
-                                            className="size-4"
+                                            className="hidden size-6 self-center transition-transform group-hover:translate-x-1 sm:block"
                                             aria-hidden="true"
                                         />
-                                    </span>
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                )}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
 
                 <PortalPagination pagination={pagination} />
             </section>

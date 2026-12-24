@@ -15,6 +15,22 @@
 
     --font-display: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
 
+    /* Beranda "Bintang Delapan": huruf geometris untuk judul, naskh untuk
+       ayat, dan palet biru logo + warna seragam (kuning PAUD, merah SD,
+       biru SMP, putih-abu SMA). */
+    --font-kufi: 'Alexandria', ui-sans-serif, system-ui, sans-serif;
+    --font-naskh: 'Amiri', 'Traditional Arabic', serif;
+
+    --color-laut: #0a5bc4;
+    --color-nila: #0a2350;
+    --color-langit: #7cd0ff;
+    --color-awan: #eaf4ff;
+    --color-kunyit: #ffc21a;
+    --color-kunyit-muda: #ffdc73;
+    --color-kunyit-tua: #ffa800;
+    --color-delima: #d92b3a;
+    --color-abu: #cbd9ea;
+
     /* Palette: "biru muda" — sky / azure education theme.
        Nama token dipertahankan (bone/paper/ink/forest/moss/brass/sand/line)
        agar seluruh komponen tetap memakai nama class yang sama. */
@@ -216,7 +232,7 @@
     }
 
     .portal :focus-visible {
-        outline: 2px solid var(--color-brass);
+        outline: 2px solid currentColor;
         outline-offset: 3px;
     }
 
@@ -303,6 +319,93 @@
     }
 }
 
+/* ── Bintang delapan (khatam) ────────────────────────────────────────────
+   Bentuk logo yayasan: dua persegi yang saling menindih. `khatam-turn`
+   adalah bentuk yang sama, diputar 22,5° supaya pas di antara keping. */
+.khatam {
+    clip-path: polygon(
+        50% 0%,
+        64.65% 14.65%,
+        85.36% 14.65%,
+        85.36% 35.36%,
+        100% 50%,
+        85.36% 64.65%,
+        85.36% 85.36%,
+        64.65% 85.36%,
+        50% 100%,
+        35.36% 85.36%,
+        14.65% 85.36%,
+        14.65% 64.65%,
+        0% 50%,
+        14.65% 35.36%,
+        14.65% 14.65%,
+        35.36% 14.65%
+    );
+}
+
+@keyframes khatam-photo {
+    from {
+        opacity: 0;
+        scale: 1.08;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+.khatam-photo {
+    animation: khatam-photo 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Penggeser usia di beranda */
+.age-range {
+    appearance: none;
+    background: transparent;
+    cursor: grab;
+}
+
+.age-range:active {
+    cursor: grabbing;
+}
+
+.age-range::-webkit-slider-runnable-track {
+    height: 0.75rem;
+    border-radius: 999px;
+    background: var(--color-nila);
+}
+
+.age-range::-moz-range-track {
+    height: 0.75rem;
+    border-radius: 999px;
+    background: var(--color-nila);
+}
+
+.age-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-top: -1rem;
+    border: 5px solid var(--color-nila);
+    border-radius: 999px;
+    background: var(--color-kunyit);
+}
+
+.age-range::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 5px solid var(--color-nila);
+    border-radius: 999px;
+    background: var(--color-kunyit);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .khatam-photo {
+        animation: none;
+    }
+}
+
 /* ── Konten kaya (WYSIWYG) ───────────────────────────────────────────────
    Satu set gaya dipakai bersama oleh editor admin dan halaman publik agar
    tulisan tampil sama saat disunting dan saat dibaca. */
@@ -320,9 +423,10 @@
 .prose-portal h2,
 .prose-portal h3,
 .prose-portal h4 {
-    font-family: var(--font-display);
+    font-family: var(--font-kufi);
     color: var(--color-ink);
-    line-height: 1.15;
+    font-weight: 700;
+    line-height: 1.2;
     letter-spacing: -0.01em;
     margin-top: 1.8em;
 }

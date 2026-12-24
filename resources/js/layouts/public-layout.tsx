@@ -8,10 +8,10 @@ export default function PublicLayout({
     children: React.ReactNode;
 }) {
     return (
-        <div className="portal flex min-h-screen flex-col bg-bone text-ink">
+        <div className="portal flex min-h-screen flex-col bg-white text-nila">
             <a
                 href="#konten-utama"
-                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-forest focus:px-4 focus:py-2 focus:text-sm focus:text-bone"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-nila focus:px-4 focus:py-2 focus:text-base focus:text-white"
             >
                 Lompat ke konten
             </a>

@@ -21,7 +21,7 @@ export function UnitFilter({
     }
 
     return (
-        <label className="flex items-center gap-3 text-sm text-ink/65">
+        <label className="flex items-center gap-3 text-base font-semibold">
             <span className="hidden sm:inline">Filter unit</span>
             <select
                 value={current ?? ''}
@@ -35,7 +35,7 @@ export function UnitFilter({
                     });
                 }}
                 aria-label="Filter berdasarkan unit sekolah"
-                className="h-10 rounded-xl border border-line bg-paper px-3 text-ink transition-colors outline-none focus:border-forest"
+                className="h-12 max-w-full rounded-xl border-2 border-nila bg-white px-3 text-base font-medium text-nila transition-colors focus:border-laut"
             >
                 <option value="">Semua unit</option>
                 {units.map((unit) => (
