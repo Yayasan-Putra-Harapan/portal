@@ -40,6 +40,7 @@ class ChatFeedbackTest extends TestCase
     {
         $content = $this->postJson(route('chatbot.stream'), ['message' => $message])
             ->assertOk()
+            ->assertHeader('X-Accel-Buffering', 'no')
             ->streamedContent();
 
         return array_map(fn (string $line): array => json_decode($line, true), explode("\n", trim($content)));
