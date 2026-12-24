@@ -5,6 +5,7 @@ namespace App;
 use App\Models\AgendaEvent;
 use App\Models\Announcement;
 use App\Models\Concerns\IndexableContent;
+use App\Models\Faq;
 use App\Models\News;
 use App\Models\ProfilePage;
 use App\Models\Program;
@@ -17,6 +18,7 @@ enum ContentType: string
     case Agenda = 'agenda';
     case Program = 'program';
     case Profile = 'profile';
+    case Faq = 'faq';
 
     /**
      * Human label shown in navigation and page titles.
@@ -29,6 +31,7 @@ enum ContentType: string
             self::Agenda => 'Agenda',
             self::Program => 'Program',
             self::Profile => 'Profil',
+            self::Faq => 'FAQ',
         };
     }
 
@@ -43,6 +46,7 @@ enum ContentType: string
             self::Agenda => 'Agenda',
             self::Program => 'Program',
             self::Profile => 'Profil',
+            self::Faq => 'FAQ',
         };
     }
 
@@ -57,6 +61,7 @@ enum ContentType: string
             self::Agenda => 'agenda',
             self::Program => 'program',
             self::Profile => 'profil',
+            self::Faq => 'faq',
         };
     }
 
@@ -73,6 +78,7 @@ enum ContentType: string
             self::Agenda => AgendaEvent::class,
             self::Program => Program::class,
             self::Profile => ProfilePage::class,
+            self::Faq => Faq::class,
         };
     }
 

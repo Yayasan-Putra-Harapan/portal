@@ -6,6 +6,7 @@ use App\Console\Commands\RagValidateDataset;
 use App\ContentType;
 use App\Jobs\DeleteContentVectorJob;
 use App\Jobs\SyncContentVectorJob;
+use App\Models\Announcement;
 use App\Models\ContentVector;
 use App\Models\News;
 use App\Models\Program;
@@ -17,9 +18,11 @@ use App\Services\Rag\TextChunkerService;
 use App\Services\Rag\YayasanAssistantAgent;
 use Database\Seeders\PortalContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Ai\Embeddings;
+use RuntimeException;
 use Tests\TestCase;
 
 class RagPipelineTest extends TestCase
@@ -125,6 +128,134 @@ class RagPipelineTest extends TestCase
         $this->assertDatabaseHas('rag_telemetry_logs', ['operation_type' => 'indexing_delete']);
     }
 
+    public function test_sync_job_keeps_old_vectors_when_embedding_fails(): void
+    {
+        Http::fake();
+
+        $news = News::factory()->create([
+            'is_published' => true,
+            'published_at' => now(),
+            'indexing_status' => 'pending',
+        ]);
+        $old = ContentVector::factory()->for($news, 'content')->create([
+            'deterministic_key' => "news_{$news->id}_chunk_0",
+        ]);
+
+        $this->mock(EmbeddingService::class, function ($mock): void {
+            $mock->shouldReceive('embed')->once()->andThrow(new RuntimeException('Embedding API down.'));
+        });
+
+        $job = new SyncContentVectorJob($news->getMorphClass(), $news->id);
+
+        try {
+            $job->handle(
+                app(TextChunkerService::class),
+                app(EmbeddingService::class),
+                app(QdrantVectorService::class),
+            );
+            $this->fail('Embedding failure should be rethrown.');
+        } catch (RuntimeException $exception) {
+            $this->assertSame('Embedding API down.', $exception->getMessage());
+        }
+
+        $this->assertDatabaseHas('content_vectors', ['id' => $old->id]);
+        $this->assertSame('failed', $news->fresh()->indexing_status->value);
+        Http::assertNotSent(fn ($request): bool => str_contains($request->url(), 'points?wait=true')
+            || str_contains($request->url(), 'points/delete'));
+    }
+
+    public function test_sync_job_marks_content_failed_in_failed_hook(): void
+    {
+        $news = News::factory()->create(['indexing_status' => 'processing']);
+
+        (new SyncContentVectorJob($news->getMorphClass(), $news->id))
+            ->failed(new RuntimeException('Permanent queue failure.'));
+
+        $this->assertSame('failed', $news->fresh()->indexing_status->value);
+    }
+
+    public function test_sync_job_payload_carries_schedule_and_expiry_timestamps(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-24 10:00:00'));
+
+        Embeddings::fake();
+        Http::fake([
+            '*points?wait=true*' => Http::response(['status' => 'ok'], 200),
+            '*points/delete*' => Http::response(['status' => 'ok'], 200),
+            '*collections*' => Http::response(['result' => ['status' => 'green']], 200),
+        ]);
+
+        $future = News::factory()->create([
+            'is_published' => true,
+            'published_at' => now()->addDay(),
+        ]);
+        $expired = Announcement::factory()->create([
+            'is_published' => true,
+            'published_at' => now()->subDays(2),
+            'expires_at' => now()->subDay(),
+        ]);
+
+        SyncContentVectorJob::dispatchSync($future->getMorphClass(), $future->id);
+        SyncContentVectorJob::dispatchSync($expired->getMorphClass(), $expired->id);
+
+        Http::assertSent(function ($request) use ($future): bool {
+            if (! str_contains($request->url(), 'points?wait=true')) {
+                return false;
+            }
+
+            foreach ($request->data()['points'] ?? [] as $point) {
+                $payload = $point['payload'] ?? [];
+
+                if (($payload['reference'] ?? null) === "news:{$future->id}") {
+                    return ($payload['published_at_ts'] ?? null) === $future->published_at->timestamp
+                        && ($payload['expires_at_ts'] ?? 0) > now()->timestamp;
+                }
+            }
+
+            return false;
+        });
+
+        Http::assertSent(function ($request) use ($expired): bool {
+            if (! str_contains($request->url(), 'points?wait=true')) {
+                return false;
+            }
+
+            foreach ($request->data()['points'] ?? [] as $point) {
+                $payload = $point['payload'] ?? [];
+
+                if (($payload['reference'] ?? null) === "announcement:{$expired->id}") {
+                    return ($payload['expires_at_ts'] ?? null) === $expired->expires_at->timestamp;
+                }
+            }
+
+            return false;
+        });
+    }
+
+    public function test_rag_retrieval_filters_scheduled_and_expired_content(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-24 12:00:00'));
+
+        Http::fake([
+            '*points/search*' => Http::response(['result' => []], 200),
+        ]);
+        Embeddings::fake();
+
+        app(RagOrchestratorService::class)->retrieve('Kapan pendaftaran dibuka?');
+
+        Http::assertSent(function ($request): bool {
+            if (! str_contains($request->url(), 'points/search')) {
+                return false;
+            }
+
+            $conditions = collect($request->data()['filter']['must'] ?? [])->keyBy('key');
+
+            return ($conditions['is_published']['match']['value'] ?? null) === true
+                && ($conditions['published_at_ts']['range']['lte'] ?? null) === now()->timestamp
+                && ($conditions['expires_at_ts']['range']['gt'] ?? null) === now()->timestamp;
+        });
+    }
+
     public function test_relevant_hits_enforce_score_gate(): void
     {
         config(['rag.min_score' => 0.62, 'rag.min_margin' => 0, 'rag.similarity_threshold' => 0.45]);
@@ -210,6 +341,6 @@ class RagPipelineTest extends TestCase
 
         $this->actingAs($admin)->post(route('admin.rag.reindex'))->assertRedirect();
 
-        Queue::assertPushed(SyncContentVectorJob::class, 10);
+        Queue::assertPushed(SyncContentVectorJob::class, 2 * count(ContentType::cases()));
     }
 }

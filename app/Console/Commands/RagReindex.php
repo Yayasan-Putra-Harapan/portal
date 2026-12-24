@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\ContentType;
 use App\Jobs\SyncContentVectorJob;
+use App\Jobs\SyncSiteKnowledgeJob;
 use App\Models\Concerns\IndexableContent;
 use App\Models\ContentVector;
 use App\Services\Rag\EmbeddingService;
@@ -62,6 +63,15 @@ class RagReindex extends Command
 
         $bar->finish();
         $this->newLine(2);
+
+        try {
+            $sync
+                ? retry(3, fn () => SyncSiteKnowledgeJob::dispatchSync(), 2000)
+                : SyncSiteKnowledgeJob::dispatch();
+        } catch (\Throwable $e) {
+            $failed++;
+            $this->error("Gagal mengindeks kontak, unit, dan profil yayasan: {$e->getMessage()}");
+        }
 
         if ($failed > 0) {
             $this->error("Selesai dengan {$failed} kegagalan.");

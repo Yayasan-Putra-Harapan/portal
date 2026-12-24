@@ -6,6 +6,7 @@ use App\ContentType;
 use App\Http\Controllers\Controller;
 use App\IndexingStatus;
 use App\Jobs\SyncContentVectorJob;
+use App\Jobs\SyncSiteKnowledgeJob;
 use App\Models\Concerns\IndexableContent;
 use App\Models\ContentVector;
 use App\Models\RagTelemetryLog;
@@ -51,6 +52,8 @@ class RagController extends Controller
                 $queued++;
             }
         }
+
+        SyncSiteKnowledgeJob::dispatch();
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "{$queued} konten diantrekan untuk indeks ulang."]);
 

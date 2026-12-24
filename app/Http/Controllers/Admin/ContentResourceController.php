@@ -52,6 +52,14 @@ abstract class ContentResourceController extends Controller
     }
 
     /**
+     * Shortest accepted body, counted without HTML tags.
+     */
+    protected function minBodyLength(): int
+    {
+        return 20;
+    }
+
+    /**
      * Extra columns unique to this type (agenda datetime, program level, …).
      *
      * @return array<string, mixed>
@@ -225,8 +233,8 @@ abstract class ContentResourceController extends Controller
             'slug' => ['nullable', 'string', 'max:255', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/'],
             'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['required', 'string', function (string $attribute, mixed $value, \Closure $fail) {
-                if (mb_strlen(trim(strip_tags((string) $value))) < 20) {
-                    $fail('Isi konten minimal 20 karakter.');
+                if (mb_strlen(trim(strip_tags((string) $value))) < $this->minBodyLength()) {
+                    $fail("Isi konten minimal {$this->minBodyLength()} karakter.");
                 }
             }],
             'is_published' => ['required', 'boolean'],

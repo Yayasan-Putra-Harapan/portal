@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Http;
 
 class QdrantVectorService
 {
+    /** 9999-12-31 23:59:59 UTC, stored for content without an expiry date. */
+    public const NEVER_EXPIRES = 253402300799;
+
     protected string $baseUrl;
 
     protected string $collection;
@@ -20,9 +23,9 @@ class QdrantVectorService
         $this->apiKey = config('rag.qdrant.api_key');
     }
 
-    protected function client(): PendingRequest
+    protected function client(int $timeoutSeconds = 15): PendingRequest
     {
-        $request = Http::timeout(15);
+        $request = Http::timeout($timeoutSeconds);
 
         if (! empty($this->apiKey)) {
             $request->withHeaders(['api-key' => $this->apiKey]);
@@ -75,9 +78,9 @@ class QdrantVectorService
      *
      * @return array{available: bool, status?: string, points?: int, dimension?: int, error?: string}
      */
-    public function collectionInfo(): array
+    public function collectionInfo(int $timeoutSeconds = 15): array
     {
-        $response = $this->client()->get("{$this->baseUrl}/collections/{$this->collection}");
+        $response = $this->client($timeoutSeconds)->get("{$this->baseUrl}/collections/{$this->collection}");
 
         if ($response->notFound()) {
             return ['available' => false, 'error' => 'Koleksi belum dibuat.'];
@@ -117,6 +120,37 @@ class QdrantVectorService
     }
 
     /**
+     * Delete points of a reference that are not part of the current chunk set.
+     *
+     * @param  list<string>  $keepKeys  deterministic_key values to keep
+     */
+    public function deleteReferencePointsExcept(string $contentType, int $contentId, array $keepKeys): bool
+    {
+        if ($keepKeys === []) {
+            return $this->deleteByReference($contentType, $contentId);
+        }
+
+        return $this->client()
+            ->post("{$this->baseUrl}/collections/{$this->collection}/points/delete?wait=true", [
+                'filter' => [
+                    'must' => [
+                        [
+                            'key' => 'reference',
+                            'match' => ['value' => "{$contentType}:{$contentId}"],
+                        ],
+                    ],
+                    'must_not' => [
+                        [
+                            'key' => 'deterministic_key',
+                            'match' => ['any' => $keepKeys],
+                        ],
+                    ],
+                ],
+            ])
+            ->successful();
+    }
+
+    /**
      * Search the closest chunks by cosine similarity.
      *
      * @param  array<int, float>  $queryVector
@@ -136,7 +170,8 @@ class QdrantVectorService
         }
 
         $response = $this->client()
-            ->post("{$this->baseUrl}/collections/{$this->collection}/points/search", $body);
+            ->post("{$this->baseUrl}/collections/{$this->collection}/points/search", $body)
+            ->throw();
 
         return $response->json('result') ?? [];
     }
