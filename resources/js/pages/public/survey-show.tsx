@@ -4,6 +4,14 @@ import { useRef } from 'react';
 import { PageHero } from '@/components/portal/page-hero';
 import { useReveal } from '@/lib/gsap';
 import {
+    buttonDark,
+    chip,
+    field,
+    fieldError,
+    fieldLabel,
+} from '@/lib/portal-ui';
+import { cn } from '@/lib/utils';
+import {
     index as surveyIndex,
     submit as surveySubmit,
 } from '@/actions/App/Http/Controllers/Public/SurveyController';
@@ -28,9 +36,6 @@ const ratingLabels = [
     'Puas',
     'Sangat puas',
 ];
-
-const fieldBase =
-    'w-full rounded-xl border border-line bg-paper px-4 py-3 text-[0.95rem] text-ink transition-all outline-none placeholder:text-ink/35 focus:border-forest focus:ring-[3px] focus:ring-forest/15';
 
 export default function PublicSurveyShow({ survey }: { survey: Survey }) {
     const scope = useRef<HTMLDivElement>(null);
@@ -77,46 +82,46 @@ export default function PublicSurveyShow({ survey }: { survey: Survey }) {
                 }
             />
 
-            <section className="mx-auto max-w-4xl px-5 py-14 md:py-20">
+            <section className="mx-auto max-w-4xl px-5 py-12 md:py-16">
                 <Link
                     href={surveyIndex.url()}
-                    className="inline-flex items-center gap-1.5 text-sm text-ink/60 transition-colors hover:text-ink"
+                    className="inline-flex items-center gap-2 text-base font-semibold underline-offset-4 hover:underline"
                 >
                     <ArrowLeft className="size-4" />
                     Semua survei
                 </Link>
 
-                <div className="mt-6 flex items-center gap-4 rounded-2xl border border-line bg-paper px-5 py-4">
+                <div className="mt-6 flex items-center gap-4 rounded-2xl bg-awan px-6 py-5">
                     <div className="flex-1">
-                        <div className="flex items-center justify-between text-xs text-ink/55">
+                        <div className="flex items-center justify-between text-base">
                             <span>Kemajuan pengisian</span>
-                            <span className="font-medium text-forest-deep tabular-nums">
+                            <span className="font-semibold tabular-nums">
                                 {answered}/{total} pertanyaan
                             </span>
                         </div>
-                        <div className="mt-2 h-2 overflow-hidden rounded-full bg-sand">
+                        <div className="mt-3 h-3 overflow-hidden rounded-full bg-abu">
                             <div
-                                className="h-full rounded-full bg-forest transition-all duration-300"
+                                className="h-full rounded-full bg-laut transition-[width] duration-300 motion-reduce:transition-none"
                                 style={{ width: `${progress}%` }}
                             />
                         </div>
                     </div>
                     {answered === total && total > 0 && (
-                        <CheckCircle2 className="size-6 shrink-0 text-moss" />
+                        <CheckCircle2 className="size-7 shrink-0 text-laut" />
                     )}
                 </div>
 
                 <form onSubmit={submit} className="mt-8 space-y-6">
-                    <div className="rounded-[1.5rem] border border-line bg-bone p-6 md:p-8">
-                        <p className="text-xs font-semibold tracking-[0.18em] text-ink/40 uppercase">
+                    <div className="rounded-2xl border-2 border-abu p-6 md:p-8">
+                        <h2 className="font-kufi text-xl font-bold">
                             Identitas responden
-                        </p>
+                        </h2>
 
                         <div className="mt-4 grid gap-5 sm:grid-cols-2">
                             <label className="space-y-2">
-                                <span className="flex items-center gap-1 text-sm font-medium text-ink">
+                                <span className={fieldLabel}>
                                     Nama lengkap
-                                    <span className="text-moss">*</span>
+                                    <span className="text-delima">*</span>
                                 </span>
                                 <input
                                     value={data.nama_responden}
@@ -126,21 +131,19 @@ export default function PublicSurveyShow({ survey }: { survey: Survey }) {
                                             event.target.value,
                                         )
                                     }
-                                    className={fieldBase}
+                                    className={field}
                                     placeholder="Nama Anda"
                                     autoComplete="name"
                                 />
                                 {errors.nama_responden && (
-                                    <span className="text-sm text-red-600">
+                                    <span className={fieldError}>
                                         {errors.nama_responden}
                                     </span>
                                 )}
                             </label>
 
                             <label className="space-y-2">
-                                <span className="text-sm font-medium text-ink">
-                                    Peran
-                                </span>
+                                <span className={fieldLabel}>Peran</span>
                                 <input
                                     value={data.peran_responden}
                                     onChange={(event) =>
@@ -149,14 +152,14 @@ export default function PublicSurveyShow({ survey }: { survey: Survey }) {
                                             event.target.value,
                                         )
                                     }
-                                    className={fieldBase}
+                                    className={field}
                                     placeholder="Wali murid, alumni, masyarakat…"
                                 />
                             </label>
                         </div>
 
                         <label className="mt-5 block space-y-2">
-                            <span className="text-sm font-medium text-ink">
+                            <span className={fieldLabel}>
                                 Kontak (opsional)
                             </span>
                             <input
@@ -167,7 +170,7 @@ export default function PublicSurveyShow({ survey }: { survey: Survey }) {
                                         event.target.value,
                                     )
                                 }
-                                className={fieldBase}
+                                className={field}
                                 placeholder="Telepon atau email"
                             />
                         </label>
@@ -182,19 +185,19 @@ export default function PublicSurveyShow({ survey }: { survey: Survey }) {
                         return (
                             <fieldset
                                 key={question.key}
-                                className="rounded-[1.5rem] border border-line bg-bone p-6 md:p-8"
+                                className="rounded-2xl border-2 border-abu p-6 md:p-8"
                             >
-                                <legend className="flex w-full items-start gap-3">
-                                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sand font-display text-sm text-forest-deep">
+                                <legend className="float-left flex w-full items-start gap-4">
+                                    <span className="khatam grid size-11 shrink-0 place-items-center bg-nila font-kufi text-[15px] font-bold text-white">
                                         {index + 1}
                                     </span>
-                                    <span className="pt-1 text-base leading-snug font-medium text-ink">
+                                    <span className="pt-2 text-lg leading-snug font-semibold">
                                         {question.label}
                                     </span>
                                 </legend>
 
                                 {isRating ? (
-                                    <div className="mt-5">
+                                    <div className="clear-both pt-5">
                                         <div className="grid grid-cols-5 gap-2">
                                             {ratingLabels.map(
                                                 (label, position) => {
@@ -215,17 +218,15 @@ export default function PublicSurveyShow({ survey }: { survey: Survey }) {
                                                             aria-pressed={
                                                                 active
                                                             }
-                                                            className={
-                                                                'flex flex-col items-center gap-1 rounded-xl border px-1 py-3 text-center transition-all ' +
-                                                                (active
-                                                                    ? 'border-forest bg-forest text-bone shadow-sm'
-                                                                    : 'border-line bg-paper text-ink/70 hover:border-forest hover:text-forest-deep')
-                                                            }
+                                                            className={cn(
+                                                                chip(active),
+                                                                'flex flex-col items-center gap-1.5 px-1 py-3.5 text-center',
+                                                            )}
                                                         >
-                                                            <span className="font-display text-lg leading-none">
+                                                            <span className="font-kufi text-xl leading-none font-bold">
                                                                 {score}
                                                             </span>
-                                                            <span className="hidden text-[0.65rem] leading-tight sm:block">
+                                                            <span className="hidden text-sm leading-tight font-medium sm:block">
                                                                 {label}
                                                             </span>
                                                         </button>
@@ -233,8 +234,8 @@ export default function PublicSurveyShow({ survey }: { survey: Survey }) {
                                                 },
                                             )}
                                         </div>
-                                        <p className="mt-2 text-xs text-ink/45 sm:hidden">
-                                            1 = sangat tidak puas · 5 = sangat
+                                        <p className="mt-3 text-[15px] sm:hidden">
+                                            1 = sangat tidak puas, 5 = sangat
                                             puas
                                         </p>
                                     </div>
@@ -249,13 +250,13 @@ export default function PublicSurveyShow({ survey }: { survey: Survey }) {
                                         }
                                         rows={3}
                                         maxLength={1000}
-                                        className={`${fieldBase} mt-5 resize-y leading-relaxed`}
+                                        className={`${field} clear-both mt-5 resize-y leading-relaxed`}
                                         placeholder="Tulis jawaban Anda"
                                     />
                                 )}
 
                                 {errors[errorKey] && (
-                                    <span className="mt-2 block text-sm text-red-600">
+                                    <span className={cn(fieldError, 'mt-2')}>
                                         {errors[errorKey]}
                                     </span>
                                 )}
@@ -264,19 +265,17 @@ export default function PublicSurveyShow({ survey }: { survey: Survey }) {
                     })}
 
                     {errors.jawaban && (
-                        <span className="block text-sm text-red-600">
-                            {errors.jawaban}
-                        </span>
+                        <span className={fieldError}>{errors.jawaban}</span>
                     )}
 
-                    <div className="flex flex-wrap items-center justify-between gap-4 rounded-[1.5rem] border border-line bg-sand/40 px-6 py-5">
-                        <p className="text-sm text-ink/60">
+                    <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-awan px-6 py-6">
+                        <p className="text-base">
                             Pastikan semua jawaban sudah sesuai sebelum dikirim.
                         </p>
                         <button
                             type="submit"
                             disabled={processing}
-                            className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-medium text-bone transition-colors hover:bg-forest-deep disabled:opacity-60"
+                            className={buttonDark}
                         >
                             <Send className="size-4" />
                             {processing ? 'Mengirim…' : 'Kirim jawaban'}

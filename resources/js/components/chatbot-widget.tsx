@@ -1,3 +1,4 @@
+import { whatsappUrl } from '@/data/portal';
 import { Link, usePage } from '@inertiajs/react';
 import { useRef, useState } from 'react';
 import {
@@ -67,11 +68,6 @@ function postJson(url: string, body: unknown): Promise<Response> {
         },
         body: JSON.stringify(body),
     });
-}
-
-/** Ubah nomor lokal (08…) ke format internasional untuk wa.me. */
-function whatsappUrl(phone: string): string {
-    return `https://wa.me/${phone.replace(/\D/g, '').replace(/^0/, '62')}`;
 }
 
 const chipClass =
@@ -414,7 +410,7 @@ export default function ChatbotWidget() {
                 aria-label={
                     open ? 'Tutup asisten virtual' : 'Buka asisten virtual'
                 }
-                className="fixed right-4 bottom-4 z-50 size-12 rounded-full bg-forest text-bone shadow-lg hover:bg-forest-deep"
+                className="fixed right-4 bottom-4 z-50 size-12 rounded-full bg-forest text-bone shadow-lg ring-2 ring-white hover:bg-forest-deep"
             >
                 {open ? (
                     <X className="size-5" />

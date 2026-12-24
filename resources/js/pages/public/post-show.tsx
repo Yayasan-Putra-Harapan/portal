@@ -1,8 +1,12 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useRef } from 'react';
 import { formatDate } from '@/data/portal';
+import { PortalMotif } from '@/components/portal/portal-motif';
+import { MoreLink } from '@/components/portal/portal-blocks';
 import { useReveal } from '@/lib/gsap';
+import { container, heading } from '@/lib/portal-ui';
+import { cn } from '@/lib/utils';
 import {
     index as beritaIndex,
     show as beritaShow,
@@ -42,129 +46,141 @@ export default function PublicPostShow({ kind, post, related }: Props) {
         return (
             <>
                 <Head title="Halaman tidak ditemukan" />
-                <section className="mx-auto max-w-6xl px-5 py-24 md:py-32">
-                    <h1 className="font-display text-4xl tracking-tight md:text-6xl">
-                        Halaman tidak ditemukan.
-                    </h1>
-                    <p className="mt-4 max-w-xl text-base leading-relaxed text-ink/70">
+                <section className={cn(container, 'py-24 md:py-32')}>
+                    <h1 className={heading}>Halaman tidak ditemukan.</h1>
+                    <p className="mt-5 max-w-xl text-lg leading-relaxed">
                         Tautan yang Anda buka mungkin sudah dipindahkan atau
                         tidak pernah ada.
                     </p>
-                    <div className="mt-8 flex flex-wrap gap-4 text-sm">
-                        <Link
-                            href={beritaIndex()}
-                            className="font-medium text-forest underline decoration-brass underline-offset-4"
-                        >
-                            Lihat berita
-                        </Link>
-                        <Link
-                            href={pengumumanIndex()}
-                            className="font-medium text-forest underline decoration-brass underline-offset-4"
-                        >
+                    <div className="mt-8 flex flex-wrap gap-7">
+                        <MoreLink href={beritaIndex()}>Lihat berita</MoreLink>
+                        <MoreLink href={pengumumanIndex()}>
                             Lihat pengumuman
-                        </Link>
+                        </MoreLink>
                     </div>
                 </section>
             </>
         );
     }
 
-    const resolved: DbPost = post;
     const isAnnouncement = kind === 'pengumuman';
     const backHref = isAnnouncement ? pengumumanIndex() : beritaIndex();
     const backLabel = isAnnouncement ? 'Semua pengumuman' : 'Semua berita';
-    const relatedItems: DbPost[] = related;
-    const bodyHtml = post.body_html;
+    const meta = [post.unit, post.date && formatDate(post.date)]
+        .filter(Boolean)
+        .join(', ');
 
     return (
         <div ref={scope}>
-            <Head title={resolved.title}>
-                <meta name="description" content={resolved.excerpt ?? ''} />
+            <Head title={post.title}>
+                <meta name="description" content={post.excerpt ?? ''} />
             </Head>
 
-            <article className="mx-auto max-w-6xl px-5 py-14 md:py-20">
-                <Link
-                    href={backHref}
-                    className="inline-flex items-center gap-2 text-sm text-ink/60 transition-colors hover:text-ink"
+            <article>
+                <header
+                    className={cn(
+                        'relative isolate overflow-hidden',
+                        isAnnouncement
+                            ? 'bg-kunyit text-nila'
+                            : 'bg-laut text-white',
+                    )}
                 >
-                    <ArrowLeft className="size-4" aria-hidden="true" />
-                    {backLabel}
-                </Link>
-
-                <header className="mt-8 max-w-4xl">
-                    <p className="text-sm text-ink/55">
-                        {resolved.unit}
-                        {resolved.unit &&
-                            formatDate(resolved.date ?? '') &&
-                            ' · '}
-                        {resolved.date && formatDate(resolved.date)}
-                    </p>
-                    <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight md:text-6xl">
-                        {resolved.title}
-                    </h1>
-                    {resolved.excerpt && (
-                        <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink/70 md:text-lg">
-                            {resolved.excerpt}
-                        </p>
-                    )}
-                </header>
-
-                {resolved.image && (
-                    <figure className="mt-10" data-reveal>
-                        <img
-                            src={resolved.image}
-                            alt={resolved.image_alt ?? resolved.title}
-                            className="aspect-[16/9] w-full rounded-[2rem] object-cover"
-                        />
-                    </figure>
-                )}
-
-                <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_280px] lg:gap-16">
-                    {bodyHtml && (
-                        <div
-                            className="prose-portal max-w-2xl"
-                            dangerouslySetInnerHTML={{ __html: bodyHtml }}
-                        />
-                    )}
-
-                    <aside className="lg:pt-1">
-                        <p className="text-sm font-medium">Informasi lain</p>
-                        <ul className="mt-4 space-y-4 text-sm">
-                            {relatedItems.map((item) => {
-                                const href = isAnnouncement
-                                    ? pengumumanShow(item.slug)
-                                    : beritaShow(item.slug);
-
-                                return (
-                                    <li key={item.slug}>
-                                        <Link
-                                            href={href}
-                                            className="group block"
-                                        >
-                                            <span className="block text-sm text-ink/50">
-                                                {item.date &&
-                                                    formatDate(
-                                                        item.date,
-                                                        'short',
-                                                    )}
-                                            </span>
-                                            <span className="mt-1 block leading-snug transition-colors group-hover:text-moss">
-                                                {item.title}
-                                            </span>
-                                        </Link>
-                                    </li>
-                                );
-                            })}
-                        </ul>
-
+                    <PortalMotif
+                        variant="khatam"
+                        className="-z-10 opacity-[0.08]"
+                    />
+                    <div
+                        className={cn(
+                            container,
+                            'pt-8 md:pt-10',
+                            post.image ? 'pb-36 md:pb-52' : 'pb-14 md:pb-20',
+                        )}
+                    >
                         <Link
                             href={backHref}
-                            className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-forest underline decoration-brass underline-offset-4"
+                            className="inline-flex items-center gap-2 py-1 text-base font-semibold underline-offset-4 hover:underline"
                         >
+                            <ArrowLeft className="size-4" aria-hidden="true" />
                             {backLabel}
-                            <ArrowRight className="size-4" aria-hidden="true" />
                         </Link>
-                    </aside>
+                        <h1 className="mt-10 max-w-5xl font-kufi text-[clamp(2rem,4.6vw,4rem)] leading-[1.1] font-bold tracking-tight break-words">
+                            {post.title}
+                        </h1>
+                        {meta && <p className="mt-6 text-lg">{meta}</p>}
+                    </div>
+                </header>
+
+                <div className={container}>
+                    {post.image && (
+                        <img
+                            src={post.image}
+                            alt={post.image_alt ?? post.title}
+                            className="relative -mt-24 aspect-[16/9] w-full rounded-2xl bg-abu object-cover md:-mt-36"
+                        />
+                    )}
+
+                    <div className="grid gap-14 py-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-20">
+                        <div className="max-w-[44rem] min-w-0">
+                            {post.body_html ? (
+                                <div
+                                    className="prose-portal text-lg!"
+                                    dangerouslySetInnerHTML={{
+                                        __html: post.body_html,
+                                    }}
+                                />
+                            ) : (
+                                <p className="text-lg leading-relaxed">
+                                    {post.excerpt}
+                                </p>
+                            )}
+                        </div>
+
+                        <aside>
+                            {related.length > 0 && (
+                                <>
+                                    <h2 className="font-kufi text-xl font-bold">
+                                        Informasi lain
+                                    </h2>
+                                    <ul className="mt-5 border-t-2 border-nila">
+                                        {related.map((item) => (
+                                            <li
+                                                key={item.slug}
+                                                className="border-b border-abu"
+                                            >
+                                                <Link
+                                                    href={
+                                                        isAnnouncement
+                                                            ? pengumumanShow(
+                                                                  item.slug,
+                                                              )
+                                                            : beritaShow(
+                                                                  item.slug,
+                                                              )
+                                                    }
+                                                    className="group block py-5"
+                                                >
+                                                    {item.date && (
+                                                        <span className="block text-[15px] text-nila/80">
+                                                            {formatDate(
+                                                                item.date,
+                                                                'short',
+                                                            )}
+                                                        </span>
+                                                    )}
+                                                    <span className="mt-1 block text-lg leading-snug font-semibold underline-offset-4 group-hover:underline">
+                                                        {item.title}
+                                                    </span>
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </>
+                            )}
+                            <div className="mt-6">
+                                <MoreLink href={backHref}>{backLabel}</MoreLink>
+                            </div>
+                        </aside>
+                    </div>
                 </div>
             </article>
         </div>
