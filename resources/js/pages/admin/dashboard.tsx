@@ -1,40 +1,50 @@
 import { Head, Link, usePage } from '@inertiajs/react';
+import { AlertTriangle, Info, Plus } from 'lucide-react';
+import type { ReactNode } from 'react';
 import {
-    Activity,
-    AlertTriangle,
-    ArrowRight,
-    ArrowUpRight,
-    CalendarDays,
-    CheckCircle2,
-    CircleDashed,
-    Database,
-    FileText,
-    GraduationCap,
-    Images,
-    Info,
-    Layers,
-    ListChecks,
-    Megaphone,
-    Newspaper,
-    PenLine,
-    Plus,
-    ShieldCheck,
-    Sparkles,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
-import {
-    HumasSyncStatusCard,
+    HumasSyncDot,
+    skippedPruneLabels,
     type HumasSyncStatusData,
 } from '@/components/admin/humas-sync-status';
+import {
+    AdminPage,
+    PageHeader,
+    Panel,
+    PanelLink,
+    StatStrip,
+    StatusDot,
+} from '@/components/admin/kit';
+import { Button } from '@/components/ui/button';
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger,
+} from '@/components/ui/tooltip';
+import {
+    formatDateTime,
+    formatDuration,
+    formatNumber,
+    indexingStatus,
+    tableClass,
+    tbodyClass,
+    theadClass,
+    TIME_ZONE,
+    timeAgo,
+} from '@/lib/admin-ui';
+import { cn } from '@/lib/utils';
 import { dashboard } from '@/routes/admin';
 import { index as agendaIndex } from '@/routes/admin/agenda';
 import { index as announcementsIndex } from '@/routes/admin/announcements';
-import { index as galleryIndex } from '@/routes/admin/gallery';
-import { create as galleryCreate } from '@/routes/admin/gallery';
+import {
+    create as galleryCreate,
+    index as galleryIndex,
+} from '@/routes/admin/gallery';
 import { index as newsIndex } from '@/routes/admin/news';
-import { create as programCreate } from '@/routes/admin/programs';
-import { index as programsIndex } from '@/routes/admin/programs';
 import { index as profileIndex } from '@/routes/admin/profile';
+import {
+    create as programCreate,
+    index as programsIndex,
+} from '@/routes/admin/programs';
 import { index as ragIndex } from '@/routes/admin/rag';
 import type { Auth } from '@/types';
 
@@ -140,92 +150,31 @@ type Alert = {
     title: string;
     detail: string;
     href?: string;
-    action?: string;
 };
 
-const typeMeta: Record<string, { icon: LucideIcon; href: string }> = {
-    news: { icon: Newspaper, href: newsIndex.url() },
-    announcement: {
-        icon: Megaphone,
-        href: announcementsIndex.url(),
-    },
-    agenda: { icon: CalendarDays, href: agendaIndex.url() },
-    program: { icon: GraduationCap, href: programsIndex.url() },
-    profile: { icon: Info, href: profileIndex.url() },
+const typeUrls: Record<string, string> = {
+    news: newsIndex.url(),
+    announcement: announcementsIndex.url(),
+    agenda: agendaIndex.url(),
+    program: programsIndex.url(),
+    profile: profileIndex.url(),
 };
 
-const indexingMeta: Array<{
-    key: keyof IndexingCounts;
-    label: string;
-    tone: string;
-}> = [
-    {
-        key: 'indexed',
-        label: 'terindeks',
-        tone: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
-    },
-    {
-        key: 'pending',
-        label: 'antre',
-        tone: 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400',
-    },
-    {
-        key: 'processing',
-        label: 'proses',
-        tone: 'border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-400',
-    },
-    {
-        key: 'failed',
-        label: 'gagal',
-        tone: 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400',
-    },
-];
+const indexingKeys = ['failed', 'processing', 'pending', 'indexed'] as const;
 
-const skippedLabels: Record<string, string> = {
-    news: 'berita',
-    announcements: 'pengumuman',
-    agenda: 'agenda',
+const alertTones: Record<Alert['tone'], string> = {
+    danger: 'text-red-600 dark:text-red-400',
+    warning: 'text-amber-600 dark:text-amber-400',
+    info: 'text-sky-600 dark:text-sky-400',
 };
-
-const alertTones: Record<
-    Alert['tone'],
-    { box: string; icon: string; Icon: LucideIcon }
-> = {
-    danger: {
-        box: 'border-red-500/25 bg-red-500/10 text-red-700 dark:text-red-400',
-        icon: 'text-red-500',
-        Icon: AlertTriangle,
-    },
-    warning: {
-        box: 'border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-400',
-        icon: 'text-amber-500',
-        Icon: AlertTriangle,
-    },
-    info: {
-        box: 'border-sky-500/25 bg-sky-500/10 text-sky-700 dark:text-sky-400',
-        icon: 'text-sky-500',
-        Icon: Activity,
-    },
-};
-
-function num(value: number): string {
-    return value.toLocaleString('id-ID');
-}
-
-function ms(value: number | null): string {
-    if (value === null) {
-        return '—';
-    }
-
-    if (value < 1000) {
-        return `${Math.round(value)} ms`;
-    }
-
-    return `${(value / 1000).toFixed(1)} dtk`;
-}
 
 function greeting(): string {
-    const hour = new Date().getHours();
+    const hour = Number(
+        new Date().toLocaleString('en-GB', {
+            timeZone: TIME_ZONE,
+            hour: '2-digit',
+        }),
+    );
 
     if (hour < 11) {
         return 'Selamat pagi';
@@ -235,168 +184,19 @@ function greeting(): string {
         return 'Selamat siang';
     }
 
-    if (hour < 19) {
-        return 'Selamat sore';
-    }
-
-    return 'Selamat malam';
+    return hour < 19 ? 'Selamat sore' : 'Selamat malam';
 }
 
-function formatTimestamp(value: string | null): string {
-    if (!value) {
-        return 'Belum pernah';
-    }
-
-    return new Date(value).toLocaleString('id-ID', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    });
-}
-
-function relative(value: string | null): string {
-    if (!value) {
-        return 'Belum pernah';
-    }
-
-    const diff = Date.now() - new Date(value).getTime();
-    const minutes = Math.round(diff / 60000);
-
-    if (minutes < 1) {
-        return 'Baru saja';
-    }
-
-    if (minutes < 60) {
-        return `${minutes} menit lalu`;
-    }
-
-    const hours = Math.round(minutes / 60);
-
-    if (hours < 24) {
-        return `${hours} jam lalu`;
-    }
-
-    const days = Math.round(hours / 24);
-
-    if (days < 30) {
-        return `${days} hari lalu`;
-    }
-
-    return new Date(value).toLocaleDateString('id-ID', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-    });
-}
-
-function eventDate(value: string): {
-    day: string;
-    month: string;
-} {
-    const date = new Date(value);
-
-    return {
-        day: date.toLocaleDateString('id-ID', { day: '2-digit' }),
-        month: date
-            .toLocaleDateString('id-ID', { month: 'short' })
-            .replace('.', ''),
-    };
-}
-
-function syncIsStale(value: string | null): boolean {
-    if (!value) {
-        return false;
-    }
-
+function syncIsStale(value: string): boolean {
     return Date.now() - new Date(value).getTime() > 10 * 60 * 1000;
 }
 
-export default function Dashboard({
-    counts,
-    gallery,
+function collectAlerts({
     totals,
-    recent,
-    upcoming,
     humasSync,
     rag,
     announcementsExpiring,
-}: Props) {
-    const { auth } = usePage<{ auth: Auth }>().props;
-    const firstName = auth.user.name.split(' ')[0];
-
-    const indexedRatio =
-        totals.content === 0
-            ? 0
-            : Math.round((totals.indexed / totals.content) * 100);
-
-    const kpis: Array<{
-        label: string;
-        value: string;
-        hint: string;
-        icon: LucideIcon;
-        tone: string;
-        progress?: number;
-    }> = [
-        {
-            label: 'Total konten',
-            value: num(totals.entries),
-            hint: `${num(totals.content)} konten · ${num(gallery.total)} galeri`,
-            icon: Layers,
-            tone: 'text-primary',
-        },
-        {
-            label: 'Terbit',
-            value: num(totals.published),
-            hint:
-                totals.scheduled > 0
-                    ? `${num(totals.scheduled)} terjadwal`
-                    : 'tampil di portal',
-            icon: CheckCircle2,
-            tone: 'text-emerald-500',
-        },
-        {
-            label: 'Draf',
-            value: num(totals.drafts),
-            hint: 'belum terbit',
-            icon: PenLine,
-            tone: 'text-amber-500',
-        },
-        {
-            label: 'Terindeks AI',
-            value: num(totals.indexed),
-            hint: `${indexedRatio}% dari ${num(totals.content)} konten`,
-            icon: CircleDashed,
-            tone: 'text-sky-500',
-            progress: indexedRatio,
-        },
-        {
-            label: 'Antrean job',
-            value: num(totals.queued_jobs),
-            hint:
-                totals.failed_jobs > 0
-                    ? `${num(totals.failed_jobs)} job gagal`
-                    : 'tidak ada kegagalan',
-            icon: ListChecks,
-            tone:
-                totals.failed_jobs > 0
-                    ? 'text-red-500'
-                    : 'text-muted-foreground',
-        },
-        {
-            label: 'Titik Qdrant',
-            value: rag.qdrant.available
-                ? num(rag.qdrant.points ?? 0)
-                : 'Offline',
-            hint: rag.qdrant.available
-                ? `${num(rag.qdrant.dimension ?? 0)} dimensi`
-                : (rag.qdrant.error ?? 'Tidak dapat dihubungi'),
-            icon: Database,
-            tone: rag.qdrant.available ? 'text-emerald-500' : 'text-red-500',
-        },
-    ];
-
+}: Props): Alert[] {
     const alerts: Alert[] = [];
 
     if (humasSync.last_error !== null) {
@@ -405,7 +205,6 @@ export default function Dashboard({
             title: 'Sinkronisasi Humas gagal',
             detail: humasSync.last_error,
             href: newsIndex.url(),
-            action: 'Lihat konten',
         });
     } else if (humasSync.last_success_at === null) {
         alerts.push({
@@ -417,49 +216,42 @@ export default function Dashboard({
         alerts.push({
             tone: 'warning',
             title: 'Sinkronisasi Humas tertunda',
-            detail: `Terakhir berhasil ${formatTimestamp(humasSync.last_success_at)}.`,
+            detail: `Terakhir berhasil ${formatDateTime(humasSync.last_success_at)}.`,
         });
     }
 
     if (humasSync.skipped_prune.length > 0) {
-        const labels = humasSync.skipped_prune
-            .map((key) => skippedLabels[key] ?? key)
-            .join(', ');
-
         alerts.push({
             tone: 'warning',
-            title: 'Prune data lama dilewati',
-            detail: `Humas mengembalikan daftar ${labels} kosong; data mirror dipertahankan.`,
+            title: 'Data lama Humas tidak dihapus',
+            detail: `Humas mengirim daftar ${skippedPruneLabels(humasSync)} yang kosong.`,
         });
     }
 
     if (totals.failed_jobs > 0) {
         alerts.push({
             tone: 'danger',
-            title: `${num(totals.failed_jobs)} job antrean gagal`,
+            title: `${formatNumber(totals.failed_jobs)} job antrean gagal`,
             detail: 'Periksa antrean dan jalankan ulang job yang gagal.',
             href: ragIndex.url(),
-            action: 'Panel RAG',
         });
     }
 
     if (!rag.qdrant.available) {
         alerts.push({
             tone: 'danger',
-            title: 'Vector database tidak tersedia',
+            title: 'Database vektor tidak tersedia',
             detail: rag.qdrant.error ?? 'Qdrant tidak dapat dihubungi.',
             href: ragIndex.url(),
-            action: 'Panel RAG',
         });
     }
 
     if (totals.failed > 0) {
         alerts.push({
             tone: 'danger',
-            title: `${num(totals.failed)} konten gagal diindeks`,
-            detail: 'Buka panel RAG untuk mengindeks ulang konten bermasalah.',
+            title: `${formatNumber(totals.failed)} konten gagal diindeks`,
+            detail: 'Indeks ulang konten bermasalah di halaman RAG.',
             href: ragIndex.url(),
-            action: 'Panel RAG',
         });
     }
 
@@ -467,610 +259,233 @@ export default function Dashboard({
         alerts.push({
             tone: 'info',
             title: 'Indeks AI masih diproses',
-            detail: `${num(totals.pending)} menunggu · ${num(totals.processing)} sedang diproses.`,
+            detail: `${formatNumber(totals.pending)} menunggu, ${formatNumber(totals.processing)} sedang diproses.`,
             href: ragIndex.url(),
-            action: 'Panel RAG',
         });
     }
 
     if (announcementsExpiring > 0) {
         alerts.push({
             tone: 'warning',
-            title: `${num(announcementsExpiring)} pengumuman segera berakhir`,
+            title: `${formatNumber(announcementsExpiring)} pengumuman segera berakhir`,
             detail: 'Kedaluwarsa dalam 3 hari ke depan.',
             href: announcementsIndex.url(),
-            action: 'Lihat pengumuman',
         });
     }
 
+    return alerts;
+}
+
+export default function Dashboard(props: Props) {
+    const { counts, gallery, totals, recent, upcoming, humasSync, rag } = props;
+    const { auth } = usePage<{ auth: Auth }>().props;
+    const alerts = collectAlerts(props);
     const recentItems = recent.filter((item) => item.title);
-    const maxTrend = Math.max(
-        1,
-        ...rag.trend.map((day) => Math.max(day.chats, day.indexing)),
-    );
-    const successRate =
+    const answeredRate =
         rag.chat.total > 0
-            ? Math.round((rag.chat.answered / rag.chat.total) * 100)
-            : null;
-    const trendIndexing = rag.trend.reduce((sum, day) => sum + day.indexing, 0);
+            ? `${Math.round((rag.chat.answered / rag.chat.total) * 100)}%`
+            : '—';
 
     return (
         <>
             <Head title="Dasbor" />
 
-            <div className="mx-auto w-full max-w-7xl space-y-5 px-4 py-5 md:px-6 md:py-6">
-                <div className="flex flex-wrap items-end justify-between gap-3">
-                    <div className="space-y-1">
-                        <p className="text-sm font-medium text-muted-foreground">
-                            {greeting()}, {firstName}
-                        </p>
-                        <h1 className="font-display text-3xl tracking-tight text-foreground">
-                            Pusat pantau portal
-                        </h1>
-                        <p className="text-xs text-muted-foreground">
-                            Ringkasan konten, sinkronisasi Humas, antrean, dan
-                            indeks AI dalam satu layar.
-                        </p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2">
-                        <Link
-                            href={ragIndex.url()}
-                            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground shadow-xs transition-colors hover:bg-accent"
-                        >
-                            <Sparkles className="size-4 text-primary" />
-                            Panel RAG
-                        </Link>
-                        <Link
-                            href={galleryCreate.url()}
-                            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground shadow-xs transition-colors hover:bg-accent"
-                        >
-                            <Images className="size-4" />
-                            Unggah galeri
-                        </Link>
-                        <Link
-                            href={programCreate.url()}
-                            className="inline-flex items-center gap-2 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
-                        >
-                            <Plus className="size-4" />
+            <AdminPage>
+                <PageHeader
+                    title={`${greeting()}, ${auth.user.name.split(' ')[0]}`}
+                    meta={
+                        alerts.length === 0
+                            ? 'Semua sistem berjalan normal.'
+                            : undefined
+                    }
+                >
+                    <Button asChild variant="outline" size="sm">
+                        <Link href={galleryCreate.url()}>Unggah foto</Link>
+                    </Button>
+                    <Button asChild size="sm">
+                        <Link href={programCreate.url()}>
+                            <Plus />
                             Tambah program
                         </Link>
-                    </div>
-                </div>
+                    </Button>
+                </PageHeader>
 
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-                    {kpis.map((stat) => (
-                        <div
-                            key={stat.label}
-                            className="flex flex-col rounded-xl border border-border bg-card p-4 shadow-xs"
+                {alerts.length > 0 && <AlertList alerts={alerts} />}
+
+                <StatStrip
+                    items={[
+                        {
+                            label: 'Terbit',
+                            value: formatNumber(totals.published),
+                            hint: `dari ${formatNumber(totals.entries)} entri`,
+                        },
+                        {
+                            label: 'Draf',
+                            value: formatNumber(totals.drafts),
+                            hint: `${formatNumber(totals.scheduled)} terjadwal`,
+                        },
+                        {
+                            label: 'Terindeks AI',
+                            value: formatNumber(totals.indexed),
+                            hint: `dari ${formatNumber(totals.content)} konten`,
+                        },
+                        {
+                            label: 'Tanya jawab',
+                            value: formatNumber(rag.chat.total),
+                            hint: `${formatNumber(rag.chat.last_7_days)} dalam 7 hari`,
+                        },
+                        {
+                            label: 'Terjawab',
+                            value: answeredRate,
+                            hint: `${formatNumber(rag.chat.answered)} dijawab, ${formatNumber(rag.chat.refused)} ditolak`,
+                        },
+                        {
+                            label: 'Waktu jawab',
+                            value: formatDuration(rag.chat.avg_ms),
+                            hint: `p95 ${formatDuration(rag.chat.p95_ms)}`,
+                        },
+                    ]}
+                />
+
+                <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+                    <div className="grid gap-4">
+                        <ContentTable counts={counts} gallery={gallery} />
+                        <Panel
+                            title="Aktivitas chatbot 7 hari"
+                            action={
+                                <PanelLink href={ragIndex.url()}>
+                                    Detail RAG
+                                </PanelLink>
+                            }
+                            className="px-4 py-3"
                         >
-                            <div className="flex items-center justify-between gap-2">
-                                <span className="truncate text-xs font-medium text-muted-foreground">
-                                    {stat.label}
-                                </span>
-                                <stat.icon
-                                    className={`size-4 shrink-0 ${stat.tone}`}
-                                />
-                            </div>
-                            <p className="mt-2 font-display text-2xl leading-none text-foreground tabular-nums">
-                                {stat.value}
-                            </p>
-                            <p
-                                className="mt-1.5 truncate text-[0.7rem] text-muted-foreground"
-                                title={stat.hint}
-                            >
-                                {stat.hint}
-                            </p>
-                            {stat.progress !== undefined && (
-                                <div className="mt-auto pt-2">
-                                    <div className="h-1 overflow-hidden rounded-full bg-muted">
-                                        <div
-                                            className="h-full rounded-full bg-sky-500 transition-all"
-                                            style={{
-                                                width: `${stat.progress}%`,
-                                            }}
-                                        />
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                    ))}
-                </div>
-
-                <div className="grid gap-4 lg:grid-cols-12">
-                    <div className="space-y-4 lg:col-span-8">
-                        <section className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
-                            <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
-                                <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                                    <Layers className="size-4 text-primary" />
-                                    Konten & status indeks
-                                </h2>
-                                <Link
-                                    href={ragIndex.url()}
-                                    className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
-                                >
-                                    Buka panel RAG
-                                    <ArrowRight className="size-3" />
-                                </Link>
-                            </div>
-
-                            <div className="overflow-x-auto">
-                                <table className="w-full min-w-[600px] text-sm">
-                                    <thead className="bg-muted/50 text-left text-[0.65rem] text-muted-foreground uppercase">
-                                        <tr>
-                                            <th className="px-4 py-2 font-medium">
-                                                Jenis
-                                            </th>
-                                            <th className="px-3 py-2 text-right font-medium">
-                                                Total
-                                            </th>
-                                            <th className="px-3 py-2 text-right font-medium">
-                                                Terbit
-                                            </th>
-                                            <th className="px-3 py-2 text-right font-medium">
-                                                Draf
-                                            </th>
-                                            <th className="px-4 py-2 font-medium">
-                                                Status indeks
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody className="divide-y divide-border">
-                                        {counts.map((count) => {
-                                            const meta = typeMeta[count.type];
-                                            const Icon = meta?.icon ?? FileText;
-                                            const chips = indexingMeta.filter(
-                                                (entry) =>
-                                                    count.indexing[entry.key] >
-                                                    0,
-                                            );
-
-                                            return (
-                                                <tr
-                                                    key={count.type}
-                                                    className="hover:bg-accent/40"
-                                                >
-                                                    <td className="px-4 py-2.5">
-                                                        <Link
-                                                            href={
-                                                                meta?.href ??
-                                                                '#'
-                                                            }
-                                                            className="group inline-flex items-center gap-2 font-medium text-foreground"
-                                                        >
-                                                            <span className="grid size-7 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
-                                                                <Icon className="size-3.5" />
-                                                            </span>
-                                                            <span className="group-hover:text-primary">
-                                                                {count.label}
-                                                            </span>
-                                                            <ArrowUpRight className="size-3 text-muted-foreground/50 group-hover:text-primary" />
-                                                        </Link>
-                                                    </td>
-                                                    <td className="px-3 py-2.5 text-right font-medium text-foreground tabular-nums">
-                                                        {num(count.total)}
-                                                    </td>
-                                                    <td className="px-3 py-2.5 text-right text-emerald-700 tabular-nums dark:text-emerald-400">
-                                                        {num(count.published)}
-                                                    </td>
-                                                    <td className="px-3 py-2.5 text-right text-muted-foreground tabular-nums">
-                                                        {num(count.drafts)}
-                                                        {count.scheduled >
-                                                            0 && (
-                                                            <span className="ml-1 text-[0.65rem] text-sky-600 dark:text-sky-400">
-                                                                (
-                                                                {
-                                                                    count.scheduled
-                                                                }{' '}
-                                                                jadwal)
-                                                            </span>
-                                                        )}
-                                                    </td>
-                                                    <td className="px-4 py-2.5">
-                                                        {chips.length === 0 ? (
-                                                            <span className="text-xs text-muted-foreground">
-                                                                —
-                                                            </span>
-                                                        ) : (
-                                                            <div className="flex flex-wrap gap-1">
-                                                                {chips.map(
-                                                                    (entry) => (
-                                                                        <span
-                                                                            key={
-                                                                                entry.key
-                                                                            }
-                                                                            className={`rounded-full border px-1.5 py-0.5 text-[0.65rem] font-medium tabular-nums ${entry.tone}`}
-                                                                        >
-                                                                            {
-                                                                                count
-                                                                                    .indexing[
-                                                                                    entry
-                                                                                        .key
-                                                                                ]
-                                                                            }{' '}
-                                                                            {
-                                                                                entry.label
-                                                                            }
-                                                                        </span>
-                                                                    ),
-                                                                )}
-                                                            </div>
-                                                        )}
-                                                    </td>
-                                                </tr>
-                                            );
-                                        })}
-                                        <tr className="hover:bg-accent/40">
-                                            <td className="px-4 py-2.5">
-                                                <Link
-                                                    href={galleryIndex.url()}
-                                                    className="group inline-flex items-center gap-2 font-medium text-foreground"
-                                                >
-                                                    <span className="grid size-7 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
-                                                        <Images className="size-3.5" />
-                                                    </span>
-                                                    <span className="group-hover:text-primary">
-                                                        Galeri
-                                                    </span>
-                                                    <ArrowUpRight className="size-3 text-muted-foreground/50 group-hover:text-primary" />
-                                                </Link>
-                                            </td>
-                                            <td className="px-3 py-2.5 text-right font-medium text-foreground tabular-nums">
-                                                {num(gallery.total)}
-                                            </td>
-                                            <td className="px-3 py-2.5 text-right text-emerald-700 tabular-nums dark:text-emerald-400">
-                                                {num(gallery.published)}
-                                            </td>
-                                            <td className="px-3 py-2.5 text-right text-muted-foreground tabular-nums">
-                                                {num(gallery.drafts)}
-                                            </td>
-                                            <td className="px-4 py-2.5 text-xs text-muted-foreground">
-                                                Tidak diindeks AI
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </section>
-
-                        <section className="rounded-xl border border-border bg-card p-4 shadow-xs">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                                    <Sparkles className="size-4 text-primary" />
-                                    Pemantauan AI & RAG
-                                </h2>
-                                <Link
-                                    href={ragIndex.url()}
-                                    className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
-                                >
-                                    Detail pipeline
-                                    <ArrowRight className="size-3" />
-                                </Link>
-                            </div>
-
-                            <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-                                <div className="rounded-lg border border-border bg-background/50 px-3 py-2.5">
-                                    <p className="text-[0.65rem] font-medium text-muted-foreground uppercase">
-                                        Potongan vektor
-                                    </p>
-                                    <p className="mt-1 font-display text-xl leading-none text-foreground tabular-nums">
-                                        {num(rag.chunks)}
-                                    </p>
-                                    <p className="mt-1 text-[0.7rem] text-muted-foreground">
-                                        {num(rag.sources)} sumber konten
-                                    </p>
-                                </div>
-                                <div className="rounded-lg border border-border bg-background/50 px-3 py-2.5">
-                                    <p className="text-[0.65rem] font-medium text-muted-foreground uppercase">
-                                        Tanya jawab
-                                    </p>
-                                    <p className="mt-1 font-display text-xl leading-none text-foreground tabular-nums">
-                                        {num(rag.chat.total)}
-                                    </p>
-                                    <p className="mt-1 text-[0.7rem] text-muted-foreground">
-                                        {num(rag.chat.last_7_days)} dalam 7 hari
-                                    </p>
-                                </div>
-                                <div className="rounded-lg border border-border bg-background/50 px-3 py-2.5">
-                                    <p className="text-[0.65rem] font-medium text-muted-foreground uppercase">
-                                        Latensi jawaban
-                                    </p>
-                                    <p className="mt-1 font-display text-xl leading-none text-foreground tabular-nums">
-                                        {ms(rag.chat.avg_ms)}
-                                    </p>
-                                    <p className="mt-1 text-[0.7rem] text-muted-foreground">
-                                        p95 {ms(rag.chat.p95_ms)}
-                                    </p>
-                                </div>
-                                <div className="rounded-lg border border-border bg-background/50 px-3 py-2.5">
-                                    <p className="text-[0.65rem] font-medium text-muted-foreground uppercase">
-                                        Terlayani
-                                    </p>
-                                    <p className="mt-1 font-display text-xl leading-none text-foreground tabular-nums">
-                                        {successRate === null
-                                            ? '—'
-                                            : `${successRate}%`}
-                                    </p>
-                                    <p className="mt-1 text-[0.7rem] text-muted-foreground">
-                                        {num(rag.chat.answered)} dijawab ·{' '}
-                                        {num(rag.chat.refused)} ditolak
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div className="mt-3 grid gap-3 lg:grid-cols-[1.2fr_1fr]">
-                                <div className="rounded-lg border border-border bg-background/50 p-3">
-                                    <div className="flex flex-wrap items-center justify-between gap-2">
-                                        <p className="flex items-center gap-1.5 text-xs font-medium text-foreground">
-                                            <Activity className="size-3.5 text-primary" />
-                                            Aktivitas 7 hari
-                                        </p>
-                                        <div className="flex items-center gap-3 text-[0.65rem] text-muted-foreground">
-                                            <span className="inline-flex items-center gap-1">
-                                                <span className="size-2 rounded-full bg-primary" />
-                                                Tanya jawab
-                                            </span>
-                                            <span className="inline-flex items-center gap-1">
-                                                <span className="size-2 rounded-full bg-sky-500/70" />
-                                                Indeks ({num(trendIndexing)})
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    <div className="mt-2 flex h-24 items-end gap-2">
-                                        {rag.trend.map((day) => (
-                                            <div
-                                                key={day.date}
-                                                className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1"
-                                            >
-                                                <div className="flex h-16 w-full items-end justify-center gap-0.5">
-                                                    <div
-                                                        title={`${day.chats} tanya jawab`}
-                                                        className="w-1.5 max-w-[0.4rem] rounded-t bg-primary transition-all"
-                                                        style={{
-                                                            height: `${day.chats === 0 ? 0 : Math.max(8, Math.round((day.chats / maxTrend) * 100))}%`,
-                                                        }}
-                                                    />
-                                                    <div
-                                                        title={`${day.indexing} indeks`}
-                                                        className="w-1.5 max-w-[0.4rem] rounded-t bg-sky-500/70 transition-all"
-                                                        style={{
-                                                            height: `${day.indexing === 0 ? 0 : Math.max(8, Math.round((day.indexing / maxTrend) * 100))}%`,
-                                                        }}
-                                                    />
-                                                </div>
-                                                <span className="text-[0.65rem] text-muted-foreground">
-                                                    {day.label}
-                                                </span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                <dl className="space-y-2 rounded-lg border border-border bg-background/50 p-3 text-xs">
-                                    <div className="flex items-center justify-between gap-2">
-                                        <dt className="text-muted-foreground">
-                                            Kemajuan indeks
-                                        </dt>
-                                        <dd className="font-medium text-foreground tabular-nums">
-                                            {num(totals.indexed)} /{' '}
-                                            {num(totals.content)} konten
-                                        </dd>
-                                    </div>
-                                    <div className="flex items-center justify-between gap-2">
-                                        <dt className="text-muted-foreground">
-                                            Latensi indeks
-                                        </dt>
-                                        <dd className="font-medium text-foreground tabular-nums">
-                                            {ms(rag.indexing.avg_ms)} · p95{' '}
-                                            {ms(rag.indexing.p95_ms)}
-                                        </dd>
-                                    </div>
-                                    <div className="flex items-center justify-between gap-2">
-                                        <dt className="text-muted-foreground">
-                                            Antrean indeks
-                                        </dt>
-                                        <dd className="font-medium text-foreground tabular-nums">
-                                            {num(totals.pending)} antre ·{' '}
-                                            {num(totals.processing)} proses ·{' '}
-                                            {num(totals.failed)} gagal
-                                        </dd>
-                                    </div>
-                                    <div className="flex items-center justify-between gap-2">
-                                        <dt className="text-muted-foreground">
-                                            Qdrant
-                                        </dt>
-                                        <dd>
-                                            <span
-                                                className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.65rem] font-medium ${
-                                                    rag.qdrant.available
-                                                        ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
-                                                        : 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400'
-                                                }`}
-                                            >
-                                                <span
-                                                    className={`size-1.5 rounded-full ${rag.qdrant.available ? 'bg-emerald-500' : 'bg-red-500'}`}
-                                                />
-                                                {rag.qdrant.available
-                                                    ? `${rag.qdrant.status ?? 'aktif'} · ${num(rag.qdrant.points ?? 0)} titik`
-                                                    : 'offline'}
-                                            </span>
-                                        </dd>
-                                    </div>
-                                </dl>
-                            </div>
-                        </section>
+                            <ActivityChart trend={rag.trend} />
+                        </Panel>
                     </div>
 
-                    <div className="space-y-4 lg:col-span-4">
-                        <section className="rounded-xl border border-border bg-card p-4 shadow-xs">
-                            <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                                <ShieldCheck className="size-4 text-primary" />
-                                Pusat perhatian
-                            </h2>
+                    <div className="grid gap-4">
+                        <Panel title="Sistem" className="px-4 py-1">
+                            <dl className="divide-y divide-border">
+                                <SystemRow label="Humas">
+                                    <HumasSyncDot status={humasSync} />
+                                </SystemRow>
+                                <SystemRow label="Sinkron terakhir">
+                                    {timeAgo(humasSync.last_success_at)}
+                                </SystemRow>
+                                <SystemRow label="Antrean job">
+                                    <StatusDot
+                                        tone={
+                                            totals.failed_jobs > 0
+                                                ? 'danger'
+                                                : 'ok'
+                                        }
+                                    >
+                                        {`${formatNumber(totals.queued_jobs)} antre, ${formatNumber(totals.failed_jobs)} gagal`}
+                                    </StatusDot>
+                                </SystemRow>
+                                <SystemRow label="Qdrant">
+                                    <StatusDot
+                                        tone={
+                                            rag.qdrant.available
+                                                ? 'ok'
+                                                : 'danger'
+                                        }
+                                    >
+                                        {rag.qdrant.available
+                                            ? `${formatNumber(rag.qdrant.points ?? 0)} titik`
+                                            : 'Tidak tersedia'}
+                                    </StatusDot>
+                                </SystemRow>
+                                <SystemRow label="Potongan vektor">
+                                    {formatNumber(rag.chunks)} dari{' '}
+                                    {formatNumber(rag.sources)} sumber
+                                </SystemRow>
+                                <SystemRow label="Waktu indeks">
+                                    {formatDuration(rag.indexing.avg_ms)}, p95{' '}
+                                    {formatDuration(rag.indexing.p95_ms)}
+                                </SystemRow>
+                            </dl>
+                        </Panel>
 
-                            {alerts.length === 0 ? (
-                                <div className="mt-3 flex items-start gap-2 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-2.5 text-xs text-emerald-700 dark:text-emerald-400">
-                                    <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
-                                    <div>
-                                        <p className="font-medium">
-                                            Semua sistem normal
-                                        </p>
-                                        <p className="mt-0.5 opacity-80">
-                                            Sinkronisasi Humas, antrean job,
-                                            indeks AI, dan Qdrant beroperasi
-                                            normal.
-                                        </p>
-                                    </div>
-                                </div>
-                            ) : (
-                                <ul className="mt-3 space-y-2">
-                                    {alerts.map((alert) => {
-                                        const tone = alertTones[alert.tone];
-                                        const ToneIcon = tone.Icon;
-
-                                        return (
-                                            <li
-                                                key={`${alert.title}-${alert.detail}`}
-                                                className={`rounded-lg border px-3 py-2 text-xs ${tone.box}`}
-                                            >
-                                                <div className="flex items-start gap-2">
-                                                    <ToneIcon
-                                                        className={`mt-0.5 size-3.5 shrink-0 ${tone.icon}`}
-                                                    />
-                                                    <div className="min-w-0 flex-1">
-                                                        <p className="font-medium">
-                                                            {alert.title}
-                                                        </p>
-                                                        <p className="mt-0.5 line-clamp-2 opacity-80">
-                                                            {alert.detail}
-                                                        </p>
-                                                        {alert.href && (
-                                                            <Link
-                                                                href={
-                                                                    alert.href
-                                                                }
-                                                                className="mt-1 inline-flex items-center gap-1 font-medium underline-offset-2 hover:underline"
-                                                            >
-                                                                {alert.action ??
-                                                                    'Selengkapnya'}
-                                                                <ArrowUpRight className="size-3" />
-                                                            </Link>
-                                                        )}
-                                                    </div>
-                                                </div>
-                                            </li>
-                                        );
-                                    })}
-                                </ul>
-                            )}
-                        </section>
-
-                        <HumasSyncStatusCard status={humasSync} />
-
-                        <section className="rounded-xl border border-border bg-card p-4 shadow-xs">
-                            <div className="flex items-center justify-between gap-2">
-                                <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                                    <CalendarDays className="size-4 text-primary" />
-                                    Agenda mendatang
-                                </h2>
-                                <Link
-                                    href={agendaIndex.url()}
-                                    className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
-                                >
+                        <Panel
+                            title="Agenda mendatang"
+                            action={
+                                <PanelLink href={agendaIndex.url()}>
                                     Semua
-                                    <ArrowRight className="size-3" />
-                                </Link>
-                            </div>
-
+                                </PanelLink>
+                            }
+                            className="px-4 py-1"
+                        >
                             {upcoming.length === 0 ? (
-                                <p className="mt-3 rounded-lg border border-dashed border-border px-3 py-5 text-center text-xs text-muted-foreground">
+                                <p className="py-3 text-[13px] text-muted-foreground">
                                     Belum ada agenda mendatang.
                                 </p>
                             ) : (
-                                <ul className="mt-2 divide-y divide-border">
-                                    {upcoming.map((event) => {
-                                        const date = eventDate(event.starts_at);
-
-                                        return (
-                                            <li
-                                                key={event.id}
-                                                className="flex items-center gap-3 py-2"
+                                <ul className="divide-y divide-border">
+                                    {upcoming.map((event) => (
+                                        <li
+                                            key={event.id}
+                                            className="grid grid-cols-[3.25rem_1fr] gap-2 py-2"
+                                        >
+                                            <time
+                                                dateTime={event.starts_at}
+                                                className="text-[13px] font-semibold text-primary"
                                             >
-                                                <div className="grid size-10 shrink-0 place-items-center rounded-lg border border-border bg-background leading-none">
-                                                    <span className="font-display text-sm font-semibold text-foreground">
-                                                        {date.day}
-                                                    </span>
-                                                    <span className="text-[0.55rem] font-medium tracking-wide text-muted-foreground uppercase">
-                                                        {date.month}
-                                                    </span>
-                                                </div>
-                                                <div className="min-w-0 flex-1">
-                                                    <p className="truncate text-sm font-medium text-foreground">
-                                                        {event.title}
-                                                    </p>
-                                                    <p className="truncate text-xs text-muted-foreground">
-                                                        {event.location ??
-                                                            'Lokasi menyusul'}
-                                                        {event.unit
-                                                            ? ` · ${event.unit}`
-                                                            : ''}
-                                                    </p>
-                                                </div>
-                                            </li>
-                                        );
-                                    })}
+                                                {new Date(
+                                                    event.starts_at,
+                                                ).toLocaleDateString('id-ID', {
+                                                    timeZone: TIME_ZONE,
+                                                    day: 'numeric',
+                                                    month: 'short',
+                                                })}
+                                            </time>
+                                            <div className="min-w-0">
+                                                <p className="truncate text-sm font-medium">
+                                                    {event.title}
+                                                </p>
+                                                <p className="truncate text-[13px] text-muted-foreground">
+                                                    {event.location ??
+                                                        'Lokasi menyusul'}
+                                                    {event.unit
+                                                        ? ` · ${event.unit}`
+                                                        : ''}
+                                                </p>
+                                            </div>
+                                        </li>
+                                    ))}
                                 </ul>
                             )}
-                        </section>
+                        </Panel>
+
+                        {recentItems.length > 0 && (
+                            <Panel
+                                title="Terakhir diperbarui"
+                                className="px-4 py-1"
+                            >
+                                <ul className="divide-y divide-border">
+                                    {recentItems.map((item) => (
+                                        <li key={item.type} className="py-2">
+                                            <Link
+                                                href={typeUrls[item.type]}
+                                                className="block truncate text-sm font-medium hover:text-primary"
+                                            >
+                                                {item.title}
+                                            </Link>
+                                            <p className="text-[13px] text-muted-foreground">
+                                                {item.label}
+                                                {item.is_published === false
+                                                    ? ' (draf)'
+                                                    : ''}
+                                                , {timeAgo(item.updated_at)}
+                                            </p>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </Panel>
+                        )}
                     </div>
                 </div>
-
-                <section className="space-y-2">
-                    <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                        Aktivitas terbaru
-                    </h2>
-
-                    {recentItems.length === 0 ? (
-                        <div className="rounded-xl border border-dashed border-border bg-card px-4 py-6 text-center text-sm text-muted-foreground">
-                            Belum ada konten yang diperbarui.
-                        </div>
-                    ) : (
-                        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
-                            {recentItems.map((item) => {
-                                const meta = typeMeta[item.type];
-                                const Icon = meta?.icon ?? FileText;
-
-                                return (
-                                    <Link
-                                        key={item.type}
-                                        href={meta?.href ?? '#'}
-                                        className="group flex min-w-0 flex-col gap-1.5 rounded-xl border border-border bg-card p-3 shadow-xs transition-colors hover:border-primary/40"
-                                    >
-                                        <span className="flex items-center justify-between gap-2 text-[0.65rem] font-medium text-muted-foreground">
-                                            <span className="inline-flex items-center gap-1.5">
-                                                <Icon className="size-3.5" />
-                                                {item.label}
-                                            </span>
-                                            {item.is_published === false && (
-                                                <span className="rounded bg-amber-500/10 px-1.5 py-0.5 font-medium text-amber-600 dark:text-amber-400">
-                                                    Draf
-                                                </span>
-                                            )}
-                                        </span>
-                                        <span className="line-clamp-2 text-sm leading-snug font-medium text-foreground group-hover:text-primary">
-                                            {item.title}
-                                        </span>
-                                        <span className="mt-auto text-[0.7rem] text-muted-foreground">
-                                            {relative(item.updated_at)}
-                                        </span>
-                                    </Link>
-                                );
-                            })}
-                        </div>
-                    )}
-                </section>
-            </div>
+            </AdminPage>
         </>
     );
 }
@@ -1078,3 +493,217 @@ export default function Dashboard({
 Dashboard.layout = {
     breadcrumbs: [{ title: 'Dasbor', href: dashboard() }],
 };
+
+function AlertList({ alerts }: { alerts: Alert[] }) {
+    return (
+        <ul className="divide-y divide-border rounded-lg border border-border bg-muted">
+            {alerts.map((alert) => {
+                const Icon = alert.tone === 'info' ? Info : AlertTriangle;
+
+                return (
+                    <li
+                        key={alert.title}
+                        className="flex items-start gap-2.5 px-4 py-2 text-sm"
+                    >
+                        <Icon
+                            aria-hidden="true"
+                            className={cn(
+                                'mt-0.5 size-4 shrink-0',
+                                alertTones[alert.tone],
+                            )}
+                        />
+                        <p className="min-w-0 flex-1 break-words">
+                            <span className="font-semibold">{alert.title}</span>{' '}
+                            <span className="text-muted-foreground">
+                                {alert.detail}
+                            </span>
+                        </p>
+                        {alert.href && (
+                            <PanelLink href={alert.href}>Buka</PanelLink>
+                        )}
+                    </li>
+                );
+            })}
+        </ul>
+    );
+}
+
+function SystemRow({
+    label,
+    children,
+}: {
+    label: string;
+    children: ReactNode;
+}) {
+    return (
+        <div className="flex items-center justify-between gap-3 py-2 text-[13px]">
+            <dt className="text-muted-foreground">{label}</dt>
+            <dd className="text-right tabular-nums">{children}</dd>
+        </div>
+    );
+}
+
+function ContentTable({
+    counts,
+    gallery,
+}: {
+    counts: TypeCount[];
+    gallery: GalleryStats;
+}) {
+    return (
+        <Panel title="Konten" className="overflow-x-auto">
+            <table className={tableClass}>
+                <thead className={theadClass}>
+                    <tr>
+                        <th>Jenis</th>
+                        <th className="text-right">Total</th>
+                        <th className="text-right">Terbit</th>
+                        <th className="text-right">Draf</th>
+                        <th className="pl-8! max-sm:hidden">Indeks AI</th>
+                    </tr>
+                </thead>
+                <tbody className={cn(tbodyClass, 'tabular-nums')}>
+                    {counts.map((count) => (
+                        <tr key={count.type}>
+                            <td>
+                                <Link
+                                    href={typeUrls[count.type]}
+                                    className="font-medium hover:text-primary"
+                                >
+                                    {count.label}
+                                </Link>
+                            </td>
+                            <td className="text-right">
+                                {formatNumber(count.total)}
+                            </td>
+                            <td className="text-right">
+                                {formatNumber(count.published)}
+                            </td>
+                            <td className="text-right">
+                                {formatNumber(count.drafts)}
+                                {count.scheduled > 0 && (
+                                    <span className="text-[13px] text-muted-foreground">
+                                        {' '}
+                                        ({count.scheduled} terjadwal)
+                                    </span>
+                                )}
+                            </td>
+                            <td className="pl-8! max-sm:hidden">
+                                <span className="flex flex-wrap gap-x-4">
+                                    {count.total === 0 && '—'}
+                                    {indexingKeys
+                                        .filter((key) => count.indexing[key])
+                                        .map((key) => {
+                                            const { label, tone } =
+                                                indexingStatus(key);
+
+                                            return (
+                                                <StatusDot
+                                                    key={key}
+                                                    tone={tone}
+                                                >
+                                                    {count.indexing[key]}{' '}
+                                                    {label.toLowerCase()}
+                                                </StatusDot>
+                                            );
+                                        })}
+                                </span>
+                            </td>
+                        </tr>
+                    ))}
+                    <tr>
+                        <td>
+                            <Link
+                                href={galleryIndex.url()}
+                                className="font-medium hover:text-primary"
+                            >
+                                Galeri
+                            </Link>
+                        </td>
+                        <td className="text-right">
+                            {formatNumber(gallery.total)}
+                        </td>
+                        <td className="text-right">
+                            {formatNumber(gallery.published)}
+                        </td>
+                        <td className="text-right">
+                            {formatNumber(gallery.drafts)}
+                        </td>
+                        <td className="pl-8! text-[13px] text-muted-foreground max-sm:hidden">
+                            Tidak diindeks
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </Panel>
+    );
+}
+
+const activitySeries = [
+    { key: 'chats', label: 'Tanya jawab', color: 'bg-chart-1' },
+    { key: 'indexing', label: 'Indeks konten', color: 'bg-chart-2' },
+] as const;
+
+function ActivityChart({ trend }: { trend: TrendPoint[] }) {
+    const peak = Math.max(
+        1,
+        ...trend.flatMap((day) => [day.chats, day.indexing]),
+    );
+
+    return (
+        <>
+            <ul className="flex flex-wrap gap-x-5 text-[13px] text-muted-foreground">
+                {activitySeries.map((series) => (
+                    <li
+                        key={series.key}
+                        className="inline-flex items-center gap-1.5"
+                    >
+                        <span
+                            aria-hidden="true"
+                            className={cn('size-2.5 rounded-xs', series.color)}
+                        />
+                        {series.label}
+                    </li>
+                ))}
+            </ul>
+            <div className="mt-2 flex">
+                {trend.map((day) => (
+                    <Tooltip key={day.date}>
+                        <TooltipTrigger asChild>
+                            <button
+                                type="button"
+                                aria-label={`${day.label}: ${day.chats} tanya jawab, ${day.indexing} indeks konten`}
+                                className="min-w-0 flex-1 cursor-default rounded-md outline-none hover:bg-muted focus-visible:bg-muted"
+                            >
+                                <span className="flex h-24 items-end justify-center gap-0.5 border-b border-input">
+                                    {activitySeries.map((series) => (
+                                        <span
+                                            key={series.key}
+                                            className={cn(
+                                                'w-3 rounded-t-sm sm:w-4',
+                                                series.color,
+                                            )}
+                                            style={{
+                                                height: `${(day[series.key] / peak) * 92}%`,
+                                            }}
+                                        />
+                                    ))}
+                                </span>
+                                <span className="block py-1 text-[13px] text-muted-foreground">
+                                    {day.label}
+                                </span>
+                            </button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            {activitySeries.map((series) => (
+                                <p key={series.key} className="tabular-nums">
+                                    {series.label}: {day[series.key]}
+                                </p>
+                            ))}
+                        </TooltipContent>
+                    </Tooltip>
+                ))}
+            </div>
+        </>
+    );
+}

@@ -1,21 +1,5 @@
 import { router } from '@inertiajs/react';
-import {
-    CalendarDays,
-    GraduationCap,
-    Images,
-    Landmark,
-    LayoutDashboard,
-    ListChecks,
-    Megaphone,
-    MessageCircleQuestion,
-    Moon,
-    Newspaper,
-    Phone,
-    Plus,
-    School,
-    Sparkles,
-    Sun,
-} from 'lucide-react';
+import { Moon, Plus, Search, Sun } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -25,20 +9,11 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { useAppearance } from '@/hooks/use-appearance';
-import { cn } from '@/lib/utils';
-import { dashboard } from '@/routes/admin';
-import { index as agendaIndex } from '@/routes/admin/agenda';
-import { index as annIndex } from '@/routes/admin/announcements';
-import { index as chatQuestionsIndex } from '@/routes/admin/chat-questions';
-import { create as faqCreate, index as faqsIndex } from '@/routes/admin/faqs';
-import { index as galleryIndex } from '@/routes/admin/gallery';
-import { index as newsIndex } from '@/routes/admin/news';
-import { edit as kontakEdit } from '@/routes/admin/profil/kontak';
-import { edit as jenjangEdit } from '@/routes/admin/profil/jenjang';
-import { edit as tentangEdit } from '@/routes/admin/profil/tentang';
+import { adminNav } from '@/lib/admin-nav';
+import { cn, toUrl } from '@/lib/utils';
+import { create as faqCreate } from '@/routes/admin/faqs';
+import { create as galleryCreate } from '@/routes/admin/gallery';
 import { create as programCreate } from '@/routes/admin/programs';
-import { index as programIndex } from '@/routes/admin/programs';
-import { index as ragIndex } from '@/routes/admin/rag';
 
 type Command = {
     id: string;
@@ -105,25 +80,19 @@ export function CommandPalette() {
         });
 
         return [
-            go('Lompat ke', 'Dasbor', LayoutDashboard, dashboard().url),
-            go('Lompat ke', 'Berita', Newspaper, newsIndex().url),
-            go('Lompat ke', 'Pengumuman', Megaphone, annIndex().url),
-            go('Lompat ke', 'Agenda', CalendarDays, agendaIndex().url),
-            go('Lompat ke', 'Tentang Yayasan', Landmark, tentangEdit().url),
-            go('Lompat ke', 'Jenjang Pendidikan', School, jenjangEdit().url),
-            go('Lompat ke', 'Program', GraduationCap, programIndex().url),
-            go('Lompat ke', 'Kontak', Phone, kontakEdit().url),
-            go('Lompat ke', 'Galeri', Images, galleryIndex().url),
-            go(
-                'Lompat ke',
-                'Pertanyaan Pengunjung',
-                MessageCircleQuestion,
-                chatQuestionsIndex().url,
+            ...adminNav.flatMap((group) =>
+                group.items.map((item) =>
+                    go(
+                        group.label ?? 'Menu',
+                        item.title,
+                        item.icon ?? Search,
+                        toUrl(item.href),
+                    ),
+                ),
             ),
-            go('Lompat ke', 'FAQ Chatbot', ListChecks, faqsIndex().url),
-            go('Lompat ke', 'RAG & Indeks', Sparkles, ragIndex().url),
-            go('Buat baru', 'Program', Plus, programCreate().url),
-            go('Buat baru', 'FAQ', Plus, faqCreate().url),
+            go('Buat baru', 'Tambah program', Plus, programCreate().url),
+            go('Buat baru', 'Tambah FAQ', Plus, faqCreate().url),
+            go('Buat baru', 'Unggah foto', Plus, galleryCreate().url),
             {
                 id: 'theme:toggle',
                 group: 'Tampilan',
@@ -199,18 +168,7 @@ export function CommandPalette() {
                 </DialogDescription>
 
                 <div className="flex items-center gap-2 border-b border-border px-4">
-                    <span className="text-muted-foreground">
-                        <svg
-                            className="size-4"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                        >
-                            <circle cx="11" cy="11" r="7" />
-                            <path d="m21 21-4.3-4.3" />
-                        </svg>
-                    </span>
+                    <Search className="size-4 shrink-0 text-muted-foreground" />
                     <input
                         ref={inputRef}
                         value={query}
@@ -218,8 +176,8 @@ export function CommandPalette() {
                             setQuery(event.target.value);
                             setActive(0);
                         }}
-                        placeholder="Ketik perintah atau halaman…"
-                        className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                        placeholder="Cari menu atau perintah"
+                        className="h-11 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
                     />
                 </div>
 
@@ -231,7 +189,7 @@ export function CommandPalette() {
                     ) : (
                         grouped.map(([group, items]) => (
                             <div key={group} className="mb-1">
-                                <p className="px-2 py-1.5 text-[0.65rem] font-semibold tracking-wide text-muted-foreground uppercase">
+                                <p className="px-2 py-1 text-xs font-medium text-muted-foreground">
                                     {group}
                                 </p>
                                 {items.map((command) => {
@@ -248,7 +206,7 @@ export function CommandPalette() {
                                             }
                                             onClick={command.run}
                                             className={cn(
-                                                'flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-left text-sm transition-colors',
+                                                'flex w-full items-center gap-3 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors',
                                                 isActive
                                                     ? 'bg-accent text-accent-foreground'
                                                     : 'text-foreground hover:bg-accent/60',

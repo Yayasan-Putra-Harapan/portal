@@ -1,15 +1,12 @@
 import { ChevronDown, ChevronUp, Plus, Trash2 } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { controlClass, panelClass, TIME_ZONE } from '@/lib/admin-ui';
 import { cn } from '@/lib/utils';
 
 export type ErrorMap = Record<string, string | undefined>;
-
-export const textareaClass =
-    'field-sizing-content min-h-20 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50';
 
 export function moveItem<T>(items: T[], index: number, direction: -1 | 1): T[] {
     const target = index + direction;
@@ -38,6 +35,7 @@ export function formatUpdatedAt(value: string | null): string | null {
     }
 
     return new Date(value).toLocaleString('id-ID', {
+        timeZone: TIME_ZONE,
         day: 'numeric',
         month: 'long',
         year: 'numeric',
@@ -46,27 +44,50 @@ export function formatUpdatedAt(value: string | null): string | null {
     });
 }
 
-export function PanelHeader({
-    icon: Icon,
+/** Titled group of fields inside a profile form. */
+export function FormSection({
     title,
     description,
+    children,
 }: {
-    icon: LucideIcon;
     title: string;
-    description: string;
+    description?: string;
+    children: ReactNode;
 }) {
     return (
-        <div className="flex items-start gap-3 border-b border-hairline pb-5">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-primary">
-                <Icon className="size-4.5" />
-            </span>
-            <div className="min-w-0">
-                <h2 className="font-display text-xl tracking-tight text-heading">
-                    {title}
-                </h2>
-                <p className="mt-0.5 text-sm text-subtle">{description}</p>
+        <section className={cn(panelClass, 'p-4')}>
+            <h2 className="text-sm font-semibold">{title}</h2>
+            {description && (
+                <p className="text-[13px] text-muted-foreground">
+                    {description}
+                </p>
+            )}
+            <div className="mt-3 grid gap-4">{children}</div>
+        </section>
+    );
+}
+
+/** Frame around a live preview drawn in the public portal's own style. */
+export function PreviewFrame({
+    path,
+    children,
+}: {
+    path: string;
+    children: ReactNode;
+}) {
+    return (
+        <aside
+            aria-label="Pratinjau portal"
+            className="overflow-hidden rounded-lg border border-border lg:sticky lg:top-16 lg:self-start"
+        >
+            <p className="flex justify-between gap-2 border-b border-border bg-muted px-3 py-1.5 text-[13px] text-muted-foreground">
+                <span>Pratinjau</span>
+                <span className="truncate">{path}</span>
+            </p>
+            <div className="max-h-[calc(100vh-11rem)] overflow-y-auto bg-white text-sm leading-relaxed text-nila">
+                {children}
             </div>
-        </div>
+        </aside>
     );
 }
 
@@ -89,7 +110,7 @@ export function RowActions({
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="size-8 text-subtle hover:text-heading"
+                className="size-8 text-muted-foreground"
                 aria-label={`Naikkan ${label}`}
                 disabled={index === 0}
                 onClick={() => onMove(index, -1)}
@@ -100,7 +121,7 @@ export function RowActions({
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="size-8 text-subtle hover:text-heading"
+                className="size-8 text-muted-foreground"
                 aria-label={`Turunkan ${label}`}
                 disabled={index === total - 1}
                 onClick={() => onMove(index, 1)}
@@ -111,7 +132,7 @@ export function RowActions({
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="size-8 text-subtle hover:bg-destructive/10 hover:text-destructive"
+                className="size-8 text-muted-foreground hover:text-destructive"
                 aria-label={`Hapus ${label}`}
                 onClick={() => onRemove(index)}
             >
@@ -129,14 +150,16 @@ export function AddRowButton({
     children: ReactNode;
 }) {
     return (
-        <button
+        <Button
             type="button"
+            variant="outline"
+            size="sm"
             onClick={onClick}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-hairline px-4 py-2.5 text-sm font-medium text-subtle transition-colors outline-none hover:border-primary/40 hover:bg-accent/50 hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring/30"
+            className="justify-self-start"
         >
-            <Plus className="size-4" />
+            <Plus />
             {children}
-        </button>
+        </Button>
     );
 }
 
@@ -148,7 +171,6 @@ export function TextListEditor({
     addLabel,
     multiline = false,
     numbered = false,
-    bullet = false,
     idPrefix,
     errorMap,
     errorPrefix,
@@ -161,7 +183,6 @@ export function TextListEditor({
     addLabel: string;
     multiline?: boolean;
     numbered?: boolean;
-    bullet?: boolean;
     idPrefix: string;
     errorMap: ErrorMap;
     errorPrefix: string;
@@ -172,73 +193,60 @@ export function TextListEditor({
     };
 
     return (
-        <div className="space-y-3">
+        <div className="grid gap-2">
             {items.map((item, index) => {
                 const error = errorMap[`${errorPrefix}.${index}`];
                 const fieldId = `${idPrefix}-${index}`;
 
                 return (
-                    <div
-                        key={index}
-                        className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-2"
-                    >
-                        <div className="flex min-w-0 flex-1 items-start gap-2">
-                            {numbered && (
-                                <span className="mt-2 flex size-6 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs font-semibold text-primary tabular-nums">
-                                    {index + 1}
-                                </span>
-                            )}
-                            {bullet && (
-                                <span
-                                    aria-hidden="true"
-                                    className="mt-4 size-1.5 shrink-0 rounded-full bg-primary"
+                    <div key={index} className="flex items-start gap-2">
+                        {numbered && (
+                            <span className="w-5 shrink-0 pt-2 text-right text-sm font-semibold text-primary tabular-nums">
+                                {index + 1}
+                            </span>
+                        )}
+                        <div className="min-w-0 flex-1">
+                            {multiline ? (
+                                <textarea
+                                    id={fieldId}
+                                    value={item}
+                                    onChange={(event) =>
+                                        replace(index, event.target.value)
+                                    }
+                                    rows={2}
+                                    placeholder={placeholder}
+                                    aria-label={`${itemLabel} ${index + 1}`}
+                                    aria-invalid={Boolean(error)}
+                                    className={cn(
+                                        controlClass,
+                                        'field-sizing-content py-2',
+                                    )}
+                                />
+                            ) : (
+                                <Input
+                                    id={fieldId}
+                                    value={item}
+                                    onChange={(event) =>
+                                        replace(index, event.target.value)
+                                    }
+                                    placeholder={placeholder}
+                                    aria-label={`${itemLabel} ${index + 1}`}
+                                    aria-invalid={Boolean(error)}
                                 />
                             )}
-                            <div className="min-w-0 flex-1">
-                                {multiline ? (
-                                    <textarea
-                                        id={fieldId}
-                                        value={item}
-                                        onChange={(event) =>
-                                            replace(index, event.target.value)
-                                        }
-                                        rows={3}
-                                        placeholder={placeholder}
-                                        aria-label={`${itemLabel} ${index + 1}`}
-                                        aria-invalid={Boolean(error)}
-                                        className={cn(
-                                            textareaClass,
-                                            error && 'border-destructive',
-                                        )}
-                                    />
-                                ) : (
-                                    <Input
-                                        id={fieldId}
-                                        value={item}
-                                        onChange={(event) =>
-                                            replace(index, event.target.value)
-                                        }
-                                        placeholder={placeholder}
-                                        aria-label={`${itemLabel} ${index + 1}`}
-                                        aria-invalid={Boolean(error)}
-                                    />
-                                )}
-                                <InputError message={error} />
-                            </div>
+                            <InputError message={error} />
                         </div>
-                        <div className="flex shrink-0 justify-end">
-                            <RowActions
-                                index={index}
-                                total={items.length}
-                                label={`${itemLabel.toLowerCase()} ${index + 1}`}
-                                onMove={(i, direction) =>
-                                    onChange(moveItem(items, i, direction))
-                                }
-                                onRemove={(i) =>
-                                    onChange(items.filter((_, j) => j !== i))
-                                }
-                            />
-                        </div>
+                        <RowActions
+                            index={index}
+                            total={items.length}
+                            label={`${itemLabel.toLowerCase()} ${index + 1}`}
+                            onMove={(i, direction) =>
+                                onChange(moveItem(items, i, direction))
+                            }
+                            onRemove={(i) =>
+                                onChange(items.filter((_, j) => j !== i))
+                            }
+                        />
                     </div>
                 );
             })}

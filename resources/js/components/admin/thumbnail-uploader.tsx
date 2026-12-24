@@ -1,10 +1,14 @@
-import { ImageIcon, Trash2, UploadCloud } from 'lucide-react';
+import { ImageUp } from 'lucide-react';
 import { useRef, useState } from 'react';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 type Props = {
     name: string;
     initialUrl?: string | null;
     error?: string;
+    label?: string;
     onChange?: (file: File | null) => void;
 };
 
@@ -12,6 +16,7 @@ export function ThumbnailUploader({
     name,
     initialUrl,
     error,
+    label = 'Unggah gambar sampul',
     onChange,
 }: Props) {
     const inputRef = useRef<HTMLInputElement>(null);
@@ -57,29 +62,30 @@ export function ThumbnailUploader({
             />
 
             {preview ? (
-                <div className="group relative overflow-hidden rounded-xl border border-hairline bg-surface">
+                <div className="space-y-2">
                     <img
                         src={preview}
-                        alt="Pratinjau sampul"
-                        className="aspect-[16/10] w-full object-cover"
+                        alt="Pratinjau"
+                        className="aspect-[16/10] w-full max-w-md rounded-md border border-border object-cover"
                     />
-                    <div className="absolute inset-x-0 bottom-0 flex justify-between gap-2 bg-black/60 p-2 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
-                        <button
+                    <div className="flex gap-2">
+                        <Button
                             type="button"
+                            variant="outline"
+                            size="sm"
                             onClick={() => inputRef.current?.click()}
-                            className="inline-flex items-center gap-1.5 rounded-md bg-surface/90 px-2.5 py-1 text-xs font-medium text-heading"
                         >
-                            <UploadCloud className="size-3.5" />
                             Ganti
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                             type="button"
+                            variant="ghost"
+                            size="sm"
                             onClick={clear}
-                            className="inline-flex items-center gap-1.5 rounded-md bg-surface/90 px-2.5 py-1 text-xs font-medium text-destructive"
+                            className="text-destructive hover:text-destructive"
                         >
-                            <Trash2 className="size-3.5" />
-                            Hapus
-                        </button>
+                            Hapus gambar
+                        </Button>
                     </div>
                 </div>
             ) : (
@@ -96,27 +102,25 @@ export function ThumbnailUploader({
                         setDragging(false);
                         accept(event.dataTransfer.files?.[0]);
                     }}
-                    className={
-                        'flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed px-4 py-10 text-center transition-colors ' +
-                        (dragging
-                            ? 'border-forest bg-forest/5'
-                            : 'border-hairline bg-surface-muted hover:border-primary/60 hover:bg-surface-muted')
-                    }
+                    className={cn(
+                        'flex w-full items-center gap-3 rounded-md border border-dashed border-input px-4 py-5 text-left outline-none hover:border-primary hover:bg-accent focus-visible:border-primary focus-visible:bg-accent',
+                        dragging && 'border-primary bg-accent',
+                    )}
                 >
-                    <span className="flex size-10 items-center justify-center rounded-full bg-surface text-primary ring-1 ring-hairline">
-                        <ImageIcon className="size-5" />
-                    </span>
-                    <span className="text-sm font-medium text-heading">
-                        Unggah gambar sampul
-                    </span>
-                    <span className="text-xs text-subtle">
-                        Tarik ke sini atau klik · JPG, PNG, WEBP · maks 4 MB ·
-                        minimal 400×300
+                    <ImageUp className="size-5 shrink-0 text-primary" />
+                    <span>
+                        <span className="block text-sm font-medium">
+                            {label}
+                        </span>
+                        <span className="block text-[13px] text-muted-foreground">
+                            Klik atau tarik ke sini. JPG, PNG, atau WEBP, maks 4
+                            MB, minimal 400×300.
+                        </span>
                     </span>
                 </button>
             )}
 
-            {error && <p className="text-sm text-destructive">{error}</p>}
+            <InputError message={error} />
         </div>
     );
 }

@@ -1,28 +1,23 @@
 import { Head, useForm } from '@inertiajs/react';
+import { ExternalLink } from 'lucide-react';
+import type { FormEvent } from 'react';
+import { useState } from 'react';
 import {
-    AlertCircle,
-    Check,
-    ExternalLink,
-    Eye,
-    Loader2,
-    Save,
-    School,
-} from 'lucide-react';
-import type { FormEvent, KeyboardEvent } from 'react';
-import { useRef, useState } from 'react';
+    AdminPage,
+    PageHeader,
+    SaveBar,
+    TabStrip,
+    TextField,
+} from '@/components/admin/kit';
 import {
+    FormSection,
     formatUpdatedAt,
-    PanelHeader,
+    PreviewFrame,
     TextListEditor,
-    textareaClass,
 } from '@/components/admin/profile-form-kit';
 import type { ErrorMap } from '@/components/admin/profile-form-kit';
 import { ThumbnailUploader } from '@/components/admin/thumbnail-uploader';
-import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { cn } from '@/lib/utils';
 import {
     edit as jenjangEdit,
     update as jenjangUpdate,
@@ -63,7 +58,6 @@ export default function JenjangPendidikan({ units, tab, updated_at }: Props) {
         0,
     );
     const [activeIndex, setActiveIndex] = useState(initialIndex);
-    const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
     const { data, setData, post, processing, errors, isDirty, transform } =
         useForm<FormData>({ units });
@@ -82,7 +76,7 @@ export default function JenjangPendidikan({ units, tab, updated_at }: Props) {
     };
 
     const tabs = data.units.map((unit, index) => ({
-        key: `${unit.slug}-${index}`,
+        key: String(index),
         label: unit.level || unit.name,
         invalid: Object.keys(errorMap).some(
             (key) => key === 'units' || key.startsWith(`units.${index}.`),
@@ -123,303 +117,105 @@ export default function JenjangPendidikan({ units, tab, updated_at }: Props) {
         });
     };
 
-    const handleTabKeyDown = (
-        event: KeyboardEvent<HTMLButtonElement>,
-        index: number,
-    ) => {
-        let next = index;
-
-        if (event.key === 'ArrowRight') {
-            next = (index + 1) % tabs.length;
-        } else if (event.key === 'ArrowLeft') {
-            next = (index - 1 + tabs.length) % tabs.length;
-        } else if (event.key === 'Home') {
-            next = 0;
-        } else if (event.key === 'End') {
-            next = tabs.length - 1;
-        } else {
-            return;
-        }
-
-        event.preventDefault();
-        setActiveIndex(next);
-        tabRefs.current[next]?.focus();
-    };
-
     if (!activeUnit) {
         return null;
     }
 
-    const error = (field: string): string | undefined =>
-        errorMap[`units.${activeIndex}.${field}`];
-
-    const invalid = (field: string): boolean => Boolean(error(field));
+    /** Props shared by every plain text field of the active unit. */
+    const text = (
+        field:
+            | 'name'
+            | 'level'
+            | 'ages'
+            | 'tagline'
+            | 'description'
+            | 'address'
+            | 'phone'
+            | 'email'
+            | 'website'
+            | 'slug'
+            | 'photo_alt'
+            | 'caption',
+        label: string,
+        maxLength: number,
+    ) => ({
+        id: `unit-${field.replace('_', '-')}`,
+        label,
+        maxLength,
+        value: activeUnit[field] ?? '',
+        onChange: (value: string) =>
+            updateUnit(activeIndex, { [field]: value }),
+        error: errorMap[`units.${activeIndex}.${field}`],
+    });
 
     return (
         <>
             <Head title="Jenjang Pendidikan" />
 
-            <div className="mx-auto w-full max-w-6xl space-y-6 p-4 md:p-6">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div className="space-y-1.5">
-                        <p className="text-sm font-medium text-subtle">
-                            Profil Yayasan
-                        </p>
-                        <h1 className="font-display text-3xl tracking-tight text-heading">
-                            Jenjang Pendidikan
-                        </h1>
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-subtle">
-                            <p className="max-w-2xl">
-                                Kelola profil setiap jenjang: identitas, program
-                                khas, kontak, dan foto.
-                            </p>
-                            {updatedLabel && (
-                                <span className="text-xs">
-                                    Diperbarui {updatedLabel}
-                                </span>
-                            )}
-                            {isDirty && (
-                                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-400">
-                                    <span
-                                        aria-hidden="true"
-                                        className="size-1.5 rounded-full bg-current"
-                                    />
-                                    Belum disimpan
-                                </span>
-                            )}
-                        </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                        <Button asChild variant="outline">
-                            <a
-                                href={publicUnits().url}
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                <ExternalLink />
-                                Lihat halaman
-                            </a>
-                        </Button>
-                        <Button
-                            type="submit"
-                            form="jenjang-form"
-                            disabled={processing}
+            <AdminPage>
+                <PageHeader title="Jenjang Pendidikan">
+                    <Button asChild variant="outline" size="sm">
+                        <a
+                            href={publicUnits().url}
+                            target="_blank"
+                            rel="noreferrer"
                         >
-                            {processing ? (
-                                <Loader2 className="animate-spin" />
-                            ) : (
-                                <Save />
-                            )}
-                            {processing ? 'Menyimpan…' : 'Simpan perubahan'}
-                        </Button>
-                    </div>
-                </div>
+                            Lihat halaman
+                            <ExternalLink />
+                        </a>
+                    </Button>
+                </PageHeader>
 
-                <div className="rounded-xl border border-hairline bg-surface p-1.5">
-                    <div
-                        role="tablist"
-                        aria-label="Pilih jenjang pendidikan"
-                        className="flex gap-1 overflow-x-auto"
-                    >
-                        {tabs.map((item, index) => {
-                            const active = index === activeIndex;
+                <TabStrip
+                    label="Pilih jenjang pendidikan"
+                    items={tabs}
+                    active={String(activeIndex)}
+                    onChange={(key) => setActiveIndex(Number(key))}
+                />
 
-                            return (
-                                <button
-                                    key={item.key}
-                                    ref={(node) => {
-                                        tabRefs.current[index] = node;
-                                    }}
-                                    type="button"
-                                    role="tab"
-                                    id={`tab-${data.units[index].slug}`}
-                                    aria-selected={active}
-                                    aria-controls={`panel-${data.units[index].slug}`}
-                                    tabIndex={active ? 0 : -1}
-                                    onClick={() => setActiveIndex(index)}
-                                    onKeyDown={(event) =>
-                                        handleTabKeyDown(event, index)
-                                    }
-                                    className={cn(
-                                        'inline-flex shrink-0 items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40',
-                                        active
-                                            ? 'bg-primary text-primary-foreground shadow-sm'
-                                            : 'text-subtle hover:bg-surface-muted hover:text-heading',
-                                    )}
-                                >
-                                    <School className="size-4" />
-                                    {item.label}
-                                    {item.invalid && (
-                                        <AlertCircle
-                                            className="size-3.5 text-destructive"
-                                            aria-label="Ada isian yang perlu diperbaiki"
-                                        />
-                                    )}
-                                </button>
-                            );
-                        })}
-                    </div>
-                </div>
-
-                <form
-                    id="jenjang-form"
-                    onSubmit={submit}
-                    className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]"
-                >
-                    <div className="min-w-0">
+                <form onSubmit={submit} className="flex flex-1 flex-col gap-4">
+                    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_21rem]">
                         <div
-                            id={`panel-${activeUnit.slug}`}
+                            id={`panel-${activeIndex}`}
                             role="tabpanel"
-                            aria-labelledby={`tab-${activeUnit.slug}`}
-                            className="space-y-6 rounded-xl border border-hairline bg-surface p-5 md:p-6"
+                            aria-labelledby={`tab-${activeIndex}`}
+                            className="grid content-start gap-4"
                         >
-                            <PanelHeader
-                                icon={School}
-                                title={`Profil ${activeUnit.level || activeUnit.name}`}
-                                description="Identitas, program khas, kontak, dan foto jenjang."
-                            />
-
-                            <section className="space-y-4">
-                                <div>
-                                    <h3 className="text-sm font-semibold text-heading">
-                                        Identitas
-                                    </h3>
-                                    <p className="mt-0.5 text-xs text-subtle">
-                                        Nama, rentang usia, dan deskripsi
-                                        singkat jenjang.
-                                    </p>
+                            <FormSection title="Identitas">
+                                <div className="grid gap-4 sm:grid-cols-4">
+                                    <TextField
+                                        {...text('name', 'Nama jenjang', 150)}
+                                        placeholder="PAUD Terpadu Putra Harapan"
+                                        className="sm:col-span-2"
+                                    />
+                                    <TextField
+                                        {...text('level', 'Label', 50)}
+                                        placeholder="PAUD"
+                                    />
+                                    <TextField
+                                        {...text('ages', 'Rentang usia', 100)}
+                                        placeholder="3–6 tahun"
+                                    />
+                                    <TextField
+                                        {...text('tagline', 'Tagline', 200)}
+                                        placeholder="Bermain dengan arah, bertumbuh dengan adab."
+                                        className="sm:col-span-4"
+                                    />
+                                    <TextField
+                                        {...text(
+                                            'description',
+                                            'Deskripsi',
+                                            2000,
+                                        )}
+                                        rows={3}
+                                        showCount
+                                        placeholder="Ceritakan cara jenjang ini mendampingi siswa…"
+                                        className="sm:col-span-4"
+                                    />
                                 </div>
+                            </FormSection>
 
-                                <div className="grid gap-4 sm:grid-cols-2">
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="unit-name">
-                                            Nama jenjang
-                                        </Label>
-                                        <Input
-                                            id="unit-name"
-                                            value={activeUnit.name}
-                                            onChange={(event) =>
-                                                updateUnit(activeIndex, {
-                                                    name: event.target.value,
-                                                })
-                                            }
-                                            placeholder="PAUD Terpadu Putra Harapan"
-                                            maxLength={150}
-                                            aria-invalid={invalid('name')}
-                                        />
-                                        <InputError message={error('name')} />
-                                    </div>
-
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="unit-level">
-                                            Label jenjang
-                                        </Label>
-                                        <Input
-                                            id="unit-level"
-                                            value={activeUnit.level}
-                                            onChange={(event) =>
-                                                updateUnit(activeIndex, {
-                                                    level: event.target.value,
-                                                })
-                                            }
-                                            placeholder="PAUD"
-                                            maxLength={50}
-                                            aria-invalid={invalid('level')}
-                                        />
-                                        <InputError message={error('level')} />
-                                    </div>
-
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="unit-ages">
-                                            Rentang usia
-                                        </Label>
-                                        <Input
-                                            id="unit-ages"
-                                            value={activeUnit.ages}
-                                            onChange={(event) =>
-                                                updateUnit(activeIndex, {
-                                                    ages: event.target.value,
-                                                })
-                                            }
-                                            placeholder="3–6 tahun"
-                                            maxLength={100}
-                                            aria-invalid={invalid('ages')}
-                                        />
-                                        <InputError message={error('ages')} />
-                                    </div>
-
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="unit-tagline">
-                                            Tagline
-                                        </Label>
-                                        <Input
-                                            id="unit-tagline"
-                                            value={activeUnit.tagline}
-                                            onChange={(event) =>
-                                                updateUnit(activeIndex, {
-                                                    tagline: event.target.value,
-                                                })
-                                            }
-                                            placeholder="Bermain dengan arah, bertumbuh dengan adab."
-                                            maxLength={200}
-                                            aria-invalid={invalid('tagline')}
-                                        />
-                                        <InputError
-                                            message={error('tagline')}
-                                        />
-                                    </div>
-
-                                    <div className="grid gap-2 sm:col-span-2">
-                                        <Label htmlFor="unit-description">
-                                            Deskripsi
-                                        </Label>
-                                        <textarea
-                                            id="unit-description"
-                                            value={activeUnit.description}
-                                            onChange={(event) =>
-                                                updateUnit(activeIndex, {
-                                                    description:
-                                                        event.target.value,
-                                                })
-                                            }
-                                            rows={4}
-                                            maxLength={2000}
-                                            placeholder="Ceritakan cara jenjang ini mendampingi siswa…"
-                                            aria-invalid={invalid(
-                                                'description',
-                                            )}
-                                            className={cn(
-                                                textareaClass,
-                                                invalid('description') &&
-                                                    'border-destructive',
-                                            )}
-                                        />
-                                        <div className="flex justify-between text-xs text-subtle">
-                                            <span>
-                                                Tampil di kartu jenjang dan
-                                                halaman unit.
-                                            </span>
-                                            <span>
-                                                {activeUnit.description.length}
-                                                /2000
-                                            </span>
-                                        </div>
-                                        <InputError
-                                            message={error('description')}
-                                        />
-                                    </div>
-                                </div>
-                            </section>
-
-                            <section className="space-y-3 border-t border-hairline pt-6">
-                                <div>
-                                    <Label>Program khas</Label>
-                                    <p className="mt-1 text-xs text-subtle">
-                                        Ditampilkan sebagai daftar butir di
-                                        halaman jenjang dan beranda.
-                                    </p>
-                                </div>
+                            <FormSection title="Program khas">
                                 <TextListEditor
                                     items={activeUnit.programs}
                                     onChange={(items) =>
@@ -430,7 +226,6 @@ export default function JenjangPendidikan({ units, tab, updated_at }: Props) {
                                     itemLabel="Program khas"
                                     placeholder="Sentra bermain dan motorik"
                                     addLabel="Tambah program khas"
-                                    bullet
                                     idPrefix={`unit-program-${activeIndex}`}
                                     errorMap={errorMap}
                                     errorPrefix={`units.${activeIndex}.programs`}
@@ -440,141 +235,49 @@ export default function JenjangPendidikan({ units, tab, updated_at }: Props) {
                                         ]
                                     }
                                 />
-                            </section>
+                            </FormSection>
 
-                            <section className="space-y-4 border-t border-hairline pt-6">
-                                <div>
-                                    <h3 className="text-sm font-semibold text-heading">
-                                        Kontak &amp; tautan
-                                    </h3>
-                                    <p className="mt-0.5 text-xs text-subtle">
-                                        Tampil di halaman jenjang dan halaman
-                                        kontak.
-                                    </p>
-                                </div>
-
+                            <FormSection
+                                title="Kontak"
+                                description="Tampil di halaman jenjang dan halaman kontak."
+                            >
                                 <div className="grid gap-4 sm:grid-cols-2">
-                                    <div className="grid gap-2 sm:col-span-2">
-                                        <Label htmlFor="unit-address">
-                                            Alamat
-                                        </Label>
-                                        <Input
-                                            id="unit-address"
-                                            value={activeUnit.address ?? ''}
-                                            onChange={(event) =>
-                                                updateUnit(activeIndex, {
-                                                    address: event.target.value,
-                                                })
-                                            }
-                                            placeholder="Jl. Pasiraja No. 22, Bantarsoka, Purwokerto Barat"
-                                            maxLength={255}
-                                            aria-invalid={invalid('address')}
-                                        />
-                                        <InputError
-                                            message={error('address')}
-                                        />
-                                    </div>
-
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="unit-phone">
-                                            Telepon
-                                        </Label>
-                                        <Input
-                                            id="unit-phone"
-                                            value={activeUnit.phone ?? ''}
-                                            onChange={(event) =>
-                                                updateUnit(activeIndex, {
-                                                    phone: event.target.value,
-                                                })
-                                            }
-                                            placeholder="(0281) 433 237"
-                                            maxLength={100}
-                                            aria-invalid={invalid('phone')}
-                                        />
-                                        <InputError message={error('phone')} />
-                                    </div>
-
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="unit-email">
-                                            Email
-                                        </Label>
-                                        <Input
-                                            id="unit-email"
-                                            type="email"
-                                            value={activeUnit.email ?? ''}
-                                            onChange={(event) =>
-                                                updateUnit(activeIndex, {
-                                                    email: event.target.value,
-                                                })
-                                            }
-                                            placeholder="unit@putra-harapan.sch.id"
-                                            maxLength={150}
-                                            aria-invalid={invalid('email')}
-                                        />
-                                        <InputError message={error('email')} />
-                                    </div>
-
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="unit-website">
-                                            Situs web
-                                        </Label>
-                                        <Input
-                                            id="unit-website"
-                                            type="url"
-                                            value={activeUnit.website ?? ''}
-                                            onChange={(event) =>
-                                                updateUnit(activeIndex, {
-                                                    website: event.target.value,
-                                                })
-                                            }
-                                            placeholder="https://paud.putra-harapan.sch.id"
-                                            maxLength={255}
-                                            aria-invalid={invalid('website')}
-                                        />
-                                        <InputError
-                                            message={error('website')}
-                                        />
-                                    </div>
-
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="unit-slug">Slug</Label>
-                                        <Input
-                                            id="unit-slug"
-                                            value={activeUnit.slug}
-                                            onChange={(event) =>
-                                                updateUnit(activeIndex, {
-                                                    slug: event.target.value,
-                                                })
-                                            }
-                                            placeholder="paud"
-                                            maxLength={100}
-                                            aria-invalid={invalid('slug')}
-                                        />
-                                        <p className="text-xs text-subtle">
-                                            Penanda bagian (#{activeUnit.slug})
-                                            pada tautan halaman.
-                                        </p>
-                                        <InputError message={error('slug')} />
-                                    </div>
+                                    <TextField
+                                        {...text('address', 'Alamat', 255)}
+                                        placeholder="Jl. Pasiraja No. 22, Bantarsoka, Purwokerto Barat"
+                                        className="sm:col-span-2"
+                                    />
+                                    <TextField
+                                        {...text('phone', 'Telepon', 100)}
+                                        placeholder="(0281) 433 237"
+                                    />
+                                    <TextField
+                                        {...text('email', 'Email', 150)}
+                                        type="email"
+                                        placeholder="unit@putra-harapan.sch.id"
+                                    />
+                                    <TextField
+                                        {...text('website', 'Situs web', 255)}
+                                        type="url"
+                                        placeholder="https://paud.putra-harapan.sch.id"
+                                    />
+                                    <TextField
+                                        {...text('slug', 'Slug', 100)}
+                                        placeholder="paud"
+                                        hint={`Penanda #${activeUnit.slug} di tautan halaman.`}
+                                    />
                                 </div>
-                            </section>
+                            </FormSection>
 
-                            <section className="space-y-4 border-t border-hairline pt-6">
-                                <div>
-                                    <h3 className="text-sm font-semibold text-heading">
-                                        Foto jenjang
-                                    </h3>
-                                    <p className="mt-0.5 text-xs text-subtle">
-                                        Tampil di kartu beranda, pemilih
-                                        jenjang, dan halaman unit. Rasio 4:3.
-                                    </p>
-                                </div>
-
+                            <FormSection title="Foto">
                                 <ThumbnailUploader
                                     key={activeIndex}
                                     name={`units.${activeIndex}.photo`}
+                                    label="Unggah foto jenjang"
                                     initialUrl={activeUnit.photo_url}
-                                    error={error('photo')}
+                                    error={
+                                        errorMap[`units.${activeIndex}.photo`]
+                                    }
                                     onChange={(file) =>
                                         updateUnit(activeIndex, {
                                             photo: file,
@@ -582,87 +285,40 @@ export default function JenjangPendidikan({ units, tab, updated_at }: Props) {
                                         })
                                     }
                                 />
-
                                 <div className="grid gap-4 sm:grid-cols-2">
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="unit-photo-alt">
-                                            Teks alternatif
-                                        </Label>
-                                        <Input
-                                            id="unit-photo-alt"
-                                            value={activeUnit.photo_alt ?? ''}
-                                            onChange={(event) =>
-                                                updateUnit(activeIndex, {
-                                                    photo_alt:
-                                                        event.target.value,
-                                                })
-                                            }
-                                            placeholder="Deskripsi singkat foto"
-                                            maxLength={255}
-                                            aria-invalid={invalid('photo_alt')}
-                                        />
-                                        <InputError
-                                            message={error('photo_alt')}
-                                        />
-                                    </div>
-
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="unit-caption">
-                                            Keterangan foto
-                                        </Label>
-                                        <Input
-                                            id="unit-caption"
-                                            value={activeUnit.caption ?? ''}
-                                            onChange={(event) =>
-                                                updateUnit(activeIndex, {
-                                                    caption: event.target.value,
-                                                })
-                                            }
-                                            placeholder="Kegiatan luar kelas di lingkungan Putra Harapan."
-                                            maxLength={255}
-                                            aria-invalid={invalid('caption')}
-                                        />
-                                        <InputError
-                                            message={error('caption')}
-                                        />
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-                    </div>
-
-                    <aside className="lg:sticky lg:top-6 lg:self-start">
-                        <Preview unit={activeUnit} />
-                    </aside>
-
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4 lg:col-span-2">
-                        <p className="inline-flex items-center gap-1.5 text-xs text-subtle">
-                            {isDirty ? (
-                                <>
-                                    <span
-                                        aria-hidden="true"
-                                        className="size-1.5 rounded-full bg-amber-500"
+                                    <TextField
+                                        {...text(
+                                            'photo_alt',
+                                            'Teks alternatif',
+                                            255,
+                                        )}
+                                        placeholder="Deskripsi singkat foto"
                                     />
-                                    Ada perubahan yang belum disimpan.
-                                </>
-                            ) : (
-                                <>
-                                    <Check className="size-3.5 text-emerald-500" />
-                                    Semua perubahan sudah tersimpan.
-                                </>
-                            )}
-                        </p>
-                        <Button type="submit" disabled={processing}>
-                            {processing ? (
-                                <Loader2 className="animate-spin" />
-                            ) : (
-                                <Save />
-                            )}
-                            {processing ? 'Menyimpan…' : 'Simpan perubahan'}
-                        </Button>
+                                    <TextField
+                                        {...text(
+                                            'caption',
+                                            'Keterangan foto',
+                                            255,
+                                        )}
+                                        placeholder="Kegiatan luar kelas di lingkungan Putra Harapan."
+                                    />
+                                </div>
+                            </FormSection>
+                        </div>
+
+                        <Preview unit={activeUnit} />
                     </div>
+
+                    <SaveBar
+                        isDirty={isDirty}
+                        processing={processing}
+                        savedNote={
+                            updatedLabel &&
+                            `Terakhir diperbarui ${updatedLabel}`
+                        }
+                    />
                 </form>
-            </div>
+            </AdminPage>
         </>
     );
 }
@@ -672,87 +328,53 @@ JenjangPendidikan.layout = {
 };
 
 function Preview({ unit }: { unit: AdminUnit }) {
-    const contactRows = [
-        { label: 'Alamat', value: unit.address },
-        { label: 'Telepon', value: unit.phone },
-        { label: 'Email', value: unit.email },
-        { label: 'Situs', value: unit.website },
-    ].filter((row) => Boolean(row.value));
+    const programs = unit.programs.filter((program) => program.trim() !== '');
+    const contacts = [
+        unit.address,
+        unit.phone,
+        unit.email,
+        unit.website,
+    ].filter(Boolean);
 
     return (
-        <div className="overflow-hidden rounded-xl border border-hairline bg-surface">
-            <div className="flex items-center justify-between gap-2 border-b border-hairline px-4 py-2.5">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-subtle">
-                    <Eye className="size-3.5" />
-                    Pratinjau portal
-                </span>
-                <span className="text-xs text-subtle">
-                    /unit-pendidikan#{unit.slug}
-                </span>
-            </div>
-
-            <div className="portal max-h-[calc(100vh-14rem)] overflow-y-auto">
-                <div className="bg-bone p-6 text-ink">
-                    {unit.photo_url ? (
-                        <img
-                            src={unit.photo_url}
-                            alt={unit.photo_alt ?? ''}
-                            className="aspect-[4/3] w-full rounded-2xl object-cover"
-                        />
-                    ) : (
-                        <div className="flex aspect-[4/3] w-full items-center justify-center rounded-2xl bg-sand/60 text-xs text-ink/50">
-                            Belum ada foto
-                        </div>
-                    )}
-
-                    <h3 className="mt-4 font-display text-2xl leading-tight tracking-tight">
+        <PreviewFrame path={`${publicUnits().url}#${unit.slug}`}>
+            {unit.photo_url && (
+                <img
+                    src={unit.photo_url}
+                    alt={unit.photo_alt ?? ''}
+                    className="aspect-[4/3] w-full object-cover"
+                />
+            )}
+            <div className="space-y-3 p-5">
+                <div>
+                    <p className="font-semibold text-laut">
+                        {[unit.level, unit.ages]
+                            .filter((part) => part.trim() !== '')
+                            .join(', ')}
+                    </p>
+                    <h3 className="font-kufi text-xl leading-tight font-bold">
                         {unit.name || 'Nama jenjang'}
                     </h3>
-                    <p className="mt-1 text-xs text-moss">
-                        {[unit.ages, unit.tagline]
-                            .filter((part) => part.trim() !== '')
-                            .join(' · ')}
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-ink/75">
-                        {unit.description}
-                    </p>
-
-                    {unit.programs.filter((program) => program.trim() !== '')
-                        .length > 0 && (
-                        <>
-                            <p className="mt-4 text-xs font-medium text-ink">
-                                Program khas
-                            </p>
-                            <ul className="mt-2 grid gap-1.5 text-xs text-ink/75">
-                                {unit.programs
-                                    .filter((program) => program.trim() !== '')
-                                    .map((program, index) => (
-                                        <li key={index} className="flex gap-2">
-                                            <span
-                                                aria-hidden="true"
-                                                className="ring-bullet mt-1.5"
-                                            />
-                                            {program}
-                                        </li>
-                                    ))}
-                            </ul>
-                        </>
-                    )}
-
-                    {contactRows.length > 0 && (
-                        <dl className="mt-4 space-y-2 text-xs">
-                            {contactRows.map((row) => (
-                                <div key={row.label}>
-                                    <dt className="text-ink/50">{row.label}</dt>
-                                    <dd className="break-words text-ink/80">
-                                        {row.value}
-                                    </dd>
-                                </div>
-                            ))}
-                        </dl>
-                    )}
                 </div>
+                <p className="font-semibold">{unit.tagline}</p>
+                <p>{unit.description}</p>
+                {programs.length > 0 && (
+                    <ul className="list-disc space-y-1 pl-5 marker:text-kunyit-tua">
+                        {programs.map((program, index) => (
+                            <li key={index}>{program}</li>
+                        ))}
+                    </ul>
+                )}
+                {contacts.length > 0 && (
+                    <div className="border-t-2 border-nila pt-3">
+                        {contacts.map((contact, index) => (
+                            <p key={index} className="break-words">
+                                {contact}
+                            </p>
+                        ))}
+                    </div>
+                )}
             </div>
-        </div>
+        </PreviewFrame>
     );
 }

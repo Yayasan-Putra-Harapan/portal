@@ -1,5 +1,6 @@
 import { Head } from '@inertiajs/react';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { redirect as ssoRedirect } from '@/routes/sso';
 
 type Props = {
     status?: string;
@@ -11,56 +12,44 @@ export default function Login({ status, errors }: Props) {
         <>
             <Head title="Masuk Admin" />
 
-            <div className="flex flex-col gap-6">
-                <div className="grid gap-2 text-center">
-                    <div className="mx-auto mb-1 flex size-12 items-center justify-center rounded-xl bg-forest/10 text-forest ring-1 ring-forest/15">
-                        <ShieldCheck className="size-6" />
-                    </div>
-                    <h1 className="text-2xl font-semibold tracking-tight text-ink">
-                        Masuk ke Panel Admin
-                    </h1>
-                    <p className="text-sm text-pretty text-muted-foreground">
-                        Gunakan akun Yayasan Anda melalui Single Sign-On. Hanya
-                        administrator yang dapat mengakses panel ini.
-                    </p>
-                </div>
+            <h1 className="font-kufi text-3xl leading-tight font-bold tracking-tight">
+                Masuk ke panel admin
+            </h1>
+            <p className="mt-3 text-base leading-relaxed">
+                Gunakan akun yayasan Anda. Panel ini khusus administrator.
+            </p>
 
-                {status && (
-                    <div className="rounded-lg border border-forest/15 bg-forest/5 px-4 py-3 text-center text-sm font-medium text-forest">
-                        {status}
-                    </div>
-                )}
-
-                {errors?.sso && (
-                    <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/40 dark:bg-red-950/40 dark:text-red-300">
-                        {errors.sso}
-                    </div>
-                )}
-
-                <SsoButton />
-
-                <p className="text-center text-xs leading-relaxed text-muted-foreground">
-                    Akun dikelola di Master Data. Hubungi administrator yayasan
-                    jika Anda tidak memiliki akses.
+            {status && (
+                <p
+                    role="status"
+                    className="mt-5 rounded-lg bg-awan px-4 py-3 text-sm font-medium"
+                >
+                    {status}
                 </p>
-            </div>
-        </>
-    );
-}
+            )}
 
-function SsoButton() {
-    return (
-        <a href="/auth/sso/redirect" className="block">
-            <button
-                type="button"
+            {errors?.sso && (
+                <p
+                    role="alert"
+                    className="mt-5 rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+                >
+                    {errors.sso}
+                </p>
+            )}
+
+            <a
+                href={ssoRedirect.url()}
                 data-test="sso-login-button"
-                className="group flex w-full items-center justify-center gap-2 rounded-lg bg-forest px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-forest-deep focus-visible:ring-2 focus-visible:ring-forest/40 focus-visible:outline-none"
+                className="mt-7 flex items-center justify-between rounded-xl bg-laut px-5 py-3.5 text-base font-semibold text-white transition-colors outline-none hover:bg-nila focus-visible:ring-4 focus-visible:ring-langit"
             >
-                <ShieldCheck className="size-4" />
                 Masuk dengan SSO
-                <ArrowRight className="ml-auto size-4 opacity-70 transition-transform group-hover:translate-x-0.5" />
-            </button>
-        </a>
+                <ArrowRight className="size-5" aria-hidden="true" />
+            </a>
+
+            <p className="mt-5 text-sm leading-relaxed text-nila/80">
+                Belum punya akses? Hubungi administrator yayasan.
+            </p>
+        </>
     );
 }
 

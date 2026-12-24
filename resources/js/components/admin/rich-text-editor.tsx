@@ -58,7 +58,7 @@ function ToolbarButton({
             disabled={disabled}
             onClick={onClick}
             className={
-                'flex size-9 items-center justify-center rounded-md text-body/70 transition-colors hover:bg-surface-strong disabled:opacity-40 ' +
+                'flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-surface-strong disabled:opacity-40 ' +
                 (active ? 'bg-surface-strong text-primary' : '')
             }
         >
@@ -68,7 +68,7 @@ function ToolbarButton({
 }
 
 function Divider() {
-    return <span className="mx-1 h-6 w-px bg-hairline" aria-hidden="true" />;
+    return <span className="mx-1 h-5 w-px bg-hairline" aria-hidden="true" />;
 }
 
 export function RichTextEditor({
@@ -175,7 +175,7 @@ export function RichTextEditor({
     };
 
     return (
-        <div className="tiptap-editor overflow-hidden rounded-lg border border-hairline bg-surface">
+        <div className="tiptap-editor overflow-hidden rounded-md border border-input bg-card focus-within:border-ring">
             <input
                 ref={hiddenRef}
                 type="hidden"
@@ -194,7 +194,7 @@ export function RichTextEditor({
                 }}
             />
 
-            <div className="flex flex-wrap items-center gap-0.5 border-b border-hairline bg-surface-muted px-2 py-1.5">
+            <div className="flex flex-wrap items-center gap-0.5 border-b border-hairline bg-muted px-1.5 py-1">
                 <ToolbarButton
                     editor={editor}
                     label="Tebal"
@@ -382,7 +382,7 @@ export function RichTextEditor({
                     <button
                         type="button"
                         onClick={applyLink}
-                        className="rounded-md bg-forest px-3 py-1.5 text-sm font-medium text-white"
+                        className="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
                     >
                         Terapkan
                     </button>

@@ -23,20 +23,18 @@ export default function Profile() {
         <>
             <Head title="Profil" />
 
-            <h1 className="sr-only">Profil</h1>
-
-            <div className="space-y-6">
+            <div className="space-y-3">
                 <Heading
                     variant="small"
                     title="Profil"
-                    description="Data akun Anda disinkronkan dari Single Sign-On yayasan"
+                    description="Data akun dari Single Sign-On yayasan."
                 />
 
-                <dl className="space-y-4">
+                <dl className="divide-y divide-border rounded-lg border border-border">
                     {rows.map((row) => (
                         <div
                             key={row.label}
-                            className="grid gap-1 border-b pb-4 last:border-0"
+                            className="grid grid-cols-[6rem_1fr] gap-2 px-4 py-2.5"
                         >
                             <dt className="text-sm text-muted-foreground">
                                 {row.label}
@@ -49,9 +47,8 @@ export default function Profile() {
                 </dl>
 
                 <p className="text-sm text-muted-foreground">
-                    Ingin mengubah nama atau email? Hubungi administrator
-                    yayasan. Perubahan di sini akan tertimpa data Master Data
-                    saat Anda masuk berikutnya.
+                    Untuk mengubah nama atau email, hubungi administrator
+                    yayasan.
                 </p>
             </div>
         </>

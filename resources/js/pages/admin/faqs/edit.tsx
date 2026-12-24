@@ -1,5 +1,6 @@
 import { ContentEditPage } from '@/components/admin/content-pages';
 import { faqConfig } from '@/components/admin/content-config';
+import { index } from '@/routes/admin/faqs';
 
 export default function Edit(props: {
     record: Parameters<typeof ContentEditPage>[0]['record'];
@@ -18,3 +19,10 @@ export default function Edit(props: {
         />
     );
 }
+
+Edit.layout = {
+    breadcrumbs: [
+        { title: 'FAQ Chatbot', href: index() },
+        { title: 'Edit', href: index() },
+    ],
+};
