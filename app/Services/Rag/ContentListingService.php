@@ -82,7 +82,7 @@ class ContentListingService
     }
 
     /**
-     * @return Builder<covariant Model>
+     * @return Builder<covariant Model&IndexableContent>
      */
     private function query(ContentType $type): Builder
     {

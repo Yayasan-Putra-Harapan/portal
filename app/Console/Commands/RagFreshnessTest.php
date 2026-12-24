@@ -86,6 +86,10 @@ class RagFreshnessTest extends Command
         $rows = [];
 
         foreach ($results as $operation => $latencies) {
+            if ($latencies === []) {
+                continue;
+            }
+
             $rows[] = [
                 'operasi' => $operation,
                 'n' => count($latencies),

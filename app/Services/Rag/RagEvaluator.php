@@ -25,7 +25,8 @@ class RagEvaluator
      */
     public function inScopeQuestions(string $datasetPath): Collection
     {
-        $questions = json_decode((string) file_get_contents($datasetPath), true)['questions'] ?? [];
+        $dataset = json_decode((string) file_get_contents($datasetPath), true);
+        $questions = is_array($dataset['questions'] ?? null) ? $dataset['questions'] : [];
 
         return collect($questions)->where('type', 'in-scope')->values();
     }
@@ -64,10 +65,15 @@ class RagEvaluator
     public function keyPrefixes(): Collection
     {
         return $this->allContents()->mapWithKeys(
-            fn (IndexableContent $content): array => [
-                (string) $content->getAttribute('slug') => "{$content->ragCategory()}_{$content->getKey()}_",
+            fn (IndexableContent&Model $content): array => [
+                (string) $content->getAttribute('slug') => $this->keyPrefix($content),
             ],
         );
+    }
+
+    private function keyPrefix(IndexableContent&Model $content): string
+    {
+        return "{$content->ragCategory()}_{$content->getKey()}_";
     }
 
     /**
@@ -118,6 +124,7 @@ class RagEvaluator
     }
 
     /**
+     * @param  array<int, float>  $values
      * @return array{avg: float, median: float, p95: float}
      */
     public function latencyStats(array $values): array

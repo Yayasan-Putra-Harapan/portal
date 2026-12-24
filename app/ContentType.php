@@ -4,7 +4,6 @@ namespace App;
 
 use App\Models\AgendaEvent;
 use App\Models\Announcement;
-use App\Models\Concerns\IndexableContent;
 use App\Models\Faq;
 use App\Models\News;
 use App\Models\ProfilePage;
@@ -68,7 +67,7 @@ enum ContentType: string
     /**
      * Fully qualified Eloquent model handling this content type.
      *
-     * @return class-string<IndexableContent&Model>
+     * @return class-string<News>|class-string<Announcement>|class-string<AgendaEvent>|class-string<Program>|class-string<ProfilePage>|class-string<Faq>
      */
     public function model(): string
     {

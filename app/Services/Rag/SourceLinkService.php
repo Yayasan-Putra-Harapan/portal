@@ -3,8 +3,6 @@
 namespace App\Services\Rag;
 
 use App\ContentType;
-use App\Models\Concerns\IndexableContent;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 /**
@@ -25,14 +23,13 @@ class SourceLinkService
     {
         $best = (float) ($hits[0]['score'] ?? 0);
 
-        return collect($hits)
+        return array_values(collect($hits)
             ->filter(fn (array $hit): bool => $best - (float) ($hit['score'] ?? 0) <= self::SCORE_WINDOW)
             ->map(fn (array $hit): ?array => $this->link((string) ($hit['payload']['deterministic_key'] ?? '')))
             ->filter()
             ->unique('url')
             ->take(self::LIMIT)
-            ->values()
-            ->all();
+            ->all());
     }
 
     /**
@@ -49,8 +46,12 @@ class SourceLinkService
         }
 
         $type = ContentType::tryFrom($matches[1]);
-        /** @var (Model&IndexableContent)|null $record */
-        $record = $type?->model()::query()->published()->find((int) $matches[2]);
+
+        if ($type === null) {
+            return null;
+        }
+
+        $record = $type->model()::query()->published()->find((int) $matches[2]);
 
         if ($record === null) {
             return null;

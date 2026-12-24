@@ -51,7 +51,7 @@ class DashboardController extends Controller
 
         foreach ($counts as $count) {
             foreach ($indexing as $status => $value) {
-                $indexing[$status] = $value + (int) ($count['indexing'][$status] ?? 0);
+                $indexing[$status] = $value + $count['indexing'][$status];
             }
         }
 
@@ -229,7 +229,7 @@ class DashboardController extends Controller
 
             $days[$date->toDateString()] = [
                 'date' => $date->toDateString(),
-                'label' => $date->locale('id')->translatedFormat('D'),
+                'label' => $date->settings(['locale' => 'id'])->translatedFormat('D'),
                 'chats' => 0,
                 'indexing' => 0,
             ];
@@ -240,9 +240,9 @@ class DashboardController extends Controller
             ->get(['operation_type', 'created_at']);
 
         foreach ($logs as $log) {
-            $key = $log->created_at?->toDateString();
+            $key = $log->created_at->toDateString();
 
-            if ($key === null || ! isset($days[$key])) {
+            if (! isset($days[$key])) {
                 continue;
             }
 

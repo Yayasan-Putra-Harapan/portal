@@ -19,7 +19,7 @@ use Illuminate\Support\Carbon;
  * @property float|null $vector_db_ms
  * @property float|null $llm_generation_ms
  * @property float $total_latency_ms
- * @property array|null $retrieved_keys
+ * @property array<int, string>|null $retrieved_keys
  * @property Carbon $created_at
  */
 #[Fillable(['operation_type', 'reference_id', 'chunk_size_config', 'top_k_config', 'preprocess_ms', 'embedding_ms', 'vector_db_ms', 'llm_generation_ms', 'total_latency_ms', 'retrieved_keys'])]

@@ -49,13 +49,13 @@ class RagOrchestratorService
             ['key' => 'published_at_ts', 'range' => ['lte' => $now]],
             ['key' => 'expires_at_ts', 'range' => ['gt' => $now]],
         ];
-        $hits = collect($this->listing->hitsFor($question));
+        $hits = $this->listing->hitsFor($question);
 
         foreach ($queryVectors as $queryVector) {
-            $hits = $hits->concat($this->qdrant->searchTopK($queryVector, (int) config('rag.top_k'), $filter));
+            $hits = [...$hits, ...$this->qdrant->searchTopK($queryVector, (int) config('rag.top_k'), $filter)];
         }
 
-        $hits = $hits
+        $hits = collect($hits)
             ->sortByDesc(fn (array $hit): float => (float) ($hit['score'] ?? 0))
             ->unique(fn (array $hit): string => (string) ($hit['payload']['deterministic_key'] ?? $hit['id'] ?? ''))
             ->values()

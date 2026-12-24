@@ -5,6 +5,7 @@
 **Goal:** Memindahkan sumber konten halaman publik (berita/pengumuman, galeri, agenda) ke API publik Modul Humas, serta menambah fitur unit, kritik & saran, dan survei — tanpa mematahkan pipeline RAG (inti skripsi).
 
 **Architecture (usulan default, dapat diubah):**
+
 - Satu `HumasClient` server-side (pola sama dengan `MdmClient`): `Http` + cache + retry, **tidak pernah melempar**, fallback ke DB lokal bila Humas mati.
 - `PortalController` membaca dari `HumasClient`; bentuk payload ke React **dipertahankan identik** dengan sekarang → komponen publik minim perubahan.
 - Pipeline RAG tetap utuh: `humas:sync` menarik publikasi/agenda ke tabel lokal lalu `SyncContentVectorJob` dijalankan seperti biasa. Jadi "dynamic vector indexing" tetap ada, pemicunya kini sinkronisasi Humas (bukan simpan admin).
@@ -15,12 +16,12 @@
 
 ## Keputusan yang perlu dikonfirmasi (default dipakai bila tidak ada balasan)
 
-| Isu | Default yang dipakai | Alternatif |
-|---|---|---|
-| Sumber konten publik | Humas API (server-side) | Client-side (butuh CORS_ALLOWED_ORIGINS) |
-| Admin CMS lokal | **Tetap**, jadi mirror/manual override | Dipensiunkan |
-| RAG | **Tetap**, diisi `humas:sync` → job indeks | Indeks langsung dari payload Humas |
-| Fitur baru | units + kritik & saran + survei | Hanya ganti konten |
+| Isu                  | Default yang dipakai                       | Alternatif                               |
+| -------------------- | ------------------------------------------ | ---------------------------------------- |
+| Sumber konten publik | Humas API (server-side)                    | Client-side (butuh CORS_ALLOWED_ORIGINS) |
+| Admin CMS lokal      | **Tetap**, jadi mirror/manual override     | Dipensiunkan                             |
+| RAG                  | **Tetap**, diisi `humas:sync` → job indeks | Indeks langsung dari payload Humas       |
+| Fitur baru           | units + kritik & saran + survei            | Hanya ganti konten                       |
 
 Bila memilih "admin dipensiunkan" atau "RAG indeks langsung", hanya Phase 5 yang berubah — sisanya sama.
 
@@ -28,16 +29,16 @@ Bila memilih "admin dipensiunkan" atau "RAG indeks langsung", hanya Phase 5 yang
 
 ## Peta Endpoint → Portal
 
-| Endpoint Humas | Dipakai untuk | Field → payload portal |
-|---|---|---|
-| `GET /api/public/units` | filter unit, dropdown form | `id, kode_unit, nama_unit, jenjang` |
-| `GET /api/public/publikasi` | beranda, daftar berita, pengumuman | `judul_publikasi→title, slug, isi_publikasi→body, gambar_url→image, published_at→date, jenis_publikasi→category, penulis, label_unit→unit` |
-| `GET /api/public/publikasi/{slug\|id}` | detail berita/pengumuman | idem + `body_html` |
-| `GET /api/public/galeri` | halaman galeri + beranda | `gambar_url→src`, `judul_publikasi→alt` |
-| `GET /api/public/agenda` | halaman agenda + beranda | `nama_kegiatan→title, tanggal_mulai→date, waktu_kegiatan→time, lokasi_kegiatan→location, label_unit→unit, tujuan/deskripsi→description` |
-| `POST /api/public/masukan` | form Kritik & Saran | body: `nama_pengirim, kontak_pengirim, unit_id, jenis_masukan, judul_masukan, isi_masukan` |
-| `GET /api/public/survei` | daftar survei aktif | `id, judul, pertanyaan[]` |
-| `POST /api/public/survei/{id}/respon` | kirim jawaban | `nama_responden (min 3, bukan "Anonim"), peran_responden, kontak_responden, jawaban{}` |
+| Endpoint Humas                         | Dipakai untuk                      | Field → payload portal                                                                                                                     |
+| -------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET /api/public/units`                | filter unit, dropdown form         | `id, kode_unit, nama_unit, jenjang`                                                                                                        |
+| `GET /api/public/publikasi`            | beranda, daftar berita, pengumuman | `judul_publikasi→title, slug, isi_publikasi→body, gambar_url→image, published_at→date, jenis_publikasi→category, penulis, label_unit→unit` |
+| `GET /api/public/publikasi/{slug\|id}` | detail berita/pengumuman           | idem + `body_html`                                                                                                                         |
+| `GET /api/public/galeri`               | halaman galeri + beranda           | `gambar_url→src`, `judul_publikasi→alt`                                                                                                    |
+| `GET /api/public/agenda`               | halaman agenda + beranda           | `nama_kegiatan→title, tanggal_mulai→date, waktu_kegiatan→time, lokasi_kegiatan→location, label_unit→unit, tujuan/deskripsi→description`    |
+| `POST /api/public/masukan`             | form Kritik & Saran                | body: `nama_pengirim, kontak_pengirim, unit_id, jenis_masukan, judul_masukan, isi_masukan`                                                 |
+| `GET /api/public/survei`               | daftar survei aktif                | `id, judul, pertanyaan[]`                                                                                                                  |
+| `POST /api/public/survei/{id}/respon`  | kirim jawaban                      | `nama_responden (min 3, bukan "Anonim"), peran_responden, kontak_responden, jawaban{}`                                                     |
 
 Catatan: autentikasi tidak ada (publik), rate-limit 60/menit → wajib cache. CORS hanya relevan bila memilih client-side.
 
@@ -46,6 +47,7 @@ Catatan: autentikasi tidak ada (publik), rate-limit 60/menit → wajib cache. CO
 ## File Structure
 
 **Baru**
+
 - `app/Services/HumasClient.php` — klien HTTP + normalisasi + cache + fallback.
 - `app/Http/Controllers/Public/FeedbackController.php` — POST masukan (proxy tipis ke Humas, validasi lokal).
 - `app/Http/Controllers/Public/SurveyController.php` — GET daftar survei, POST respon.
@@ -58,6 +60,7 @@ Catatan: autentikasi tidak ada (publik), rate-limit 60/menit → wajib cache. CO
 - `tests/Feature/Humas/SyncHumasContentTest.php`
 
 **Ubah**
+
 - `app/Http/Controllers/PortalController.php` — sumber data → `HumasClient`, fallback DB.
 - `routes/web.php` — route form masukan + survei.
 - `resources/js/pages/public/*.tsx` — hanya bila perlu (targetnya: tanpa perubahan, karena payload dipertahankan). Survey & feedback = halaman baru.
@@ -74,11 +77,13 @@ Catatan: autentikasi tidak ada (publik), rate-limit 60/menit → wajib cache. CO
 ### Task 0.1: Config + `HumasClient` + test
 
 **Files:**
+
 - Modify: `config/services.php`
 - Create: `app/Services/HumasClient.php`
 - Create: `tests/Feature/Humas/HumasClientTest.php`
 
 **Interfaces (Produces):**
+
 - `HumasClient::enabled(): bool`
 - `HumasClient::units(): list<array{id:int,kode:string,nama:string,jenjang:string}>`
 - `HumasClient::publications(array $query=[]): list<array<string,mixed>>`
@@ -144,6 +149,7 @@ git commit -m "feat(humas): klien API publik + normalisasi payload portal"
 ### Task 1.1: `PortalController` pakai Humas
 
 **Files:**
+
 - Modify: `app/Http/Controllers/PortalController.php`
 - Create: `tests/Feature/Humas/PublicContentFromHumasTest.php`
 
@@ -179,6 +185,7 @@ git commit -m "feat(humas): halaman publik membaca data dari API Humas dengan fa
 ### Task 2.1: Unit dropdown & filter
 
 **Files:**
+
 - Modify: `app/Http/Controllers/PortalController.php` (prop `units`)
 - Modify: `resources/js/pages/public/news-index.tsx`, `public/agenda.tsx` (dropdown unit, query `?unit_id=`)
 - Modify: `routes/web.php` (route sudah ada; cukup baca `request('unit_id')`)
@@ -197,12 +204,14 @@ git commit -m "feat(humas): halaman publik membaca data dari API Humas dengan fa
 ### Task 3.1: Controller + route + halaman
 
 **Files:**
+
 - Create: `app/Http/Controllers/Public/FeedbackController.php`
 - Create: `resources/js/pages/public/feedback.tsx`
 - Modify: `routes/web.php` (`GET /masukan`, `POST /masukan`)
 - Test: `tests/Feature/Humas/FeedbackFormTest.php`
 
 **Interfaces:**
+
 - `show(): Response` → prop `units` (dari `HumasClient::units()`), `jenis` = `['Kritik','Saran','Keluhan','Pertanyaan','Apresiasi']`.
 - `store(Request): RedirectResponse` → validasi, panggil `submitFeedback`, flash toast, redirect balik.
 
@@ -231,6 +240,7 @@ $data = $request->validate([
 ### Task 4.1: Daftar + kirim jawaban
 
 **Files:**
+
 - Create: `app/Http/Controllers/Public/SurveyController.php`
 - Create: `resources/js/pages/public/survey-index.tsx`, `resources/js/pages/public/survey-show.tsx`
 - Modify: `routes/web.php` (`GET /survei`, `GET /survei/{id}`, `POST /survei/{id}/respon`)
@@ -265,6 +275,7 @@ $data = $request->validate([
 ### Task 5.1: `humas:sync`
 
 **Files:**
+
 - Create: `app/Console/Commands/SyncHumasContent.php`
 - Modify: `routes/console.php` (jadwal tiap 5 menit)
 - Test: `tests/Feature/Humas/SyncHumasContentTest.php`

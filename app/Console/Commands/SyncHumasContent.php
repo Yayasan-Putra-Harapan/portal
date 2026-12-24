@@ -120,7 +120,7 @@ class SyncHumasContent extends Command
                     ]);
 
                     if (! $record->exists) {
-                        $record->published_at = now();
+                        $record->published_at = Carbon::now();
                     }
 
                     $record->save();
@@ -331,14 +331,14 @@ class SyncHumasContent extends Command
         $codes = [];
 
         foreach ($units as $unit) {
-            $kode = trim((string) ($unit['kode'] ?? ''));
+            $kode = trim($unit['kode']);
 
             if ($kode === '') {
                 continue;
             }
 
             $pattern = '/(?<![A-Za-z0-9])'.preg_quote($kode, '/').'(?![A-Za-z0-9])/i';
-            $nama = trim((string) ($unit['nama'] ?? ''));
+            $nama = trim($unit['nama']);
 
             if (preg_match($pattern, $label) === 1 || ($nama !== '' && mb_stripos($label, $nama) !== false)) {
                 $codes[] = $kode;

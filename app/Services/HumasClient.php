@@ -30,12 +30,12 @@ class HumasClient
     {
         $items = $this->remember('units', fn (): array => $this->collection('units'));
 
-        return array_values(array_map(fn (array $unit): array => [
+        return array_map(fn (array $unit): array => [
             'id' => (int) ($unit['id'] ?? 0),
             'kode' => (string) ($unit['kode_unit'] ?? ''),
             'nama' => (string) ($unit['nama_unit'] ?? ''),
             'jenjang' => (string) ($unit['jenjang'] ?? ''),
-        ], $items));
+        ], $items);
     }
 
     /**
@@ -92,9 +92,13 @@ class HumasClient
      */
     public function publication(string $slugOrId): ?array
     {
-        $data = $this->remember('publication:'.$slugOrId, fn (): array => $this->single('publikasi/'.$slugOrId));
+        $items = $this->remember('publication-item:'.$slugOrId, function () use ($slugOrId): array {
+            $item = $this->single('publikasi/'.$slugOrId);
 
-        return $data === [] ? null : $this->mapPublication($data);
+            return $item === [] ? [] : [$item];
+        });
+
+        return $items === [] ? null : $this->mapPublication($items[0]);
     }
 
     /**
@@ -248,7 +252,7 @@ class HumasClient
      */
     private function mapPublications(array $items): array
     {
-        return array_values(array_map(fn (array $item): array => $this->mapPublication($item), $items));
+        return array_map(fn (array $item): array => $this->mapPublication($item), $items);
     }
 
     /**
@@ -257,7 +261,7 @@ class HumasClient
      */
     private function mapAgenda(array $items): array
     {
-        return array_values(array_map(fn (array $item): array => [
+        return array_map(fn (array $item): array => [
             'id' => (int) ($item['id'] ?? 0),
             'title' => (string) ($item['nama_kegiatan'] ?? ''),
             'date' => $this->date($item['tanggal_mulai'] ?? null),
@@ -266,7 +270,7 @@ class HumasClient
             'location' => $this->nullableString($item['lokasi_kegiatan'] ?? null),
             'unit' => $this->nullableString($item['label_unit'] ?? null),
             'description' => $this->excerpt($item['tujuan'] ?? ($item['deskripsi'] ?? null)),
-        ], $items));
+        ], $items);
     }
 
     /**
@@ -379,8 +383,10 @@ class HumasClient
     }
 
     /**
-     * @param  callable(): array<int|string, mixed>  $callback
-     * @return array<int|string, mixed>
+     * Cached list; empty when Humas is disabled or unavailable.
+     *
+     * @param  callable(): list<array<string, mixed>>  $callback
+     * @return list<array<string, mixed>>
      */
     private function remember(string $key, callable $callback): array
     {

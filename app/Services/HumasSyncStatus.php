@@ -27,15 +27,18 @@ class HumasSyncStatus
     {
         $stored = Cache::get(self::CACHE_KEY);
         $stored = is_array($stored) ? $stored : [];
-        $defaults = $this->defaults();
         $counts = is_array($stored['counts'] ?? null) ? $stored['counts'] : [];
+        $text = fn (string $key): ?string => is_string($stored[$key] ?? null) ? $stored[$key] : null;
 
         return [
-            ...$defaults,
-            ...$stored,
+            'last_success_at' => $text('last_success_at'),
+            'last_attempt_at' => $text('last_attempt_at'),
+            'last_error' => $text('last_error'),
             'counts' => [
-                ...$defaults['counts'],
-                ...array_intersect_key($counts, $defaults['counts']),
+                'news' => (int) ($counts['news'] ?? 0),
+                'announcements' => (int) ($counts['announcements'] ?? 0),
+                'agenda' => (int) ($counts['agenda'] ?? 0),
+                'removed' => (int) ($counts['removed'] ?? 0),
             ],
             'skipped_prune' => is_array($stored['skipped_prune'] ?? null)
                 ? array_values(array_filter($stored['skipped_prune'], 'is_string'))
@@ -69,30 +72,5 @@ class HumasSyncStatus
             'last_attempt_at' => now()->toIso8601String(),
             'last_error' => Str::limit($error, 300),
         ]);
-    }
-
-    /**
-     * @return array{
-     *     last_success_at: null,
-     *     last_attempt_at: null,
-     *     last_error: null,
-     *     counts: array{news:0, announcements:0, agenda:0, removed:0},
-     *     skipped_prune: list<string>
-     * }
-     */
-    private function defaults(): array
-    {
-        return [
-            'last_success_at' => null,
-            'last_attempt_at' => null,
-            'last_error' => null,
-            'counts' => [
-                'news' => 0,
-                'announcements' => 0,
-                'agenda' => 0,
-                'removed' => 0,
-            ],
-            'skipped_prune' => [],
-        ];
     }
 }
