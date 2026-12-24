@@ -13,6 +13,7 @@ import {
 import { useEffect, useState } from 'react';
 import {
     ContentForm,
+    type ContentFormValues,
     type FieldDescriptor,
 } from '@/components/admin/content-form';
 import { Badge } from '@/components/ui/badge';
@@ -361,11 +362,17 @@ export function ContentCreatePage({
     hasCover,
     extras,
     routes,
+    defaults,
+    titleLabel,
+    bodyLabel,
 }: {
     label: string;
     hasCover: boolean;
     extras: FieldDescriptor[];
     routes: RouteKit;
+    defaults?: ContentFormValues;
+    titleLabel?: string;
+    bodyLabel?: string;
 }) {
     return (
         <>
@@ -391,6 +398,9 @@ export function ContentCreatePage({
                     hasCover={hasCover}
                     cancelHref={routes.indexUrl()}
                     extras={extras}
+                    defaults={defaults}
+                    titleLabel={titleLabel}
+                    bodyLabel={bodyLabel}
                     submitLabel="Simpan"
                 />
             </div>
@@ -404,12 +414,16 @@ export function ContentEditPage({
     extras,
     record,
     routes,
+    titleLabel,
+    bodyLabel,
 }: {
     label: string;
     hasCover: boolean;
     extras: FieldDescriptor[];
     record: Row & { body?: string; cover_url?: string | null };
     routes: RouteKit;
+    titleLabel?: string;
+    bodyLabel?: string;
 }) {
     const publicUrl = routes.publicUrl?.(record);
 
@@ -474,6 +488,8 @@ export function ContentEditPage({
                     cancelHref={routes.indexUrl()}
                     extras={extras}
                     defaults={record}
+                    titleLabel={titleLabel}
+                    bodyLabel={bodyLabel}
                     submitLabel="Perbarui"
                 />
             </div>

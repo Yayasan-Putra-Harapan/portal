@@ -9,7 +9,7 @@
             "category": "profil",
             "question": "Apa visi dari Yayasan Pendidikan Islam Putra Harapan Purwokerto?",
             "expected_content": "profil-visi-misi",
-            "ground_truth": "Visi yayasan adalah mencetak generasi yang berakhlak mulia dan berprestasi."
+            "ground_truth": "Menjadi lembaga pendidikan Islam yang menyemai calon pemimpin: bertaqwa, berilmu, beramal, dan berakhlak mulia."
         },
         {
             "id": "Q02",
@@ -17,7 +17,7 @@
             "category": "profil",
             "question": "Sebutkan misi yayasan pendidikan ini.",
             "expected_content": "profil-visi-misi",
-            "ground_truth": "Misi mencakup penyediaan fasilitas belajar yang layak, beasiswa, serta pengembangan karakter melalui ekstrakurikuler."
+            "ground_truth": "Menyelenggarakan pendidikan Islam yang utuh dari usia dini hingga SMA dalam satu lingkaran pembinaan. Menguatkan karakter, ibadah, dan kepemimpinan melalui pembiasaan harian di sekolah dan asrama. Mengembangkan literasi, numerasi, sains, dan teknologi sesuai tahap perkembangan siswa. Membangun kemitraan dengan orang tua dan masyarakat untuk pendidikan yang berkelanjutan."
         },
         {
             "id": "Q03",

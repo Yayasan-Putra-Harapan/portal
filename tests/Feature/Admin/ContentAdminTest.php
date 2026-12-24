@@ -2,26 +2,31 @@
 
 namespace Tests\Feature\Admin;
 
-use App\IndexingStatus;
-use App\Jobs\DeleteContentVectorJob;
-use App\Jobs\SyncContentVectorJob;
 use App\Models\AgendaEvent;
 use App\Models\Announcement;
 use App\Models\News;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Queue;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Route;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class ContentAdminTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config([
+            'services.humas.admin_url' => 'https://humas.test',
+        ]);
+    }
+
     public function test_guests_are_redirected_from_each_admin_resource(): void
     {
-        foreach (['news', 'announcements', 'agenda', 'programs', 'profile'] as $resource) {
+        foreach (['programs', 'profile', 'news', 'announcements', 'agenda'] as $resource) {
             $this->get(route("admin.{$resource}.index"))->assertRedirect(route('login'));
         }
     }
@@ -30,153 +35,102 @@ class ContentAdminTest extends TestCase
     {
         $user = User::factory()->create();
 
-        foreach (['news', 'announcements', 'agenda', 'programs', 'profile'] as $resource) {
+        foreach (['programs', 'profile', 'news', 'announcements', 'agenda'] as $resource) {
             $this->actingAs($user)
                 ->get(route("admin.{$resource}.index"))
                 ->assertOk();
         }
     }
 
-    public function test_admin_can_create_news_with_cover_and_the_sync_job_is_dispatched(): void
+    public function test_humas_content_pages_are_read_only_from_mirror_and_link_to_humas_panel(): void
     {
-        Queue::fake();
-        Storage::fake('public');
+        $admin = User::factory()->create();
 
-        $file = UploadedFile::fake()->image('sampul.jpg', 800, 600);
+        News::factory()->create(['title' => 'Berita Humas', 'slug' => 'berita-humas', 'is_published' => true, 'indexing_status' => 'indexed']);
+        Announcement::factory()->create(['title' => 'Pengumuman Humas', 'slug' => 'pengumuman-humas', 'is_published' => true]);
+        AgendaEvent::factory()->create([
+            'title' => 'Agenda Humas',
+            'slug' => 'agenda-humas',
+            'event_starts_at' => now()->addDay(),
+            'event_location' => 'Aula',
+            'indexing_status' => 'failed',
+        ]);
 
-        $this->actingAs(User::factory()->create())
-            ->post(route('admin.news.store'), [
-                'title' => 'Berita Bergambar',
-                'excerpt' => 'Ringkasan singkat berita bergambar untuk kartu portal.',
-                'unit' => 'SMP Boarding School',
-                'body' => '<p><strong>Paragraf</strong> berisi konten kaya hasil editor.</p>',
-                'is_published' => '1',
-                'is_pinned' => '0',
-                'cover' => $file,
-                'cover_alt' => 'Siswa berfoto bersama',
-            ])
-            ->assertSessionHasNoErrors()
-            ->assertRedirect(route('admin.news.index'));
+        $this->actingAs($admin)
+            ->get(route('admin.news.index', ['q' => 'berita']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('admin/news/index')
+                ->where('kind', 'news')
+                ->where('label', 'Berita')
+                ->where('manageUrl', 'https://humas.test')
+                ->where('publicPath', '/berita')
+                ->has('rows.data', 1)
+                ->where('rows.data.0.title', 'Berita Humas')
+                ->where('rows.data.0.indexing_status', 'indexed')
+                ->where('filters.q', 'berita')
+                ->has('syncStatus')
+            );
 
-        $news = News::query()->sole();
+        $this->actingAs($admin)
+            ->get(route('admin.announcements.index'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('admin/announcements/index')
+                ->where('label', 'Pengumuman')
+                ->where('rows.data.0.title', 'Pengumuman Humas')
+            );
 
-        $this->assertSame('berita-bergambar', $news->slug);
-        $this->assertSame(IndexingStatus::Pending, $news->indexing_status);
-        $this->assertNotNull($news->cover_path);
-        $this->assertNotNull($news->cover_url);
-        Storage::disk('public')->assertExists($news->cover_path);
+        $this->actingAs($admin)
+            ->get(route('admin.agenda.index'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('admin/agenda/index')
+                ->where('label', 'Agenda')
+                ->where('rows.data.0.title', 'Agenda Humas')
+                ->where('rows.data.0.meta', 'Aula')
+                ->where('rows.data.0.indexing_status', 'failed')
+            );
 
-        Queue::assertPushed(SyncContentVectorJob::class, fn (SyncContentVectorJob $job): bool => $job->contentType === (new News)->getMorphClass()
-            && $job->contentId === $news->id);
+        foreach ([
+            'admin.news.create',
+            'admin.news.store',
+            'admin.news.edit',
+            'admin.news.update',
+            'admin.news.destroy',
+            'admin.announcements.create',
+            'admin.announcements.store',
+            'admin.announcements.edit',
+            'admin.announcements.update',
+            'admin.announcements.destroy',
+            'admin.agenda.create',
+            'admin.agenda.store',
+            'admin.agenda.edit',
+            'admin.agenda.update',
+            'admin.agenda.destroy',
+        ] as $routeName) {
+            $this->assertFalse(Route::has($routeName));
+        }
+
+        $this->actingAs($admin)->get('/admin/news/create')->assertNotFound();
+        $this->actingAs($admin)->get('/admin/announcements/create')->assertNotFound();
+        $this->actingAs($admin)->get('/admin/agenda/create')->assertNotFound();
+        $this->actingAs($admin)->post('/admin/news')->assertStatus(405);
     }
 
-    public function test_store_validation_enforces_boundary_values(): void
-    {
-        Queue::fake();
-
-        $this->actingAs(User::factory()->create())
-            ->post(route('admin.news.store'), [
-                'title' => str_repeat('a', 256),
-                'body' => str_repeat('a', 19),
-                'is_published' => '1',
-                'is_pinned' => '0',
-            ])
-            ->assertSessionHasErrors(['title', 'body']);
-
-        $this->assertSame(0, News::query()->count());
-        Queue::assertNothingPushed();
-    }
-
-    public function test_agenda_store_requires_event_start(): void
-    {
-        Queue::fake();
-
-        $this->actingAs(User::factory()->create())
-            ->post(route('admin.agenda.store'), [
-                'title' => 'Rapat Orang Tua',
-                'body' => 'Rapat orang tua membahas program semester genap.',
-                'is_published' => '1',
-            ])
-            ->assertSessionHasErrors('event_starts_at');
-
-        $this->assertSame(0, AgendaEvent::query()->count());
-    }
-
-    public function test_admin_can_update_news_and_the_sync_job_is_dispatched(): void
-    {
-        Queue::fake();
-
-        $news = News::factory()->create(['indexing_status' => 'indexed']);
-
-        $this->actingAs(User::factory()->create())
-            ->put(route('admin.news.update', $news->id), [
-                'title' => 'Judul Baru',
-                'slug' => $news->slug,
-                'body' => 'Isi konten yang sudah diperbarui dengan cukup panjang.',
-                'is_published' => '0',
-                'is_pinned' => '0',
-                'unit' => 'Yayasan',
-            ])
-            ->assertRedirect(route('admin.news.index'));
-
-        $news->refresh();
-
-        $this->assertSame('Judul Baru', $news->title);
-        $this->assertSame(IndexingStatus::Pending, $news->indexing_status);
-        $this->assertFalse($news->is_published);
-        $this->assertNull($news->published_at);
-
-        Queue::assertPushed(SyncContentVectorJob::class);
-    }
-
-    public function test_admin_can_delete_news_and_the_delete_job_is_dispatched(): void
-    {
-        Queue::fake();
-
-        $news = News::factory()->create();
-
-        $this->actingAs(User::factory()->create())
-            ->delete(route('admin.news.destroy', $news->id))
-            ->assertRedirect(route('admin.news.index'));
-
-        $this->assertDatabaseMissing('news', ['id' => $news->id]);
-
-        Queue::assertPushed(DeleteContentVectorJob::class, fn (DeleteContentVectorJob $job): bool => $job->contentType === (new News)->getMorphClass()
-            && $job->contentId === $news->id);
-    }
-
-    public function test_admin_can_create_an_announcement_with_expiry(): void
-    {
-        Queue::fake();
-
-        $this->actingAs(User::factory()->create())
-            ->post(route('admin.announcements.store'), [
-                'title' => 'Jadwal Ujian Seleksi',
-                'body' => 'Ujian seleksi dilaksanakan pada tanggal 10 Januari 2027.',
-                'is_published' => '1',
-                'is_pinned' => '1',
-                'expires_at' => '2027-01-10 08:00:00',
-            ])
-            ->assertSessionHasNoErrors()
-            ->assertRedirect(route('admin.announcements.index'));
-
-        $announcement = Announcement::query()->sole();
-
-        $this->assertTrue($announcement->is_pinned);
-        $this->assertNotNull($announcement->expires_at);
-        Queue::assertPushed(SyncContentVectorJob::class);
-    }
-
-    public function test_public_post_page_sanitizes_and_renders_html_body(): void
+    public function test_public_post_page_sanitizes_and_renders_mirror_html_body(): void
     {
         News::factory()->create([
             'slug' => 'berita-kaya',
+            'title' => 'Berita Kaya',
             'body' => '<p>Aman</p><script>alert(1)</script><a href="javascript:alert(2)">klik</a>',
+            'is_published' => true,
+            'published_at' => now(),
         ]);
 
         $this->get(route('public.berita.show', 'berita-kaya'))
             ->assertOk()
-            ->assertInertia(fn ($page) => $page
+            ->assertInertia(fn (Assert $page) => $page
                 ->component('public/post-show')
                 ->where('kind', 'berita')
                 ->where('post.slug', 'berita-kaya')

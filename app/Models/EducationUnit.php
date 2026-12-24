@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Storage;
  * @property string $ages
  * @property string $tagline
  * @property string $description
- * @property list<string> $programs
+ * @property array<int, string> $programs
  * @property string|null $address
  * @property string|null $phone
  * @property string|null $email
@@ -112,7 +112,7 @@ class EducationUnit extends Model
             ], static::defaults());
         }
 
-        return $units->map(fn (self $unit): array => $unit->toPublicArray())->values()->all();
+        return array_values($units->map(fn (self $unit): array => $unit->toPublicArray())->all());
     }
 
     /**
@@ -126,7 +126,7 @@ class EducationUnit extends Model
         $units = static::query()->orderBy('sort_order')->orderBy('id')->get();
 
         if ($units->isNotEmpty()) {
-            return $units->map(fn (self $unit): array => $unit->toAdminArray())->values()->all();
+            return array_values($units->map(fn (self $unit): array => $unit->toAdminArray())->all());
         }
 
         return array_map(fn (array $unit): array => [

@@ -158,7 +158,7 @@ class RagExperiment extends Command
             'best_chunk' => $bestChunk,
             'best_overlap' => $bestOverlap,
             'results' => $results,
-        ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
 
         $csv = "chunk_size,overlap,top_k,hit_rate,hits,total,avg_retrieval_ms\n";
 

@@ -18,6 +18,7 @@ use Illuminate\Support\Carbon;
  * @property string $slug
  * @property string|null $excerpt
  * @property string|null $unit
+ * @property list<string>|null $unit_codes
  * @property string $body
  * @property bool $is_published
  * @property bool $is_pinned
@@ -33,6 +34,7 @@ use Illuminate\Support\Carbon;
     'slug',
     'excerpt',
     'unit',
+    'unit_codes',
     'body',
     'is_published',
     'is_pinned',
@@ -56,6 +58,7 @@ class Announcement extends Model implements IndexableContent
     protected function casts(): array
     {
         return [
+            'unit_codes' => 'array',
             'indexing_status' => IndexingStatus::class,
             'is_published' => 'boolean',
             'is_pinned' => 'boolean',
@@ -78,7 +81,7 @@ class Announcement extends Model implements IndexableContent
     public function ragBody(): string
     {
         $date = $this->published_at !== null
-            ? 'Tanggal pengumuman: '.$this->published_at->locale('id')->translatedFormat('d F Y')
+            ? 'Tanggal pengumuman: '.$this->published_at->settings(['locale' => 'id'])->translatedFormat('d F Y')
             : null;
 
         return implode("\n", array_filter([$this->body, $date]));

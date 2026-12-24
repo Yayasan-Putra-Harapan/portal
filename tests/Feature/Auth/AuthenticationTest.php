@@ -40,21 +40,21 @@ class AuthenticationTest extends TestCase
 
     public function test_guests_are_redirected_to_login_from_the_admin_panel(): void
     {
-        $this->get('/admin/news')->assertRedirect(route('login'));
+        $this->get('/admin/programs')->assertRedirect(route('login'));
     }
 
     public function test_signed_in_non_admin_cannot_open_the_admin_panel(): void
     {
         $user = User::factory()->create(['role' => 'guru']);
 
-        $this->actingAs($user)->get('/admin/news')->assertForbidden();
+        $this->actingAs($user)->get('/admin/programs')->assertForbidden();
     }
 
     public function test_signed_in_admin_can_open_the_admin_panel(): void
     {
         $user = User::factory()->create(['role' => 'admin']);
 
-        $this->actingAs($user)->get('/admin/news')->assertOk();
+        $this->actingAs($user)->get('/admin/programs')->assertOk();
     }
 
     public function test_users_can_logout(): void

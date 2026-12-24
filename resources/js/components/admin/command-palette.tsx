@@ -5,7 +5,9 @@ import {
     Images,
     Landmark,
     LayoutDashboard,
+    ListChecks,
     Megaphone,
+    MessageCircleQuestion,
     Moon,
     Newspaper,
     Phone,
@@ -14,6 +16,7 @@ import {
     Sparkles,
     Sun,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
     Dialog,
@@ -24,12 +27,11 @@ import {
 import { useAppearance } from '@/hooks/use-appearance';
 import { cn } from '@/lib/utils';
 import { dashboard } from '@/routes/admin';
-import { create as agendaCreate } from '@/routes/admin/agenda';
 import { index as agendaIndex } from '@/routes/admin/agenda';
-import { create as annCreate } from '@/routes/admin/announcements';
 import { index as annIndex } from '@/routes/admin/announcements';
+import { index as chatQuestionsIndex } from '@/routes/admin/chat-questions';
+import { create as faqCreate, index as faqsIndex } from '@/routes/admin/faqs';
 import { index as galleryIndex } from '@/routes/admin/gallery';
-import { create as newsCreate } from '@/routes/admin/news';
 import { index as newsIndex } from '@/routes/admin/news';
 import { edit as kontakEdit } from '@/routes/admin/profil/kontak';
 import { edit as jenjangEdit } from '@/routes/admin/profil/jenjang';
@@ -42,7 +44,7 @@ type Command = {
     id: string;
     group: string;
     label: string;
-    icon: typeof Newspaper;
+    icon: LucideIcon;
     run: () => void;
     hint?: string;
 };
@@ -92,7 +94,7 @@ export function CommandPalette() {
         const go = (
             group: string,
             label: string,
-            icon: typeof Newspaper,
+            icon: LucideIcon,
             href: string,
         ): Command => ({
             id: `${group}:${label}`,
@@ -112,11 +114,16 @@ export function CommandPalette() {
             go('Lompat ke', 'Program', GraduationCap, programIndex().url),
             go('Lompat ke', 'Kontak', Phone, kontakEdit().url),
             go('Lompat ke', 'Galeri', Images, galleryIndex().url),
+            go(
+                'Lompat ke',
+                'Pertanyaan Pengunjung',
+                MessageCircleQuestion,
+                chatQuestionsIndex().url,
+            ),
+            go('Lompat ke', 'FAQ Chatbot', ListChecks, faqsIndex().url),
             go('Lompat ke', 'RAG & Indeks', Sparkles, ragIndex().url),
-            go('Buat baru', 'Berita', Plus, newsCreate().url),
-            go('Buat baru', 'Pengumuman', Plus, annCreate().url),
-            go('Buat baru', 'Agenda', Plus, agendaCreate().url),
             go('Buat baru', 'Program', Plus, programCreate().url),
+            go('Buat baru', 'FAQ', Plus, faqCreate().url),
             {
                 id: 'theme:toggle',
                 group: 'Tampilan',

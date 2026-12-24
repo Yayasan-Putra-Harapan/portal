@@ -99,7 +99,7 @@ class SsoClient
         });
 
         $keySet = JWK::parseKeySet($jwks);
-        $header = json_decode((string) base64_decode(strtr(explode('.', $idToken)[0] ?? '', '-_', '+/'), true), true);
+        $header = json_decode((string) base64_decode(strtr(explode('.', $idToken)[0], '-_', '+/'), true), true);
 
         // The SSO signs ID tokens without a "kid" header, so fall back to the
         // only key in the set instead of letting JWK look one up by kid.

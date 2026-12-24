@@ -48,7 +48,7 @@ class ContactSetting extends Model
      */
     public static function current(): self
     {
-        return static::query()->oldest('id')->first() ?? new static(static::defaults());
+        return static::query()->oldest('id')->first() ?? new self(self::defaults());
     }
 
     /**

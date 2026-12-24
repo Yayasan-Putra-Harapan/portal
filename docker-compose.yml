@@ -80,6 +80,23 @@ services:
                    if [ ! -d /var/www/html/storage/framework ]; then cp -a /storage-seed/. /var/www/html/storage/; fi;
                    php artisan queue:work --sleep=1 --tries=3"
 
+    scheduler:
+        build: ./docker/php
+        restart: unless-stopped
+        working_dir: /var/www/html
+        volumes:
+            - .:/var/www/html
+            - ./vendor:/vendor-seed
+            - ./storage:/storage-seed
+            - app_vendor:/var/www/html/vendor
+            - app_storage:/var/www/html/storage
+        depends_on:
+            - app
+        command: >
+            sh -c "if [ ! -f /var/www/html/vendor/autoload.php ]; then cp -a /vendor-seed/. /var/www/html/vendor/; fi;
+                   if [ ! -d /var/www/html/storage/framework ]; then cp -a /storage-seed/. /var/www/html/storage/; fi;
+                   php artisan schedule:work"
+
     node:
         image: node:22
         restart: unless-stopped
