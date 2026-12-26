@@ -29,13 +29,18 @@ class SyncContentVectorJob implements ShouldQueue
     /** @var array<int, int> */
     public array $backoff = [10, 30, 60];
 
+    /** Moment the change was queued. Null for jobs queued before this existed. */
+    public ?float $requestedAt = null;
+
     /**
      * @param  string  $contentType  Morph alias of the editorial model (news, agenda, ...).
      */
     public function __construct(
         public string $contentType,
         public int $contentId,
-    ) {}
+    ) {
+        $this->requestedAt = microtime(true);
+    }
 
     public function handle(
         TextChunkerService $chunker,
@@ -54,6 +59,7 @@ class SyncContentVectorJob implements ShouldQueue
             ->where('content_id', $content->getKey())
             ->exists() ? 'indexing_update' : 'indexing_create';
         $startedAt = microtime(true);
+        $queueWaitMs = $this->requestedAt !== null ? round(max(0, $startedAt - $this->requestedAt) * 1000, 2) : null;
         $preprocessMs = $embeddingMs = $vectorDbMs = null;
         $reference = "{$this->contentType}:{$content->getKey()}";
 
@@ -164,6 +170,7 @@ class SyncContentVectorJob implements ShouldQueue
                 'reference_id' => $reference,
                 'chunk_size_config' => (int) config('rag.chunk_size'),
                 'top_k_config' => null,
+                'queue_wait_ms' => $queueWaitMs,
                 'preprocess_ms' => $preprocessMs,
                 'embedding_ms' => $embeddingMs,
                 'vector_db_ms' => $vectorDbMs,

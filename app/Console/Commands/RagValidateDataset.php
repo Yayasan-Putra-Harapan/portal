@@ -3,6 +3,8 @@
 namespace App\Console\Commands;
 
 use App\ContentType;
+use App\Services\Rag\RagEvaluator;
+use App\Services\Rag\SiteKnowledgeService;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -10,10 +12,13 @@ use Illuminate\Support\Facades\File;
 
 #[Signature('rag:validate-dataset
     {--strict : Gagal (exit code 1) bila ada temuan}')]
-#[Description('Pastikan setiap pertanyaan in-scope menunjuk slug yang ada dan ground truth muncul di body konten')]
+#[Description('Pastikan setiap pertanyaan in-scope memiliki kutipan bukti yang ada di basis pengetahuan dan tercakup pada ground truth')]
 class RagValidateDataset extends Command
 {
     public const DATASET = 'tests/rag_evaluation/evaluation_questions.json';
+
+    /** Passages must fit in the smallest chunk overlap (30 tokens). */
+    private const MAX_PASSAGE_WORDS = 20;
 
     public function handle(): int
     {
@@ -33,7 +38,7 @@ class RagValidateDataset extends Command
         $this->line("Pertanyaan out-of-scope: {$outOfScope}");
 
         if ($issues === []) {
-            $this->info('Dataset valid: semua slug dan ground truth sinkron dengan basis data.');
+            $this->info('Dataset valid: semua kutipan dan ground truth sinkron dengan basis data.');
 
             return self::SUCCESS;
         }
@@ -77,17 +82,31 @@ class RagValidateDataset extends Command
             }
 
             $inScope++;
-            $slug = (string) ($question['expected_content'] ?? '');
-            $groundTruth = trim((string) ($question['ground_truth'] ?? ''));
+            $groundTruth = (string) ($question['ground_truth'] ?? '');
+            $evidence = $question['evidence'] ?? [];
 
-            if (! isset($bodies[$slug])) {
-                $issues[] = "{$id}: slug tidak ada di basis data ({$slug})";
-
-                continue;
+            if ($evidence === []) {
+                $issues[] = "{$id}: belum memiliki kutipan bukti";
             }
 
-            if ($groundTruth === '' || mb_stripos($bodies[$slug], $groundTruth) === false) {
-                $issues[] = "{$id}: ground truth tidak ditemukan pada body `{$slug}`";
+            foreach ($evidence as ['content' => $slug, 'text' => $passage]) {
+                if (! isset($bodies[$slug])) {
+                    $issues[] = "{$id}: konten tidak ada di basis data ({$slug})";
+
+                    continue;
+                }
+
+                if (! RagEvaluator::containsPassage($bodies[$slug], $passage)) {
+                    $issues[] = "{$id}: kutipan tidak ditemukan pada `{$slug}`";
+                }
+
+                if (str_word_count($passage) > self::MAX_PASSAGE_WORDS) {
+                    $issues[] = "{$id}: kutipan lebih dari ".self::MAX_PASSAGE_WORDS.' kata sehingga dapat terpotong batas chunk';
+                }
+
+                if (! RagEvaluator::containsPassage($groundTruth, $passage)) {
+                    $issues[] = "{$id}: ground truth belum mencakup kutipan pada `{$slug}`";
+                }
             }
         }
 
@@ -95,7 +114,8 @@ class RagValidateDataset extends Command
     }
 
     /**
-     * Plain-text body of every indexable record, keyed by slug.
+     * Plain-text body of every indexable record and site document, keyed by slug
+     * or document key.
      *
      * @return array<string, string>
      */
@@ -107,8 +127,12 @@ class RagValidateDataset extends Command
             $class = $type->model();
 
             foreach ($class::query()->get() as $record) {
-                $bodies[(string) $record->getAttribute('slug')] = strip_tags($record->ragBody());
+                $bodies[(string) $record->getAttribute('slug')] = html_entity_decode(strip_tags($record->ragBody()), ENT_QUOTES | ENT_HTML5, 'UTF-8');
             }
+        }
+
+        foreach (app(SiteKnowledgeService::class)->documents() as $document) {
+            $bodies[$document['key']] = $document['text'];
         }
 
         return $bodies;

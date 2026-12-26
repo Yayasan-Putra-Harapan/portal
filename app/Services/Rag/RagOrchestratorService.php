@@ -30,9 +30,10 @@ class RagOrchestratorService
      * is searched both as written and together with the previous question.
      *
      * @param  array<int, array{role: string, text: string}>  $history
+     * @param  bool  $includeListing  False returns only the Top-K vector search results.
      * @return array{hits: array<int, array<string, mixed>>, embedding_ms: float, vector_db_ms: float}
      */
-    public function retrieve(string $question, array $history = []): array
+    public function retrieve(string $question, array $history = [], bool $includeListing = true): array
     {
         $step = microtime(true);
         $previousQuestion = collect($history)->where('role', 'user')->last()['text'] ?? null;
@@ -49,7 +50,7 @@ class RagOrchestratorService
             ['key' => 'published_at_ts', 'range' => ['lte' => $now]],
             ['key' => 'expires_at_ts', 'range' => ['gt' => $now]],
         ];
-        $hits = $this->listing->hitsFor($question);
+        $hits = $includeListing ? $this->listing->hitsFor($question) : [];
 
         foreach ($queryVectors as $queryVector) {
             $hits = [...$hits, ...$this->qdrant->searchTopK($queryVector, (int) config('rag.top_k'), $filter)];

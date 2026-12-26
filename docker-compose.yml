@@ -97,6 +97,42 @@ services:
                    if [ ! -d /var/www/html/storage/framework ]; then cp -a /storage-seed/. /var/www/html/storage/; fi;
                    php artisan schedule:work"
 
+    # Uji RAG terpisah dari portal: basis data, koleksi Qdrant, dan antrean sendiri.
+    # Jalankan: docker compose --profile evaluasi up -d evaluasi
+    # Perintah: docker compose exec evaluasi php artisan rag:experiment
+    evaluasi:
+        profiles: ['evaluasi']
+        build: ./docker/php
+        working_dir: /var/www/html
+        environment:
+            DB_DATABASE: portal_evaluasi
+            DB_USERNAME: root
+            DB_PASSWORD: root
+            QUEUE_CONNECTION: database
+            CACHE_STORE: database
+            QDRANT_COLLECTION: yayasan_evaluasi
+            HUMAS_BASE_URL: ''
+            MDM_API_TOKEN: ''
+            RAG_EVALUATION: 'true'
+        volumes:
+            - .:/var/www/html
+            - ./vendor:/vendor-seed
+            - ./storage:/storage-seed
+            - app_vendor:/var/www/html/vendor
+            - app_storage:/var/www/html/storage
+            - ./storage/app/rag_evaluation:/var/www/html/storage/app/rag_evaluation
+        depends_on:
+            mysql:
+                condition: service_healthy
+            qdrant:
+                condition: service_started
+        command: >
+            sh -c "if [ ! -f /var/www/html/vendor/autoload.php ]; then cp -a /vendor-seed/. /var/www/html/vendor/; fi;
+                   if [ ! -d /var/www/html/storage/framework ]; then cp -a /storage-seed/. /var/www/html/storage/; fi;
+                   php artisan migrate --force &&
+                   php artisan db:seed --class=RagEvaluationSeeder --force &&
+                   php artisan queue:work --sleep=1 --tries=3"
+
     node:
         image: node:22
         restart: unless-stopped

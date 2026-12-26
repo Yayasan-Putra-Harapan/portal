@@ -12,6 +12,11 @@ return [
     'llm_providers' => array_values(array_filter(explode(',', (string) env('RAG_LLM_PROVIDERS', 'groq,gemini')))),
     // Seconds to reuse an identical answer. Set to 0 when measuring LLM latency.
     'answer_cache_ttl' => (int) env('RAG_ANSWER_CACHE_TTL', 86400),
+    // Reuse question vectors. Turned off by the evaluation so every configuration
+    // is timed with a real embedding call.
+    'question_embedding_cache' => (bool) env('RAG_QUESTION_EMBEDDING_CACHE', true),
+    // Only true in the isolated evaluation environment (sample content allowed).
+    'evaluation' => (bool) env('RAG_EVALUATION', false),
     // Visitor questions older than this are deleted automatically.
     'question_retention_days' => (int) env('RAG_QUESTION_RETENTION_DAYS', 90),
     'qdrant' => [

@@ -14,6 +14,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $reference_id
  * @property int $chunk_size_config
  * @property int|null $top_k_config
+ * @property float|null $queue_wait_ms
  * @property float|null $preprocess_ms
  * @property float|null $embedding_ms
  * @property float|null $vector_db_ms
@@ -22,7 +23,7 @@ use Illuminate\Support\Carbon;
  * @property array<int, string>|null $retrieved_keys
  * @property Carbon $created_at
  */
-#[Fillable(['operation_type', 'reference_id', 'chunk_size_config', 'top_k_config', 'preprocess_ms', 'embedding_ms', 'vector_db_ms', 'llm_generation_ms', 'total_latency_ms', 'retrieved_keys'])]
+#[Fillable(['operation_type', 'reference_id', 'chunk_size_config', 'top_k_config', 'queue_wait_ms', 'preprocess_ms', 'embedding_ms', 'vector_db_ms', 'llm_generation_ms', 'total_latency_ms', 'retrieved_keys'])]
 class RagTelemetryLog extends Model
 {
     public const UPDATED_AT = null;
@@ -39,6 +40,7 @@ class RagTelemetryLog extends Model
     {
         return [
             'top_k_config' => 'integer',
+            'queue_wait_ms' => 'float',
             'preprocess_ms' => 'float',
             'embedding_ms' => 'float',
             'vector_db_ms' => 'float',

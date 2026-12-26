@@ -7,6 +7,9 @@ Alur:
     1. docker compose exec -T app php artisan rag:export-ragas
     2. python tests/rag_evaluation/ragas_evaluation.py
 
+Untuk satu konfigurasi (hasil rag:evaluate --with-answers), set RAGAS_INPUT ke
+jawaban_chunk<ukuran>_topk<K>.json dan RAGAS_OUTPUT ke berkas skornya.
+
 Juri LLM = Gemini (faithfulness & answer relevancy butuh model generasi +
 embedding). Set GEMINI_API_KEY dan GEMINI_MODEL (default gemini-3.5-flash-lite).
 """
@@ -19,6 +22,7 @@ from datasets import Dataset
 from ragas import evaluate
 from ragas.metrics import faithfulness
 from ragas.metrics import answer_relevancy
+from ragas.run_config import RunConfig
 
 # strictness=1 avoids requesting multiple LLM candidates, which the selected
 # Gemini model does not support. Answer relevancy remains a valid single-sample
@@ -78,6 +82,10 @@ result = evaluate(
     ],
     llm=judge,
     embeddings=embeddings,
+    # Few parallel requests, so a free-tier quota does not turn rows into nan.
+    run_config=RunConfig(
+        max_workers=int(os.environ.get("RAGAS_MAX_WORKERS", "2")), timeout=300
+    ),
     raise_exceptions=False,
 )
 

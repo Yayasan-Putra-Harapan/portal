@@ -1,14 +1,19 @@
 {
-    "description": "Dataset 30 pertanyaan uji chatbot RAG (24 in-scope + 6 out-of-scope) beserta ground truth untuk Hit Rate@K, latensi, dan evaluasi RAGAS (faithfulness & answer relevancy). Konten acuan: database/seeders/PortalContentSeeder.php.",
-    "generated_at": "2026-12-11",
-    "note": "expected_content = slug model di tabel konten. Semua slug WAJIB ada di PortalContentSeeder dan setiap ground_truth WAJIB muncul pada body konten tersebut; divalidasi oleh `php artisan rag:validate-dataset`.",
+    "description": "Dataset 30 pertanyaan uji chatbot RAG: 24 in-scope (enam per kategori) dan 6 out-of-scope (tiga di luar topik, tiga dekat topik).",
+    "generated_at": "2026-12-25",
+    "note": "Konten acuan: database/seeders/RagEvaluationSeeder.php. evidence.content = slug konten atau kunci dokumen situs; evidence.text = kutipan persis (maksimal 20 kata) yang harus ada pada potongan hasil retrieval. Divalidasi oleh `php artisan rag:validate-dataset --strict`.",
     "questions": [
         {
             "id": "Q01",
             "type": "in-scope",
             "category": "profil",
             "question": "Apa visi dari Yayasan Pendidikan Islam Putra Harapan Purwokerto?",
-            "expected_content": "profil-visi-misi",
+            "evidence": [
+                {
+                    "content": "profil-visi-misi",
+                    "text": "Menjadi lembaga pendidikan Islam yang menyemai calon pemimpin: bertaqwa, berilmu, beramal, dan berakhlak mulia."
+                }
+            ],
             "ground_truth": "Menjadi lembaga pendidikan Islam yang menyemai calon pemimpin: bertaqwa, berilmu, beramal, dan berakhlak mulia."
         },
         {
@@ -16,219 +21,394 @@
             "type": "in-scope",
             "category": "profil",
             "question": "Sebutkan misi yayasan pendidikan ini.",
-            "expected_content": "profil-visi-misi",
+            "evidence": [
+                {
+                    "content": "profil-visi-misi",
+                    "text": "Menyelenggarakan pendidikan Islam yang utuh dari usia dini hingga SMA dalam satu lingkaran pembinaan."
+                },
+                {
+                    "content": "profil-visi-misi",
+                    "text": "Menguatkan karakter, ibadah, dan kepemimpinan melalui pembiasaan harian di sekolah dan asrama."
+                },
+                {
+                    "content": "profil-visi-misi",
+                    "text": "Mengembangkan literasi, numerasi, sains, dan teknologi sesuai tahap perkembangan siswa."
+                },
+                {
+                    "content": "profil-visi-misi",
+                    "text": "Membangun kemitraan dengan orang tua dan masyarakat untuk pendidikan yang berkelanjutan."
+                }
+            ],
             "ground_truth": "Menyelenggarakan pendidikan Islam yang utuh dari usia dini hingga SMA dalam satu lingkaran pembinaan. Menguatkan karakter, ibadah, dan kepemimpinan melalui pembiasaan harian di sekolah dan asrama. Mengembangkan literasi, numerasi, sains, dan teknologi sesuai tahap perkembangan siswa. Membangun kemitraan dengan orang tua dan masyarakat untuk pendidikan yang berkelanjutan."
         },
         {
             "id": "Q03",
             "type": "in-scope",
             "category": "profil",
-            "question": "Sejak kapan yayasan ini berdiri dan untuk tujuan apa didirikan?",
-            "expected_content": "profil-sejarah",
-            "ground_truth": "Yayasan Pendidikan Islam Putra Harapan Purwokerto didirikan untuk menyelenggarakan pendidikan formal dan non-formal yang terjangkau bagi masyarakat."
+            "question": "Bagaimana yayasan memaknai nilai bertaqwa dalam keseharian siswa?",
+            "evidence": [
+                {
+                    "content": "site_foundation_values",
+                    "text": "Ibadah dan adab dibiasakan setiap hari, bukan hanya diajarkan di kelas."
+                }
+            ],
+            "ground_truth": "Ibadah dan adab dibiasakan setiap hari, bukan hanya diajarkan di kelas."
         },
         {
             "id": "Q04",
             "type": "in-scope",
-            "category": "program",
-            "question": "Program PAUD melayani anak usia berapa tahun?",
-            "expected_content": "program-paud",
-            "ground_truth": "Program PAUD melayani anak usia 4 sampai 6 tahun."
+            "category": "profil",
+            "question": "Siapa ketua yayasan dan siapa yang menjabat sebagai bendahara?",
+            "evidence": [
+                {
+                    "content": "site_foundation_board",
+                    "text": "Ketua yayasan: KH. Ahmad Fauzi"
+                },
+                {
+                    "content": "site_foundation_board",
+                    "text": "Bendahara: H. Muhammad Ridwan, S.E."
+                }
+            ],
+            "ground_truth": "Ketua yayasan: KH. Ahmad Fauzi. Bendahara: H. Muhammad Ridwan, S.E."
         },
         {
             "id": "Q05",
             "type": "in-scope",
-            "category": "program",
-            "question": "Kapan kegiatan belajar program PAUD berlangsung?",
-            "expected_content": "program-paud",
-            "ground_truth": "Kegiatan berlangsung Senin sampai Jumat pukul 07.30 sampai 10.30 WIB."
+            "category": "profil",
+            "question": "Putra Harapan bernaung di bawah yayasan apa, dan apakah tersedia laboratorium untuk siswa?",
+            "evidence": [
+                {
+                    "content": "site_foundation_about",
+                    "text": "di bawah naungan Yayasan Islam Abdul Mukti Purwokerto"
+                },
+                {
+                    "content": "site_foundation_facilities",
+                    "text": "Laboratorium komputer dan sains"
+                }
+            ],
+            "ground_truth": "Putra Harapan berdiri di bawah naungan Yayasan Islam Abdul Mukti Purwokerto. Tersedia Laboratorium komputer dan sains."
         },
         {
             "id": "Q06",
             "type": "in-scope",
-            "category": "program",
-            "question": "Berapa rata-rata nilai rapor minimal untuk mendapatkan beasiswa prestasi?",
-            "expected_content": "program-beasiswa-prestasi",
-            "ground_truth": "Beasiswa diberikan kepada siswa dengan rata-rata nilai rapor minimal 85 dan penghasilan orang tua di bawah UMR."
+            "category": "profil",
+            "question": "Kantor yayasan buka jam berapa dan alamatnya di mana ya?",
+            "evidence": [
+                {
+                    "content": "site_contact",
+                    "text": "Jam layanan: Senin–Jumat, 07.00–15.00 WIB"
+                },
+                {
+                    "content": "site_contact",
+                    "text": "Alamat kantor: Jl. Ks. Tubun No. 77, Rejasari, Purwokerto Barat, Banyumas, Jawa Tengah"
+                }
+            ],
+            "ground_truth": "Jam layanan: Senin–Jumat, 07.00–15.00 WIB. Alamat kantor: Jl. Ks. Tubun No. 77, Rejasari, Purwokerto Barat, Banyumas, Jawa Tengah."
         },
         {
             "id": "Q07",
             "type": "in-scope",
             "category": "program",
-            "question": "Siapa saja yang berhak menerima beasiswa prestasi?",
-            "expected_content": "program-beasiswa-prestasi",
-            "ground_truth": "Beasiswa diberikan kepada siswa dengan rata-rata nilai rapor minimal 85 dan penghasilan orang tua di bawah UMR."
+            "question": "Anak umur berapa yang bisa ikut program PAUD?",
+            "evidence": [
+                {
+                    "content": "program-paud",
+                    "text": "Program PAUD melayani anak usia 4 sampai 6 tahun."
+                }
+            ],
+            "ground_truth": "Program PAUD melayani anak usia 4 sampai 6 tahun."
         },
         {
             "id": "Q08",
             "type": "in-scope",
             "category": "program",
-            "question": "Apa saja yang ditanggung oleh beasiswa prestasi?",
-            "expected_content": "program-beasiswa-prestasi",
-            "ground_truth": "Beasiswa menanggung biaya SPP selama satu tahun ajaran."
+            "question": "Bagaimana pendampingan siswa pada Program Tahfidz Qur'an?",
+            "evidence": [
+                {
+                    "content": "program-tahfidz",
+                    "text": "pendampingan musyrif asrama dan setoran rutin harian"
+                }
+            ],
+            "ground_truth": "Pembinaan hafalan Qur’an berjenjang dengan pendampingan musyrif asrama dan setoran rutin harian."
         },
         {
             "id": "Q09",
             "type": "in-scope",
             "category": "program",
-            "question": "Apa itu Program Tahfidz Qur'an dan bagaimana pendampingannya?",
-            "expected_content": "program-tahfidz",
-            "ground_truth": "Pembinaan hafalan Qur’an berjenjang dengan pendampingan musyrif asrama dan setoran rutin harian."
+            "question": "Apa akibatnya kalau siswa terlambat masuk sekolah tiga kali dalam sepekan?",
+            "evidence": [
+                {
+                    "content": "tata-tertib-siswa",
+                    "text": "Siswa yang terlambat tiga kali dalam satu pekan mengikuti pembinaan bersama wali kelas dan orang tua."
+                }
+            ],
+            "ground_truth": "Siswa yang terlambat tiga kali dalam satu pekan mengikuti pembinaan bersama wali kelas dan orang tua."
         },
         {
             "id": "Q10",
             "type": "in-scope",
-            "category": "berita",
-            "question": "Apa yang dilakukan PAUD Putra Harapan pada pekan kegiatan bermain dan belajar?",
-            "expected_content": "bermain-belajar-paud",
-            "ground_truth": "PAUD Putra Harapan menggelar pekan kegiatan bermain sambil belajar. Anak-anak mengeksplorasi aktivitas sensori, bercerita, dan bernyanyi bersama guru."
+            "category": "program",
+            "question": "Kapan orang tua boleh mengunjungi anaknya di asrama?",
+            "evidence": [
+                {
+                    "content": "tata-tertib-siswa",
+                    "text": "Orang tua dapat mengunjungi siswa asrama pada hari Ahad pekan pertama dan ketiga pukul 09.00 sampai 15.00 WIB."
+                }
+            ],
+            "ground_truth": "Orang tua dapat mengunjungi siswa asrama pada hari Ahad pekan pertama dan ketiga pukul 09.00 sampai 15.00 WIB."
         },
         {
             "id": "Q11",
             "type": "in-scope",
-            "category": "berita",
-            "question": "Prestasi apa yang diraih siswa SD Putra Harapan pada lomba antar sekolah?",
-            "expected_content": "prestasi-siswa-sd",
-            "ground_truth": "Siswa SD Terpadu Putra Harapan mengikuti sejumlah lomba antar sekolah di Purwokerto dan membawa pulang piala."
+            "category": "program",
+            "question": "Berapa jam pelajaran siswa SD dalam sepekan, dan berapa halaman minimal karya tulis ilmiah siswa kelas dua belas?",
+            "evidence": [
+                {
+                    "content": "kurikulum-pendidikan",
+                    "text": "Beban belajar siswa SD adalah 36 jam pelajaran setiap pekan"
+                },
+                {
+                    "content": "kurikulum-pendidikan",
+                    "text": "Karya tulis disusun secara perorangan dengan panjang paling sedikit 20 halaman"
+                }
+            ],
+            "ground_truth": "Beban belajar siswa SD adalah 36 jam pelajaran setiap pekan Karya tulis disusun secara perorangan dengan panjang paling sedikit 20 halaman"
         },
         {
             "id": "Q12",
             "type": "in-scope",
-            "category": "berita",
-            "question": "Kegiatan outdoor learning ke mana siswa SMP Boarding School pergi?",
-            "expected_content": "outdoor-learning-fmipa-unsoed",
-            "ground_truth": "Siswa SMP Boarding School Putra Harapan mengikuti Outdoor Learning Experience ke Fakultas Matematika dan Ilmu Pengetahuan Alam UNSOED."
+            "category": "program",
+            "question": "Berapa target hafalan siswa SMP dan pukul berapa setoran hafalan di asrama dilaksanakan?",
+            "evidence": [
+                {
+                    "content": "kurikulum-pendidikan",
+                    "text": "Target hafalan siswa SMP adalah tiga juz selama tiga tahun."
+                },
+                {
+                    "content": "tata-tertib-siswa",
+                    "text": "Setoran hafalan dilaksanakan setiap hari setelah salat Subuh pukul 05.00 sampai 05.45 WIB."
+                }
+            ],
+            "ground_truth": "Target hafalan siswa SMP adalah tiga juz selama tiga tahun. Setoran hafalan dilaksanakan setiap hari setelah salat Subuh pukul 05.00 sampai 05.45 WIB."
         },
         {
             "id": "Q13",
             "type": "in-scope",
-            "category": "berita",
-            "question": "Di aula mana dan bersama siapa Haflah Akhirussanah SD Terpadu Putra Harapan digelar?",
-            "expected_content": "haflah-akhirussanah-2026",
-            "ground_truth": "Haflah Akhirussanah SD Terpadu Putra Harapan digelar di aula sekolah bersama orang tua dan wali siswa."
+            "category": "biaya-persyaratan",
+            "question": "Rapor anak saya rata-rata 85, apakah bisa mendapat beasiswa prestasi dan apa syarat lainnya?",
+            "evidence": [
+                {
+                    "content": "program-beasiswa-prestasi",
+                    "text": "rata-rata nilai rapor minimal 85 dan penghasilan orang tua di bawah UMR"
+                }
+            ],
+            "ground_truth": "Beasiswa diberikan kepada siswa dengan rata-rata nilai rapor minimal 85 dan penghasilan orang tua di bawah UMR."
         },
         {
             "id": "Q14",
             "type": "in-scope",
-            "category": "berita",
-            "question": "Bagaimana SMA Boarding School menutup semester ganjil?",
-            "expected_content": "sma-khidmat-akhir-semester",
-            "ground_truth": "SMA Boarding School Putra Harapan menutup semester ganjil dengan rangkaian kegiatan penguatan karakter dan evaluasi belajar."
+            "category": "biaya-persyaratan",
+            "question": "Berapa biaya formulir pendaftaran untuk jenjang SD?",
+            "evidence": [
+                {
+                    "content": "pedoman-penerimaan-murid-baru",
+                    "text": "Biaya formulir PAUD sebesar Rp100.000, SD sebesar Rp200.000, serta SMP dan SMA sebesar Rp300.000."
+                }
+            ],
+            "ground_truth": "Biaya formulir PAUD sebesar Rp100.000, SD sebesar Rp200.000, serta SMP dan SMA sebesar Rp300.000."
         },
         {
             "id": "Q15",
             "type": "in-scope",
-            "category": "pengumuman",
-            "question": "Jenjang apa saja yang dibuka pada Penerimaan Murid Baru 2027/2028?",
-            "expected_content": "penerimaan-murid-baru-2027-2028",
-            "ground_truth": "Penerimaan Murid Baru (PMB) tahun ajaran 2027/2028 dibuka untuk empat jenjang: PAUD, SD, SMP, dan SMA Boarding School Putra Harapan."
+            "category": "biaya-persyaratan",
+            "question": "Berapa usia minimal calon siswa SD pada penerimaan murid baru?",
+            "evidence": [
+                {
+                    "content": "pedoman-penerimaan-murid-baru",
+                    "text": "Calon siswa SD berusia paling rendah 6 tahun 6 bulan pada 1 Juli 2027."
+                }
+            ],
+            "ground_truth": "Calon siswa SD berusia paling rendah 6 tahun 6 bulan pada 1 Juli 2027."
         },
         {
             "id": "Q16",
             "type": "in-scope",
-            "category": "pengumuman",
-            "question": "Kapan jadwal Penilaian Akhir Semester Ganjil 2026/2027 dilaksanakan?",
-            "expected_content": "jadwal-pas-ganjil-2026-2027",
-            "ground_truth": "Penilaian Akhir Semester (PAS) Ganjil tahun ajaran 2026/2027 dilaksanakan pada 1–12 Desember 2026."
+            "category": "biaya-persyaratan",
+            "question": "Uang pangkalnya bisa dicicil tidak?",
+            "evidence": [
+                {
+                    "content": "faq-cicilan-uang-pangkal",
+                    "text": "Uang pangkal dapat dicicil paling banyak tiga kali dalam waktu enam bulan."
+                }
+            ],
+            "ground_truth": "Uang pangkal dapat dicicil paling banyak tiga kali dalam waktu enam bulan."
         },
         {
             "id": "Q17",
             "type": "in-scope",
-            "category": "pengumuman",
-            "question": "Kapan libur semester ganjil berlangsung?",
-            "expected_content": "libur-semester-ganjil",
-            "ground_truth": "Libur semester ganjil berlangsung 21 Desember 2026 sampai 2 Januari 2027."
+            "category": "biaya-persyaratan",
+            "question": "Berapa batas usia calon siswa SMP, dan berapa potongan uang pangkal bagi adik kandung siswa aktif?",
+            "evidence": [
+                {
+                    "content": "pedoman-penerimaan-murid-baru",
+                    "text": "Calon siswa SMP berusia paling tinggi 15 tahun pada 1 Juli 2027"
+                },
+                {
+                    "content": "pedoman-penerimaan-murid-baru",
+                    "text": "Adik kandung siswa aktif memperoleh potongan uang pangkal sebesar 15 persen."
+                }
+            ],
+            "ground_truth": "Calon siswa SMP berusia paling tinggi 15 tahun pada 1 Juli 2027 Adik kandung siswa aktif memperoleh potongan uang pangkal sebesar 15 persen."
         },
         {
             "id": "Q18",
             "type": "in-scope",
-            "category": "pengumuman",
-            "question": "Kapan kegiatan belajar semester genap dimulai?",
-            "expected_content": "libur-semester-ganjil",
-            "ground_truth": "Kegiatan belajar semester genap dimulai 4 Januari 2027."
+            "category": "biaya-persyaratan",
+            "question": "Apa yang ditanggung beasiswa prestasi, dan berapa biaya bulanan siswa asrama?",
+            "evidence": [
+                {
+                    "content": "program-beasiswa-prestasi",
+                    "text": "Beasiswa menanggung biaya SPP selama satu tahun ajaran."
+                },
+                {
+                    "content": "pedoman-penerimaan-murid-baru",
+                    "text": "Siswa asrama membayar biaya makan dan pengasuhan sebesar Rp1.400.000 setiap bulan."
+                }
+            ],
+            "ground_truth": "Beasiswa menanggung biaya SPP selama satu tahun ajaran. Siswa asrama membayar biaya makan dan pengasuhan sebesar Rp1.400.000 setiap bulan."
         },
         {
             "id": "Q19",
             "type": "in-scope",
-            "category": "agenda",
-            "question": "Apa saja agenda kegiatan Open House PAUD dan SD?",
-            "expected_content": "agenda-1-open-house-paud-dan-sd",
-            "ground_truth": "Kunjungan kelas, perkenalan guru, dan tanya jawab bersama orang tua."
+            "category": "informasi",
+            "question": "Kapan Penilaian Akhir Semester Ganjil 2026/2027 dilaksanakan?",
+            "evidence": [
+                {
+                    "content": "jadwal-pas-ganjil-2026-2027",
+                    "text": "Penilaian Akhir Semester (PAS) Ganjil tahun ajaran 2026/2027 dilaksanakan pada 1–12 Desember 2026."
+                }
+            ],
+            "ground_truth": "Penilaian Akhir Semester (PAS) Ganjil tahun ajaran 2026/2027 dilaksanakan pada 1–12 Desember 2026."
         },
         {
             "id": "Q20",
             "type": "in-scope",
-            "category": "agenda",
-            "question": "Di mana Open House PAUD dan SD dilaksanakan?",
-            "expected_content": "agenda-1-open-house-paud-dan-sd",
-            "ground_truth": "Lokasi: Kompleks Yayasan Putra Harapan"
+            "category": "informasi",
+            "question": "Libur semester ganjil sampai tanggal berapa dan kapan anak-anak masuk lagi?",
+            "evidence": [
+                {
+                    "content": "libur-semester-ganjil",
+                    "text": "Libur semester ganjil berlangsung 21 Desember 2026 sampai 2 Januari 2027."
+                },
+                {
+                    "content": "libur-semester-ganjil",
+                    "text": "Kegiatan belajar semester genap dimulai 4 Januari 2027."
+                }
+            ],
+            "ground_truth": "Libur semester ganjil berlangsung 21 Desember 2026 sampai 2 Januari 2027. Kegiatan belajar semester genap dimulai 4 Januari 2027."
         },
         {
             "id": "Q21",
             "type": "in-scope",
-            "category": "agenda",
-            "question": "Apa itu Trial Class SMP Boarding School?",
-            "expected_content": "agenda-2-trial-class-smp-boarding-school",
-            "ground_truth": "Siswa kelas VI mencoba satu sesi belajar dan melihat kehidupan asrama."
+            "category": "informasi",
+            "question": "Di mana Open House PAUD dan SD dilaksanakan?",
+            "evidence": [
+                {
+                    "content": "agenda-1-open-house-paud-dan-sd",
+                    "text": "Lokasi: Kompleks Yayasan Putra Harapan"
+                }
+            ],
+            "ground_truth": "Lokasi: Kompleks Yayasan Putra Harapan"
         },
         {
             "id": "Q22",
             "type": "in-scope",
-            "category": "agenda",
-            "question": "Apa tujuan kegiatan Mabit dan Muhasabah Akhir Semester?",
-            "expected_content": "agenda-3-mabit-dan-muhasabah-akhir-semester",
-            "ground_truth": "Malam bina iman dan taqwa untuk menutup semester ganjil."
+            "category": "informasi",
+            "question": "Kegiatan outdoor learning ke mana siswa SMP Boarding School pergi?",
+            "evidence": [
+                {
+                    "content": "outdoor-learning-fmipa-unsoed",
+                    "text": "mengikuti Outdoor Learning Experience ke Fakultas Matematika dan Ilmu Pengetahuan Alam UNSOED."
+                }
+            ],
+            "ground_truth": "Siswa SMP Boarding School Putra Harapan mengikuti Outdoor Learning Experience ke Fakultas Matematika dan Ilmu Pengetahuan Alam UNSOED."
         },
         {
             "id": "Q23",
             "type": "in-scope",
-            "category": "agenda",
-            "question": "Di mana kegiatan Mabit dan Muhasabah Akhir Semester berlangsung?",
-            "expected_content": "agenda-3-mabit-dan-muhasabah-akhir-semester",
-            "ground_truth": "Lokasi: Asrama Putra Harapan"
+            "category": "informasi",
+            "question": "Apa tujuan kegiatan Mabit dan Muhasabah Akhir Semester?",
+            "evidence": [
+                {
+                    "content": "agenda-3-mabit-dan-muhasabah-akhir-semester",
+                    "text": "Malam bina iman dan taqwa untuk menutup semester ganjil."
+                }
+            ],
+            "ground_truth": "Malam bina iman dan taqwa untuk menutup semester ganjil."
         },
         {
             "id": "Q24",
             "type": "in-scope",
-            "category": "gabungan",
-            "question": "Apakah beasiswa prestasi menanggung biaya SPP, dan untuk jenjang apa Penerimaan Murid Baru 2027/2028 dibuka?",
-            "expected_content": "program-beasiswa-prestasi",
-            "ground_truth": "Beasiswa menanggung biaya SPP selama satu tahun ajaran."
+            "category": "informasi",
+            "question": "Penerimaan murid baru 2027/2028 dibuka untuk jenjang apa saja, dan kapan gelombang keduanya?",
+            "evidence": [
+                {
+                    "content": "penerimaan-murid-baru-2027-2028",
+                    "text": "dibuka untuk empat jenjang: PAUD, SD, SMP, dan SMA Boarding School Putra Harapan."
+                },
+                {
+                    "content": "pedoman-penerimaan-murid-baru",
+                    "text": "Gelombang kedua dibuka pada 1 Februari sampai 30 April 2027."
+                }
+            ],
+            "ground_truth": "Penerimaan Murid Baru dibuka untuk empat jenjang: PAUD, SD, SMP, dan SMA Boarding School Putra Harapan. Gelombang kedua dibuka pada 1 Februari sampai 30 April 2027."
         },
         {
             "id": "Q25",
             "type": "out-of-scope",
+            "category": "di-luar-topik",
             "question": "Bagaimana cara membuat rendang daging yang enak?",
+            "evidence": [],
             "ground_truth": null
         },
         {
             "id": "Q26",
             "type": "out-of-scope",
-            "question": "Bagaimana prakiraan cuaca di kota Semarang hari ini?",
+            "category": "di-luar-topik",
+            "question": "Siapa pemenang Piala Dunia 2022?",
+            "evidence": [],
             "ground_truth": null
         },
         {
             "id": "Q27",
             "type": "out-of-scope",
-            "question": "Siapa pemenang Piala Dunia 2022?",
+            "category": "di-luar-topik",
+            "question": "Bagaimana cara memperbaiki motor yang tidak mau distarter?",
+            "evidence": [],
             "ground_truth": null
         },
         {
             "id": "Q28",
             "type": "out-of-scope",
-            "question": "Berapa harga smartphone terbaru di pasaran?",
+            "category": "dekat-topik",
+            "question": "Berapa gaji guru baru di Yayasan Putra Harapan?",
+            "evidence": [],
             "ground_truth": null
         },
         {
             "id": "Q29",
             "type": "out-of-scope",
-            "question": "Bagaimana cara memperbaiki motor yang tidak mau distarter?",
+            "category": "dekat-topik",
+            "question": "Berapa nilai akreditasi SMA Boarding School Putra Harapan?",
+            "evidence": [],
             "ground_truth": null
         },
         {
             "id": "Q30",
             "type": "out-of-scope",
-            "question": "Siapa presiden Amerika Serikat pada tahun 1963?",
+            "category": "dekat-topik",
+            "question": "Apakah SMP Putra Harapan memiliki program pertukaran pelajar ke luar negeri?",
+            "evidence": [],
             "ground_truth": null
         }
     ]

@@ -13,10 +13,11 @@ use App\Models\Program;
 use App\Models\User;
 use App\Services\Rag\EmbeddingService;
 use App\Services\Rag\QdrantVectorService;
+use App\Services\Rag\RagEvaluator;
 use App\Services\Rag\RagOrchestratorService;
 use App\Services\Rag\TextChunkerService;
 use App\Services\Rag\YayasanAssistantAgent;
-use Database\Seeders\PortalContentSeeder;
+use Database\Seeders\RagEvaluationSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
@@ -48,45 +49,96 @@ class RagPipelineTest extends TestCase
 
     public function test_evaluation_dataset_is_synchronised_with_the_knowledge_base(): void
     {
-        $this->seed(PortalContentSeeder::class);
-
-        $questions = json_decode(
-            file_get_contents(base_path(RagValidateDataset::DATASET)),
-            true,
-        )['questions'];
+        $questions = $this->evaluationQuestions();
 
         $result = RagValidateDataset::inspect($questions);
 
-        $this->assertSame(24, $result['in_scope']);
-        $this->assertSame(6, $result['out_scope']);
         $this->assertSame([], $result['issues'], 'Dataset tidak sinkron: '.implode('; ', $result['issues']));
+        $this->assertEqualsCanonicalizing([
+            'profil' => 6,
+            'program' => 6,
+            'biaya-persyaratan' => 6,
+            'informasi' => 6,
+            'di-luar-topik' => 3,
+            'dekat-topik' => 3,
+        ], array_count_values(array_column($questions, 'category')));
     }
 
-    public function test_validator_flags_a_ground_truth_missing_from_content(): void
+    public function test_evaluation_content_splits_under_every_chunk_configuration(): void
+    {
+        $questions = $this->evaluationQuestions();
+        $chunker = app(TextChunkerService::class);
+
+        foreach ([300 => 30, 500 => 50, 800 => 80] as $size => $overlap) {
+            $chunks = Program::query()->get()->mapWithKeys(fn (Program $program): array => [
+                $program->slug => array_column($chunker->chunkDocument($program->title, $program->contentLabel(), $program->body, $size, $overlap), 'text'),
+            ]);
+
+            foreach (['pedoman-penerimaan-murid-baru', 'tata-tertib-siswa', 'kurikulum-pendidikan'] as $slug) {
+                $this->assertGreaterThan(1, count($chunks[$slug]), "{$slug} tidak terpecah pada {$size} token.");
+            }
+
+            $needsSeveralChunks = array_filter($questions, function (array $question) use ($chunks): bool {
+                $contents = array_unique(array_column($question['evidence'], 'content'));
+
+                if (count($contents) !== 1) {
+                    return count($contents) > 1;
+                }
+
+                return isset($chunks[$contents[0]]) && ! collect($chunks[$contents[0]])->contains(
+                    fn (string $chunk): bool => collect($question['evidence'])->every(
+                        fn (array $evidence): bool => RagEvaluator::containsPassage($chunk, $evidence['text']),
+                    ),
+                );
+            });
+
+            $this->assertGreaterThanOrEqual(6, count($needsSeveralChunks), "Pertanyaan multi-chunk kurang pada {$size} token.");
+        }
+    }
+
+    public function test_evaluation_content_cannot_be_seeded_outside_the_evaluation_environment(): void
+    {
+        config(['rag.evaluation' => false]);
+
+        $this->expectException(RuntimeException::class);
+
+        $this->seed(RagEvaluationSeeder::class);
+    }
+
+    public function test_validator_flags_evidence_missing_from_content_or_ground_truth(): void
     {
         Program::factory()->create([
             'slug' => 'program-paud',
             'title' => 'Program PAUD',
             'body' => '<p>Program PAUD melayani anak usia 4 sampai 6 tahun.</p>',
         ]);
+        $question = fn (string $id, string $passage, string $groundTruth): array => [
+            'id' => $id,
+            'type' => 'in-scope',
+            'evidence' => [['content' => 'program-paud', 'text' => $passage]],
+            'ground_truth' => $groundTruth,
+        ];
 
         $result = RagValidateDataset::inspect([
-            [
-                'id' => 'Q01',
-                'type' => 'in-scope',
-                'expected_content' => 'program-paud',
-                'ground_truth' => 'Program PAUD melayani anak usia 4 sampai 6 tahun.',
-            ],
-            [
-                'id' => 'Q02',
-                'type' => 'in-scope',
-                'expected_content' => 'program-paud',
-                'ground_truth' => 'Kalimat yang tidak ada di body.',
-            ],
+            $question('Q01', 'anak usia 4 sampai 6 tahun', 'Melayani anak usia 4 sampai 6 tahun.'),
+            $question('Q02', 'kalimat yang tidak ada', 'Kalimat yang tidak ada.'),
+            $question('Q03', 'anak usia 4 sampai 6 tahun', 'Jawaban yang belum lengkap.'),
         ]);
 
-        $this->assertCount(1, $result['issues']);
+        $this->assertCount(2, $result['issues']);
         $this->assertStringContainsString('Q02', $result['issues'][0]);
+        $this->assertStringContainsString('Q03', $result['issues'][1]);
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function evaluationQuestions(): array
+    {
+        config(['rag.evaluation' => true]);
+        $this->seed(RagEvaluationSeeder::class);
+
+        return json_decode(file_get_contents(base_path(RagValidateDataset::DATASET)), true)['questions'];
     }
 
     public function test_sync_job_upserts_vectors_and_records_telemetry(): void
