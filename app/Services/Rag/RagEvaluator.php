@@ -4,9 +4,11 @@ namespace App\Services\Rag;
 
 use App\ContentType;
 use App\Jobs\SyncContentVectorJob;
+use App\Jobs\SyncSiteKnowledgeJob;
 use App\Models\Concerns\IndexableContent;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
 /**
@@ -25,10 +27,28 @@ class RagEvaluator
      */
     public function inScopeQuestions(string $datasetPath): Collection
     {
+        return $this->questions($datasetPath, 'in-scope');
+    }
+
+    /**
+     * Load the questions the knowledge base has no answer for.
+     *
+     * @return Collection<int, array<string, mixed>>
+     */
+    public function outOfScopeQuestions(string $datasetPath): Collection
+    {
+        return $this->questions($datasetPath, 'out-of-scope');
+    }
+
+    /**
+     * @return Collection<int, array<string, mixed>>
+     */
+    private function questions(string $datasetPath, string $type): Collection
+    {
         $dataset = json_decode((string) file_get_contents($datasetPath), true);
         $questions = is_array($dataset['questions'] ?? null) ? $dataset['questions'] : [];
 
-        return collect($questions)->where('type', 'in-scope')->values();
+        return collect($questions)->where('type', $type)->values();
     }
 
     /**
@@ -55,60 +75,60 @@ class RagEvaluator
                 $onEach($done, $total);
             }
         }
+
+        retry(3, fn () => SyncSiteKnowledgeJob::dispatchSync(), 2000);
     }
 
     /**
-     * Slug => deterministic-key prefix map (e.g. "program-paud" => "program_1_").
-     *
-     * @return Collection<string, string>
+     * Whether a passage appears in the text, ignoring case and whitespace.
      */
-    public function keyPrefixes(): Collection
+    public static function containsPassage(string $text, string $passage): bool
     {
-        return $this->allContents()->mapWithKeys(
-            fn (IndexableContent&Model $content): array => [
-                (string) $content->getAttribute('slug') => $this->keyPrefix($content),
-            ],
-        );
-    }
+        $normalize = fn (string $value): string => Str::of($value)->lower()->squish()->toString();
 
-    private function keyPrefix(IndexableContent&Model $content): string
-    {
-        return "{$content->ragCategory()}_{$content->getKey()}_";
+        return $passage !== '' && str_contains($normalize($text), $normalize($passage));
     }
 
     /**
-     * Score Hit Rate@K for the given questions.
+     * Score Hit Rate@K: a question is a hit when every passage it needs is in
+     * the Top-K chunks. Matching on passages instead of documents keeps the
+     * score sensitive to chunk size when a document has several chunks.
      *
      * @param  Collection<int, array<string, mixed>>  $questions
-     * @param  Collection<string, string>  $prefixes
      * @return array{hit_rate: float, hits: int, total: int, avg_retrieval_ms: float, rows: array<int, array<string, mixed>>}
      */
-    public function hitRate(Collection $questions, Collection $prefixes, int $delayMicros = 0): array
+    public function hitRate(Collection $questions, int $delayMicros = 0): array
     {
         $rows = [];
         $latencies = [];
+        $cacheQuestions = config('rag.question_embedding_cache');
+        config(['rag.question_embedding_cache' => false]);
 
-        foreach ($questions as $index => $question) {
-            $retrieval = retry(3, fn (): array => $this->rag->retrieve((string) $question['question']), 2000);
-            $keys = $this->rag->sourcesFromHits($retrieval['hits']);
-            $prefix = $prefixes->get((string) $question['expected_content']);
+        try {
+            foreach ($questions as $index => $question) {
+                $retrieval = retry(3, fn (): array => $this->rag->retrieve((string) $question['question'], includeListing: false), 2000);
+                $chunks = array_map(fn (array $hit): string => (string) ($hit['payload']['chunk_text'] ?? ''), $retrieval['hits']);
+                $passages = array_column($question['evidence'], 'text');
+                $found = count(array_filter($passages, fn (string $passage): bool => collect($chunks)->contains(
+                    fn (string $chunk): bool => self::containsPassage($chunk, $passage),
+                )));
 
-            $hit = $prefix !== null && collect($keys)->contains(
-                fn (string $key): bool => Str::startsWith($key, $prefix),
-            );
+                $latencies[] = $retrieval['embedding_ms'] + $retrieval['vector_db_ms'];
 
-            $latencies[] = $retrieval['embedding_ms'] + $retrieval['vector_db_ms'];
+                $rows[] = [
+                    'id' => $question['id'],
+                    'expected_content' => implode(', ', array_unique(array_column($question['evidence'], 'content'))),
+                    'retrieved' => implode(', ', $this->rag->sourcesFromHits($retrieval['hits'])),
+                    'evidence_found' => "{$found}/".count($passages),
+                    'hit' => $passages !== [] && $found === count($passages) ? 'YA' : 'TIDAK',
+                ];
 
-            $rows[] = [
-                'id' => $question['id'],
-                'expected_content' => $question['expected_content'],
-                'retrieved' => implode(', ', $keys),
-                'hit' => $hit ? 'YA' : 'TIDAK',
-            ];
-
-            if ($delayMicros > 0 && $index < $questions->count() - 1) {
-                usleep($delayMicros);
+                if ($delayMicros > 0 && $index < $questions->count() - 1) {
+                    usleep($delayMicros);
+                }
             }
+        } finally {
+            config(['rag.question_embedding_cache' => $cacheQuestions]);
         }
 
         $hits = count(array_filter($rows, fn (array $row): bool => $row['hit'] === 'YA'));
@@ -121,6 +141,95 @@ class RagEvaluator
             'avg_retrieval_ms' => round(array_sum($latencies) / max(1, count($latencies)), 2),
             'rows' => $rows,
         ];
+    }
+
+    /**
+     * Ask the chatbot every question without the answer cache,
+     * question vector cache, or fallback provider, so each answer is timed in
+     * full and comes from the same model and the current index. Rate limits are waited out instead of switching models.
+     *
+     * @param  Collection<int, array<string, mixed>>  $questions
+     * @param  callable(): void|null  $onEach
+     * @return array<int, array{id: string, category: string, question: string, answer: string, contexts: array<int, string>, ground_truth: string|null, refused: bool}>
+     */
+    public function answers(Collection $questions, int $delayMicros = 0, ?callable $onEach = null): array
+    {
+        $rows = [];
+        $cacheTtl = config('rag.answer_cache_ttl');
+        $providers = config('rag.llm_providers');
+        $cacheQuestions = config('rag.question_embedding_cache');
+        config([
+            'rag.answer_cache_ttl' => 0,
+            'rag.question_embedding_cache' => false,
+            'rag.llm_providers' => array_slice($providers, 0, 1),
+        ]);
+
+        try {
+            foreach ($questions as $index => $question) {
+                $result = retry([3000, 20000, 60000], fn (): array => $this->rag->ask((string) $question['question']));
+
+                $rows[] = [
+                    'id' => (string) $question['id'],
+                    'category' => (string) ($question['category'] ?? ''),
+                    'question' => (string) $question['question'],
+                    'answer' => $result['answer'],
+                    'contexts' => $result['contexts'],
+                    'ground_truth' => $question['ground_truth'] ?? null,
+                    'refused' => $result['refused'],
+                ];
+
+                if ($onEach !== null) {
+                    $onEach();
+                }
+
+                if ($delayMicros > 0 && $index < $questions->count() - 1) {
+                    usleep($delayMicros);
+                }
+            }
+        } finally {
+            config([
+                'rag.answer_cache_ttl' => $cacheTtl,
+                'rag.question_embedding_cache' => $cacheQuestions,
+                'rag.llm_providers' => $providers,
+            ]);
+        }
+
+        return $rows;
+    }
+
+    /**
+     * Save the RAGAS input for one configuration and measure its refusal rates.
+     *
+     * @return array{refusal_rate: float, wrong_refusal_rate: float, answers_file: string}
+     */
+    public function exportAnswers(string $datasetPath, string $directory, int $chunkSize, int $topK, int $delayMicros = 0): array
+    {
+        $answers = $this->answers($this->inScopeQuestions($datasetPath), $delayMicros);
+        $outOfScope = $this->answers($this->outOfScopeQuestions($datasetPath), $delayMicros);
+        $name = "chunk{$chunkSize}_topk{$topK}.json";
+        $flags = JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR;
+
+        File::ensureDirectoryExists($directory);
+        File::put("{$directory}/jawaban_{$name}", json_encode($answers, $flags));
+        File::put("{$directory}/penolakan_{$name}", json_encode($outOfScope, $flags));
+
+        return [
+            'refusal_rate' => $this->refusalRate($outOfScope),
+            'wrong_refusal_rate' => $this->refusalRate($answers),
+            'answers_file' => "jawaban_{$name}",
+        ];
+    }
+
+    /**
+     * Share of answers that refused, in percent.
+     *
+     * @param  array<int, array{refused: bool}>  $answers
+     */
+    public function refusalRate(array $answers): float
+    {
+        $refused = count(array_filter($answers, fn (array $answer): bool => $answer['refused']));
+
+        return $answers === [] ? 0.0 : round($refused / count($answers) * 100, 2);
     }
 
     /**

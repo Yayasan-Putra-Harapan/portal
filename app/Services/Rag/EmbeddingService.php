@@ -21,7 +21,7 @@ class EmbeddingService
     {
         return retry(
             [300],
-            fn (): array => $this->generate($questions, 'RETRIEVAL_QUERY', 8),
+            fn (): array => $this->generate($questions, 'RETRIEVAL_QUERY', 8, (bool) config('rag.question_embedding_cache', true)),
             when: fn (Throwable $e): bool => $e instanceof FailoverableException,
         );
     }
@@ -53,7 +53,7 @@ class EmbeddingService
      * @param  array<int, string>  $texts
      * @return array<int, array<float>>
      */
-    private function generate(array $texts, string $taskType, int $timeoutSeconds): array
+    private function generate(array $texts, string $taskType, int $timeoutSeconds, bool $cache = true): array
     {
         return Embeddings::for($texts)
             ->dimensions((int) config('rag.qdrant.dimension'))
@@ -61,7 +61,7 @@ class EmbeddingService
                 ? ['taskType' => $taskType]
                 : [])
             ->timeout($timeoutSeconds)
-            ->cache()
+            ->cache($cache ? null : 0)
             ->generate()
             ->embeddings;
     }

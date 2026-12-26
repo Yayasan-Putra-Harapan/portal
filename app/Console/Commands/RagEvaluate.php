@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\File;
     {--top-k=3 : Jumlah chunk yang diambil}
     {--limit=0 : Batasi jumlah pertanyaan (0 = semua)}
     {--delay=1 : Jeda antar pertanyaan dalam detik}
-    {--skip-index : Jangan re-index konten (mis. hanya mengubah Top-K)}')]
+    {--skip-index : Jangan re-index konten (mis. hanya mengubah Top-K)}
+    {--with-answers : Ajukan juga 30 pertanyaan ke chatbot untuk RAGAS dan tingkat penolakan}')]
 #[Description('Re-index konten lalu hitung Hit Rate@K untuk 24 pertanyaan in-scope')]
 class RagEvaluate extends Command
 {
@@ -50,7 +51,6 @@ class RagEvaluate extends Command
             'rag.top_k' => $topK,
         ]);
 
-        $prefixes = $evaluator->keyPrefixes();
         $contentCount = $evaluator->allContents()->count();
 
         $this->info("Re-indexing {$contentCount} konten (chunk={$chunkSize}, overlap={$overlap}, top_k={$topK})...");
@@ -69,14 +69,15 @@ class RagEvaluate extends Command
 
         $this->newLine(2);
 
-        $metrics = $evaluator->hitRate($questions, $prefixes, $delayMicros);
+        $metrics = $evaluator->hitRate($questions, $delayMicros);
 
         $this->table(
-            ['Pertanyaan', 'Konten Target', 'Top-K Terambil', 'Hit'],
+            ['Pertanyaan', 'Konten Target', 'Top-K Terambil', 'Bukti', 'Hit'],
             array_map(fn (array $row): array => [
                 $row['id'],
                 $row['expected_content'],
                 $row['retrieved'],
+                $row['evidence_found'],
                 $row['hit'],
             ], $metrics['rows']),
         );
@@ -90,6 +91,13 @@ class RagEvaluate extends Command
             return self::SUCCESS;
         }
 
+        $answers = [];
+
+        if ($this->option('with-answers')) {
+            $answers = $evaluator->exportAnswers($datasetPath, storage_path(self::OUTPUT_DIR), $chunkSize, $topK, $delayMicros);
+            $this->info("Penolakan out-of-scope: {$answers['refusal_rate']}% · penolakan keliru in-scope: {$answers['wrong_refusal_rate']}%");
+        }
+
         $outputPath = storage_path(self::OUTPUT_DIR."/chunk{$chunkSize}_overlap{$overlap}_topk{$topK}.json");
         File::ensureDirectoryExists(dirname($outputPath));
         File::put($outputPath, json_encode([
@@ -100,6 +108,7 @@ class RagEvaluate extends Command
             'total' => $metrics['total'],
             'avg_retrieval_ms' => $metrics['avg_retrieval_ms'],
             'rows' => $metrics['rows'],
+            ...$answers,
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
 
         $this->info("Hasil disimpan: {$outputPath}");

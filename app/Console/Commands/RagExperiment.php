@@ -11,7 +11,8 @@ use Illuminate\Support\Facades\File;
 
 #[Signature('rag:experiment
     {--delay=0 : Jeda antar pertanyaan dalam detik}
-    {--topk-only : Hanya bandingkan Top-K 3 vs 5 pada konfigurasi chunk yang sedang aktif (tanpa re-index)}')]
+    {--topk-only : Hanya bandingkan Top-K 3 vs 5 pada konfigurasi chunk yang sedang aktif (tanpa re-index)}
+    {--with-answers : Ajukan 30 pertanyaan ke chatbot pada setiap konfigurasi untuk RAGAS dan tingkat penolakan}')]
 #[Description('Matriks eksperimen chunk (300/500/800) dan Top-K (3/5) untuk Hit Rate@K — artefak Bab 4')]
 class RagExperiment extends Command
 {
@@ -37,7 +38,6 @@ class RagExperiment extends Command
         }
 
         $questions = $evaluator->inScopeQuestions($datasetPath);
-        $prefixes = $evaluator->keyPrefixes();
         $delayMicros = (int) round(((float) $this->option('delay')) * 1_000_000);
         $results = [];
 
@@ -49,7 +49,7 @@ class RagExperiment extends Command
 
             foreach ([3, 5] as $topK) {
                 $this->line("  Top-K {$topK}");
-                $results[] = $this->runConfig($evaluator, $questions, $prefixes, $chunk, $overlap, $topK, $delayMicros, true);
+                $results[] = $this->runConfig($evaluator, $questions, $chunk, $overlap, $topK, $delayMicros, true);
             }
 
             $bestChunk = $chunk;
@@ -60,7 +60,7 @@ class RagExperiment extends Command
             // Tahap 1: compare chunk sizes at the current Top-K.
             foreach (self::CHUNK_PHASE as $config) {
                 $this->line("  Chunk {$config['chunk']} / overlap {$config['overlap']}");
-                $results[] = $this->runConfig($evaluator, $questions, $prefixes, $config['chunk'], $config['overlap'], (int) config('rag.top_k'), $delayMicros, false);
+                $results[] = $this->runConfig($evaluator, $questions, $config['chunk'], $config['overlap'], (int) config('rag.top_k'), $delayMicros, false);
             }
 
             // Tahap 2: best chunk size, compare Top-K 3 vs 5.
@@ -76,7 +76,7 @@ class RagExperiment extends Command
 
             foreach ([3, 5] as $topK) {
                 $this->line("  Top-K {$topK}");
-                $results[] = $this->runConfig($evaluator, $questions, $prefixes, $bestChunk, $bestOverlap, $topK, $delayMicros, true);
+                $results[] = $this->runConfig($evaluator, $questions, $bestChunk, $bestOverlap, $topK, $delayMicros, true);
             }
         }
 
@@ -88,13 +88,11 @@ class RagExperiment extends Command
 
     /**
      * @param  Collection<int, array<string, mixed>>  $questions
-     * @param  Collection<string, string>  $prefixes
      * @return array<string, mixed>
      */
     private function runConfig(
         RagEvaluator $evaluator,
-        $questions,
-        $prefixes,
+        Collection $questions,
         int $chunkSize,
         int $overlap,
         int $topK,
@@ -106,7 +104,7 @@ class RagExperiment extends Command
         }
 
         config(['rag.top_k' => $topK]);
-        $metrics = $evaluator->hitRate($questions, $prefixes, $delayMicros);
+        $metrics = $evaluator->hitRate($questions, $delayMicros);
 
         $result = [
             'chunk' => $chunkSize,
@@ -118,6 +116,11 @@ class RagExperiment extends Command
             'avg_retrieval_ms' => $metrics['avg_retrieval_ms'],
             'rows' => $metrics['rows'],
         ];
+
+        if ($this->option('with-answers')) {
+            $result = [...$result, ...$evaluator->exportAnswers(base_path(self::DATASET), storage_path(self::OUTPUT_DIR), $chunkSize, $topK, $delayMicros)];
+            $this->info("  → Penolakan out-of-scope: {$result['refusal_rate']}% · penolakan keliru in-scope: {$result['wrong_refusal_rate']}%");
+        }
 
         $this->info("  → Hit Rate@{$topK}: {$metrics['hits']}/{$metrics['total']} ({$metrics['hit_rate']}%) · {$metrics['avg_retrieval_ms']} ms");
 
@@ -160,10 +163,10 @@ class RagExperiment extends Command
             'results' => $results,
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
 
-        $csv = "chunk_size,overlap,top_k,hit_rate,hits,total,avg_retrieval_ms\n";
+        $csv = "chunk_size,overlap,top_k,hit_rate,hits,total,avg_retrieval_ms,refusal_rate,wrong_refusal_rate\n";
 
         foreach ($results as $r) {
-            $csv .= "{$r['chunk']},{$r['overlap']},{$r['top_k']},{$r['hit_rate']},{$r['hits']},{$r['total']},{$r['avg_retrieval_ms']}\n";
+            $csv .= "{$r['chunk']},{$r['overlap']},{$r['top_k']},{$r['hit_rate']},{$r['hits']},{$r['total']},{$r['avg_retrieval_ms']},".($r['refusal_rate'] ?? '').','.($r['wrong_refusal_rate'] ?? '')."\n";
         }
 
         File::put("{$dir}/eksperimen_chunk_topk.csv", $csv);

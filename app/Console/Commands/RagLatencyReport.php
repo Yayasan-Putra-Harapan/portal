@@ -7,10 +7,12 @@ use App\Services\Rag\RagEvaluator;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\File;
 
-#[Signature('rag:latency-report : Ringkas latensi pipeline (rata-rata/median/p95) per operasi dari telemetry')]
-#[Description('Ekspor ringkasan latensi pengindeksan & tanya jawab ke CSV — artefak Bab 4')]
+#[Signature('rag:latency-report
+    {--since= : Hanya telemetri sejak waktu ini (contoh: "2027-01-10 08:00")}')]
+#[Description('Ekspor ringkasan latensi pengindeksan (termasuk antrean) & tanya jawab ke CSV — artefak Bab 4')]
 class RagLatencyReport extends Command
 {
     private const OUTPUT = 'app/rag_evaluation/laporan_latensi.csv';
@@ -24,16 +26,22 @@ class RagLatencyReport extends Command
 
     public function handle(RagEvaluator $evaluator): int
     {
+        $since = $this->option('since');
         $rows = [];
 
         foreach (self::OPERATIONS as $operation => $label) {
-            $logs = RagTelemetryLog::query()->where('operation_type', $operation)->get();
+            $logs = RagTelemetryLog::query()
+                ->where('operation_type', $operation)
+                ->when($since, fn ($query) => $query->where('created_at', '>=', Carbon::parse($since)))
+                ->get();
 
             if ($logs->isEmpty()) {
                 continue;
             }
 
-            $total = $evaluator->latencyStats($logs->pluck('total_latency_ms')->map(fn ($v): float => (float) $v)->all());
+            $total = $evaluator->latencyStats($logs->map(
+                fn (RagTelemetryLog $log): float => (float) $log->queue_wait_ms + $log->total_latency_ms,
+            )->all());
 
             $rows[] = [
                 'operation' => $operation,
@@ -42,6 +50,7 @@ class RagLatencyReport extends Command
                 'total_avg' => $total['avg'],
                 'total_median' => $total['median'],
                 'total_p95' => $total['p95'],
+                'queue_wait_avg' => $this->avg($logs->pluck('queue_wait_ms')->all()),
                 'embedding_avg' => $this->avg($logs->pluck('embedding_ms')->all()),
                 'vector_db_avg' => $this->avg($logs->pluck('vector_db_ms')->all()),
                 'llm_avg' => $this->avg($logs->pluck('llm_generation_ms')->all()),
@@ -56,13 +65,14 @@ class RagLatencyReport extends Command
         }
 
         $this->table(
-            ['Operasi', 'n', 'Rata-rata', 'Median', 'p95', 'Embed', 'VectorDB', 'LLM'],
+            ['Operasi', 'n', 'Rata-rata', 'Median', 'p95', 'Antrean', 'Embed', 'VectorDB', 'LLM'],
             array_map(fn (array $r): array => [
                 $r['label'],
                 $r['n'],
                 $r['total_avg'],
                 $r['total_median'],
                 $r['total_p95'],
+                $r['queue_wait_avg'],
                 $r['embedding_avg'],
                 $r['vector_db_avg'],
                 $r['llm_avg'],
@@ -72,10 +82,10 @@ class RagLatencyReport extends Command
         $path = storage_path(self::OUTPUT);
         File::ensureDirectoryExists(dirname($path));
 
-        $csv = "operation,label,n,total_avg_ms,total_median_ms,total_p95_ms,embedding_avg_ms,vector_db_avg_ms,llm_avg_ms,preprocess_avg_ms\n";
+        $csv = "operation,label,n,total_avg_ms,total_median_ms,total_p95_ms,queue_wait_avg_ms,embedding_avg_ms,vector_db_avg_ms,llm_avg_ms,preprocess_avg_ms\n";
 
         foreach ($rows as $r) {
-            $csv .= "{$r['operation']},{$r['label']},{$r['n']},{$r['total_avg']},{$r['total_median']},{$r['total_p95']},{$r['embedding_avg']},{$r['vector_db_avg']},{$r['llm_avg']},{$r['preprocess_avg']}\n";
+            $csv .= "{$r['operation']},{$r['label']},{$r['n']},{$r['total_avg']},{$r['total_median']},{$r['total_p95']},{$r['queue_wait_avg']},{$r['embedding_avg']},{$r['vector_db_avg']},{$r['llm_avg']},{$r['preprocess_avg']}\n";
         }
 
         File::put($path, $csv);
